@@ -15,7 +15,7 @@ OUTPUT = Path("news-data.json")
 def clean_text(value):
     value = html.unescape(value or "")
     value = re.sub(r"<[^>]+>", " ", value)
-    return re.sub(r"\\s+", " ", value).strip()
+    return re.sub(r"\s+", " ", value).strip()
 
 def main():
     request = urllib.request.Request(
@@ -55,7 +55,7 @@ def main():
 
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     payload = {"updated_at": now, "updated_label": now, "source_url": FEED_URL, "items": items}
-    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Updated {len(items)} Arabic news items at {now}")
 
 if __name__ == "__main__":
