@@ -75,8 +75,15 @@
     sourceFooter('gold', stamp?.[1]?.trim() || timeNow());
   }
   function renderCurrency(doc) {
-    content.innerHTML = '<iframe class="daily-service-map" style="height:min(65vh,620px)" title="أسعار الصرف الرسمية من البنك المركزي المصري" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" src="https://www.cbe.org.eg/ar/economic-research/statistics/exchange-rates"></iframe><p class="daily-service-source">البيانات معروضة من صفحة أسعار الصرف الرسمية للبنك المركزي المصري داخل المنصة. تاريخ التحديث ظاهر في الصفحة الرسمية.</p>';
-    sourceFooter('currency', 'تاريخ التحديث يظهر داخل صفحة البنك المركزي');
+    const rows = [...doc.querySelectorAll('#generic-table table tbody tr')].map(row => [...row.querySelectorAll('td')].map(cell => cell.innerText.trim()).filter((v,i) => i===0 || v !== ''));
+    const usable = rows.filter(row => row.length >= 5 && row.slice(1,5).some(v => /[0-9]/.test(v)));
+    if (!usable.length) throw new Error('تعذر قراءة جدول بنك مصر');
+    const wanted = ['دولار أمريكي','يورو','جنيه إسترليني','درهم الإمارات العربية','دينار كويتي','ريال سعودي','فرنك سويسري','اليوان الصيني','دينار أردني','ريال عماني','ريال قطري','دولار كندي','دولار استرالي','دينار بحريني','ين ياباني'];
+    const selected = usable.filter(row => wanted.some(name => row[0].replace(/\\s/g,'').includes(name.replace(/\\s/g,''))));
+    const shown = selected.length ? selected : usable;
+    content.innerHTML = '<div style="overflow-x:auto"><table class="daily-service-table"><thead><tr><th>العملة</th><th>شراء نقدي</th><th>بيع نقدي</th><th>شراء تحويل</th><th>بيع تحويل</th></tr></thead><tbody>' + shown.map(row => '<tr>' + [row[0],...row.slice(1,5)].map(cell => '<td>' + esc(cell || '—') + '</td>').join('') + '</tr>').join('') + '</tbody></table></div><p class="daily-service-source">الأسعار بالجنيه المصري. أسعار التحويل قد تختلف عن أسعار البنكنوت.</p>';
+    const stamp = getPageText(doc).match(/\\d{2}-\\d{2}-\\d{4}\\s+\\d{2}:\\d{2}:\\d{2}/);
+    sourceFooter('currency', stamp?.[0] || timeNow());
   }
   function renderPrayer(doc, selectedCity) {
     const select = [...doc.querySelectorAll('select')].find(el => [...el.options].some(o => /القاهرة|العبور/.test(o.textContent)));
