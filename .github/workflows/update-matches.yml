@@ -10,6 +10,7 @@ on:
       - ".github/workflows/update-matches.yml"
       - "scripts/update_matches.py"
       - "matches.js"
+      - "matches.html"
 permissions:
   contents: write
 concurrency:
@@ -39,5 +40,8 @@ jobs:
             echo "No match-data changes."
           else
             git commit -m "Update live match scores"
-            git push
+            # The source files may be updated while this scheduled job is running.
+            # Rebase the generated data commit onto the latest main before pushing.
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
