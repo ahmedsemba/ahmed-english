@@ -2,7 +2,7 @@
   "source": "ESPN fixtures and scores; Btolat Egyptian fixtures; YouTube highlight search links",
   "source_url": "https://www.espn.com/soccer/",
   "date": "2026-11-29",
-  "updated_at": "2026-11-29T18:58:57+00:00",
+  "updated_at": "2026-11-29T19:28:15+00:00",
   "count": 17,
   "coverage": [
     "eng.1",
@@ -301,11 +301,14 @@
       "home_score": "1",
       "away_score": "2",
       "time": "19:30",
-      "status": "مباشر",
+      "status": "انتهت",
       "channel": "ESPN Deportes، ESPN+",
       "round": "",
-      "url": "https://www.espn.com/soccer/match/_/gameId/401882795",
-      "source": "ESPN"
+      "url": "https://www.espn.com/soccer/match/_/gameId/401882795/villarreal-celta-vigo",
+      "source": "ESPN",
+      "video_url": "https://www.youtube.com/results?search_query=Celta+Vigo+Villarreal+Spanish+LALIGA+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
+      "video_title": "ابحث عن ملخص المباراة على YouTube",
+      "video_source": "YouTube"
     },
     {
       "id": "401932107",
@@ -319,10 +322,10 @@
       "home_score": "0",
       "away_score": "0",
       "time": "21:00",
-      "status": "لم تبدأ",
+      "status": "مباشر",
       "channel": "",
       "round": "",
-      "url": "https://www.espn.com/soccer/match/_/gameId/401932107/real-bamako-usm-alger",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401932107",
       "source": "ESPN"
     },
     {
