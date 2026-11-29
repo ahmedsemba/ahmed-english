@@ -14,6 +14,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import requests
+from bs4 import BeautifulSoup
 
 OUTPUT = Path("matches-data.json")
 CAIRO = ZoneInfo("Africa/Cairo")
@@ -452,6 +453,135 @@ def parse_event(event, league_name, league_code):
         "source": "ESPN",
     }
 
+
+YALLAKORA_MATCH_CENTER = "https://www.yallakora.com/matches-center"
+YALLAKORA_CHANNEL_PREFIX = re.compile(
+    r"^(beIN\s*SPORTS(?:\s*(?:EXTRA\s*)?\d+)?|"
+    r"(?:بى|بي)\s*ان\s*سبورت(?:\s*اكسترا)?\s*\d*|"
+    r"ON\s*Time\s*Sports(?:\s*\d+)?|أون\s*تايم\s*سبورتس(?:\s*\d+)?|اون\s*تايم\s*سبورتس(?:\s*\d+)?|"
+    r"Starz\s*Play(?:\s*App)?|MBC\s*Action|Shahid|"
+    r"الكأس\s*\d+|قناة\s*الكأس\s*\d+|"
+    r"الرياضية\s*المغربية(?:\s*\d+)?|الرياضية\s*السعودية(?:\s*\d+)?|"
+    r"أبو\s*ظبي\s*الرياضية(?:\s*\d+)?|ابو\s*ظبي\s*الرياضية(?:\s*\d+)?)",
+    re.IGNORECASE,
+)
+YALLAKORA_MATCH_LINK = re.compile(r"/match/(\d+)/", re.IGNORECASE)
+YALLAKORA_TIME = re.compile(r"\b([01]?\d|2[0-3]):([0-5]\d)\b")
+YALLAKORA_STATUSES = (
+    "الشوط الأول", "الشوط الثاني", "استراحة", "انتهت",
+    "لم تبدأ", "لم تبدا", "مباشر", "جارية", "تأجلت", "ألغيت",
+)
+
+def parse_yallakora_match_link(text):
+    """Read only a channel explicitly printed on the official YallaKora match row."""
+    value = re.sub(r"\s+", " ", str(text or "")).strip()
+    value = value.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"))
+    time_match = YALLAKORA_TIME.search(value)
+    if not time_match:
+        return None
+
+    status_position = -1
+    status_value = ""
+    for marker in YALLAKORA_STATUSES:
+        position = value.find(marker)
+        if position >= 0 and (status_position < 0 or position < status_position):
+            status_position, status_value = position, marker
+    if status_position < 0:
+        return None
+
+    prefix = value[:status_position].strip()
+    channel_match = YALLAKORA_CHANNEL_PREFIX.match(prefix)
+    if not channel_match:
+        return None
+
+    channel = re.sub(r"\s+", " ", channel_match.group(0)).strip()
+    body = value[status_position + len(status_value):].strip()
+    time_text = time_match.group(0)
+
+    scored = re.search(
+        r"(.+?)\s+(\d+)\s*[-–]\s*(\d+)\s+" + re.escape(time_text) + r"\s+(.+)$",
+        body,
+    )
+    if scored:
+        home_name, away_name = scored.group(1).strip(), scored.group(4).strip()
+    else:
+        upcoming = re.search(
+            r"(.+?)\s+" + re.escape(time_text) + r"\s+(.+)$",
+            body,
+        )
+        if not upcoming:
+            return None
+        home_name, away_name = upcoming.group(1).strip(), upcoming.group(2).strip()
+
+    if not home_name or not away_name or home_name == away_name:
+        return None
+    return {
+        "home_team": home_name,
+        "away_team": away_name,
+        "time": time_text,
+        "channel": channel,
+    }
+
+def same_team_name(source_name, yalla_name):
+    source_terms = set(team_terms(source_name))
+    yalla_terms = set(team_terms(yalla_name))
+    return bool(source_terms.intersection(yalla_terms)) or normalize(source_name) == normalize(yalla_name)
+
+def attach_yallakora_channels(session, matches, match_date):
+    """Attach Egypt-facing broadcaster names from YallaKora's official match center."""
+    date_value = match_date.strftime("%m/%d/%Y")
+    url = YALLAKORA_MATCH_CENTER
+    try:
+        response = session.get(
+            url,
+            params={"date": date_value},
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36",
+                "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
+                "Referer": "https://www.yallakora.com/",
+            },
+            timeout=25,
+        )
+        response.raise_for_status()
+        soup = BeautifulSoup(response.content, "html.parser")
+    except Exception as exc:
+        logging.warning("YallaKora channel source unavailable for %s: %s", match_date, exc)
+        return
+
+    yalla_rows = []
+    seen = set()
+    for link in soup.find_all("a", href=True):
+        href = str(link.get("href") or "")
+        id_match = YALLAKORA_MATCH_LINK.search(href)
+        if not id_match:
+            continue
+        parsed = parse_yallakora_match_link(link.get_text(" ", strip=True))
+        if not parsed:
+            continue
+        key = (id_match.group(1), parsed["channel"])
+        if key in seen:
+            continue
+        seen.add(key)
+        yalla_rows.append(parsed)
+
+    attached = 0
+    for match in matches:
+        candidates = [
+            row for row in yalla_rows
+            if row["time"] == str(match.get("time") or "")
+            and same_team_name(match.get("home_team", ""), row["home_team"])
+            and same_team_name(match.get("away_team", ""), row["away_team"])
+        ]
+        if len(candidates) == 1:
+            match["channel"] = candidates[0]["channel"]
+            match["channel_source"] = "YallaKora"
+            attached += 1
+
+    logging.info(
+        "YallaKora broadcaster data: parsed %s match rows; attached %s channel names.",
+        len(yalla_rows), attached,
+    )
+
 def main():
     now = datetime.now(CAIRO)
     date_key = now.strftime("%Y%m%d")
@@ -486,6 +616,11 @@ def main():
 
     egypt_fixtures = parse_btolat_egypt_fixtures(session)
     matches.extend(egypt_fixtures)
+    # Ignore ESPN's region-specific (often US-only) broadcast labels.
+    for match in matches:
+        match['channel'] = ''
+        match.pop('channel_source', None)
+    attach_yallakora_channels(session, matches, now.date())
     unique = {match["id"]: match for match in matches}
     matches = sorted(unique.values(), key=lambda item: item["time"])
 
