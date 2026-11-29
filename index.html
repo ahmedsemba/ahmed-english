@@ -51,6 +51,7 @@
       <div class="word-day-top">
         <h2 class="word-day-heading" id="wordDayHeading">Word of the Day</h2>
         <div class="word-day-date" id="wordDayDate">كلمة اليوم</div>
+        <div class="word-day-weather" aria-label="درجة الحرارة في القاهرة"><span id="homeWeatherIcon" aria-hidden="true">🌤️</span><span id="homeWeatherTemp">--°</span><small>القاهرة</small></div>
       </div>
       <div class="word-day-main-clean">
         <div class="word-day-word-row">
@@ -71,18 +72,6 @@
     </section>
 
     <section class="home-actions" aria-label="أقسام المنصة">
-      <a class="home-action home-action-primary" href="shadowing.html">
-        <span class="home-action-icon">🎙️</span>
-        <span><b>سمّعنا صوتك</b><small>تحدّي Shadowing يومي لتحسين النطق والاستماع</small></span>
-        <span class="home-arrow">←</span>
-      </a>
-
-      <a class="home-action home-action-primary" href="news.html">
-        <span class="home-action-icon">📰</span>
-        <span><b>خبر اليوم</b><small>أخبار مصر والعالم والتكنولوجيا وكرة القدم</small></span>
-        <span class="home-arrow">←</span>
-      </a>
-
       <a class="home-action home-action-primary" href="register.html">
         <span class="home-action-icon">✍️</span>
         <span><b>سجل الآن</b><small>أنشئ حسابك كطالب جديد</small></span>
@@ -137,6 +126,18 @@
         <span class="home-arrow">←</span>
       </a>
 
+      <a class="home-action home-action-primary" href="shadowing.html">
+        <span class="home-action-icon">💬</span>
+        <span><b>محادثة اليوم</b><small>مكتبة محادثات إنجليزية مسموعة للابتدائي والإعدادي</small></span>
+        <span class="home-arrow">←</span>
+      </a>
+
+      <a class="home-action home-action-primary" href="news.html">
+        <span class="home-action-icon">📰</span>
+        <span><b>خبر اليوم</b><small>أخبار مصر والعالم والتكنولوجيا وكرة القدم</small></span>
+        <span class="home-arrow">←</span>
+      </a>
+
       <a class="home-action home-action-admin" href="admin.html">
         <span class="home-action-icon">🧑‍🏫</span>
         <span><b>لوحة المستر</b><small>إدارة الطلاب والحصص والمنصة (خاص بالمعلم)</small></span>
@@ -164,25 +165,6 @@
       </a>
     </section>
   </main>
-
-  <section class="home-info-section" aria-label="تاريخ اليوم وطقس القاهرة">
-    <div class="home-info-card home-date-card">
-      <div class="home-info-icon" aria-hidden="true">📅</div>
-      <div class="home-info-copy">
-        <strong>تاريخ اليوم</strong>
-        <time id="homeTodayDate" datetime="">جارٍ تحديد التاريخ...</time>
-      </div>
-    </div>
-    <div class="home-info-card home-weather-card">
-      <div class="home-info-icon" id="homeWeatherIcon" aria-hidden="true">🌤️</div>
-      <div class="home-info-copy">
-        <strong>طقس القاهرة</strong>
-        <div class="home-weather-main"><span id="homeWeatherTemp">--°</span><span id="homeWeatherText">جارٍ تحميل الطقس...</span></div>
-        <small id="homeWeatherDetails">يتم جلب أحدث بيانات الطقس</small>
-      </div>
-    </div>
-    <p class="home-info-updated" id="homeWeatherUpdated">الطقس يتحدث تلقائيًا</p>
-  </section>
 
   <footer style="text-align:center;padding:20px;color:var(--text-muted);font-size:12px">
     منصة مستر أحمد السيد انجليزي © جميع الحقوق محفوظة

@@ -382,17 +382,18 @@
     const meta = make('div','daily-meta','مستوى الفقرة: ' + item.level + ' • تتغير يوميًا');
     root.appendChild(meta);
     const passage = make('div','daily-passage-text');
-    item.lines.forEach(line => passage.appendChild(make('p','',line)));
+    passage.dir = 'ltr'; passage.lang = 'en'; passage.style.textAlign = 'left';
+    item.lines.forEach(line => { const p=make('p','',line); p.dir='ltr'; p.lang='en'; p.style.textAlign='left'; passage.appendChild(p); });
     root.appendChild(passage);
     const questions = make('div','daily-questions');
     let answered = 0, correct = 0;
     const status = make('div','daily-result');
     item.questions.forEach((q, qi) => {
       const card = make('div','daily-question');
-      card.appendChild(make('h4','', (qi + 1) + ') ' + q.q));
+      const questionTitle=make('h4','', (qi + 1) + ') ' + q.q); questionTitle.dir='ltr'; questionTitle.lang='en'; questionTitle.style.textAlign='left'; card.appendChild(questionTitle);
       const options = make('div','daily-options');
       q.o.forEach((option, oi) => {
-        const btn = make('button','daily-option',option);
+        const btn = make('button','daily-option',option); btn.dir='ltr'; btn.lang='en'; btn.style.textAlign='left';
         btn.type = 'button';
         btn.addEventListener('click', () => {
           if (card.dataset.answered) return;

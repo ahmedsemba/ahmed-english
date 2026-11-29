@@ -414,13 +414,13 @@
     $("iqPanel").innerHTML='<h4>'+esc(title)+'</h4><p class="iq-hint">عدد الأسئلة: '+current.qs.length+' — أجب ثم اضغط «صحّح إجاباتي».</p>'+
       current.qs.map((q,i)=>{
         let body="";
-        if(q.passage)body+='<div class="iq-passage" style="white-space:pre-line;padding:12px;margin:10px 0;border-radius:10px;background:#172554;color:#fff">'+esc(q.passage)+'</div>';
-        if(q.type==="mcq"||q.type==="passage-mcq")body+='<div class="iq-options">'+(q.options||[]).map((op,j)=>'<label><input type="radio" name="iq_'+i+'" value="'+j+'"><span>'+esc(op)+'</span></label>').join('')+'</div>';
+        if(q.passage)body+='<div class="iq-passage" lang="en" dir="ltr" style="direction:ltr;text-align:left;white-space:pre-line;padding:12px;margin:10px 0;border-radius:10px;background:#172554;color:#fff">'+esc(q.passage)+'</div>';
+        if(q.type==="mcq"||q.type==="passage-mcq")body+='<div class="iq-options" dir="ltr">'+(q.options||[]).map((op,j)=>'<label><input type="radio" name="iq_'+i+'" value="'+j+'"><span>'+esc(op)+'</span></label>').join('')+'</div>';
         else if(q.type==="truefalse")body+='<div class="iq-options"><label><input type="radio" name="iq_'+i+'" value="true"><span>True</span></label><label><input type="radio" name="iq_'+i+'" value="false"><span>False</span></label></div>';
-        else if(q.type==="paragraph")body+='<textarea class="iq-free-answer" id="iq_answer_'+i+'" rows="6" maxlength="1200" placeholder="Write your paragraph here..."></textarea><small>التصحيح آلي تقديري، وليس بديلًا عن مراجعة المدرس.</small>';
-        else body+='<input class="iq-free-answer" id="iq_answer_'+i+'" type="text" placeholder="اكتب إجابتك هنا">';
+        else if(q.type==="paragraph")body+='<textarea class="iq-free-answer" lang="en" dir="ltr" id="iq_answer_'+i+'" rows="6" maxlength="1200" placeholder="Write your paragraph here..."></textarea><small>التصحيح آلي تقديري، وليس بديلًا عن مراجعة المدرس.</small>';
+        else body+='<input class="iq-free-answer" lang="en" dir="ltr" id="iq_answer_'+i+'" type="text" placeholder="اكتب إجابتك هنا">';
         const labels={mcq:"Choose","passage-mcq":"Reading – Choose","passage-short":"Reading – Answer",fill:"Complete",correct:"Correct the mistake",truefalse:"True or False",short:"Short answer",essay:"Written answer",paragraph:"Writing"};
-        return '<article class="iq-question"><div class="iq-question-title"><span>'+(i+1)+'.</span> '+esc(q.text)+'</div><small class="iq-type">'+esc(q.category||"سؤال")+' — '+(labels[q.type]||"")+'</small>'+body+'</article>';
+        return '<article class="iq-question"><div class="iq-question-title" lang="en" dir="ltr"><span>'+(i+1)+'.</span> '+esc(q.text)+'</div><small class="iq-type">'+esc(q.category||"سؤال")+' — '+(labels[q.type]||"")+'</small>'+body+'</article>';
       }).join('');
     $("iqSubmit").hidden=false;$("iqRetry").hidden=true;$("iqResult").innerHTML="";
   }
