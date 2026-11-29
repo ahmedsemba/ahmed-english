@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مباريات اليوم | منصة مستر أحمد السيد</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png"><meta name="theme-color" content="#102a43">
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="matches.css">
+<script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light');})();</script>
+</head>
+<body data-page="daily-matches">
+<div class="site-top-bar"><a href="index.html" class="top-back-btn">← العودة للرئيسية</a><span class="top-page-badge">⚽ مباريات اليوم</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
+<main class="container matches-page-container">
+<section class="matches-panel" aria-label="مباريات اليوم">
+<div id="dailyMatches"><p class="matches-empty">جارٍ تحميل مباريات اليوم...</p></div>
+</section>
+<p class="matches-source-note">بيانات وجدول المباريات من <a href="https://www.yallakora.com/matches-center" target="_blank" rel="noopener noreferrer">مركز مباريات يلا كورة</a>.</p>
+</main>
+<script type="module" src="platform.js"></script><script src="matches.js" defer></script>
+</body></html>
