@@ -1,8 +1,8 @@
 {
-  "source": "ESPN fixtures and scores; Btolat Egyptian fixtures; YouTube highlight search links",
+  "source": "ESPN fixtures and scores; Btolat Egyptian fixtures; verified beIN SPORTS official-channel match highlights",
   "source_url": "https://www.espn.com/soccer/",
   "date": "2026-11-29",
-  "updated_at": "2026-11-29T19:28:15+00:00",
+  "updated_at": "2026-11-29T19:39:09+00:00",
   "count": 17,
   "coverage": [
     "eng.1",
@@ -33,9 +33,9 @@
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401879229/liverpool-everton",
       "source": "ESPN",
-      "video_url": "https://www.youtube.com/results?search_query=Everton+Liverpool+English+Premier+League+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
-      "video_title": "ابحث عن ملخص المباراة على YouTube",
-      "video_source": "YouTube"
+      "video_url": "https://www.youtube.com/watch?v=r31IiBbsZFU",
+      "video_title": "ملخص مباراة إيفرتون وليفربول | الدوري الإنجليزي الممتاز - الجولة 12",
+      "video_source": "beIN SPORTS"
     },
     {
       "id": "401882787",
@@ -53,10 +53,7 @@
       "channel": "ESPN Deportes، ESPN+",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401882787/osasuna-valencia",
-      "source": "ESPN",
-      "video_url": "https://www.youtube.com/results?search_query=Valencia+Osasuna+Spanish+LALIGA+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
-      "video_title": "ابحث عن ملخص المباراة على YouTube",
-      "video_source": "YouTube"
+      "source": "ESPN"
     },
     {
       "id": "401932120",
@@ -74,10 +71,7 @@
       "channel": "",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401932120/singida-black-stars-as-maniema-union",
-      "source": "ESPN",
-      "video_url": "https://www.youtube.com/results?search_query=AS+Maniema+Union+Singida+Black+Stars+CAF+Confederation+Cup+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
-      "video_title": "ابحث عن ملخص المباراة على YouTube",
-      "video_source": "YouTube"
+      "source": "ESPN"
     },
     {
       "id": "401876393",
@@ -95,10 +89,7 @@
       "channel": "beIn Sports",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401876393/marseille-aj-auxerre",
-      "source": "ESPN",
-      "video_url": "https://www.youtube.com/results?search_query=AJ+Auxerre+Marseille+French+Ligue+1+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
-      "video_title": "ابحث عن ملخص المباراة على YouTube",
-      "video_source": "YouTube"
+      "source": "ESPN"
     },
     {
       "id": "401879231",
@@ -116,10 +107,7 @@
       "channel": "USA Net، Universo",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401879231/newcastle-united-brighton-hove-albion",
-      "source": "ESPN",
-      "video_url": "https://www.youtube.com/results?search_query=Brighton+%26+Hove+Albion+Newcastle+United+English+Premier+League+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
-      "video_title": "ابحث عن ملخص المباراة على YouTube",
-      "video_source": "YouTube"
+      "source": "ESPN"
     },
     {
       "id": "401879230",
@@ -137,10 +125,7 @@
       "channel": "Peacock",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401879230/hull-city-crystal-palace",
-      "source": "ESPN",
-      "video_url": "https://www.youtube.com/results?search_query=Crystal+Palace+Hull+City+English+Premier+League+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
-      "video_title": "ابحث عن ملخص المباراة على YouTube",
-      "video_source": "YouTube"
+      "source": "ESPN"
     },
     {
       "id": "401879228",
@@ -158,10 +143,7 @@
       "channel": "Peacock",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401879228/afc-bournemouth-fulham",
-      "source": "ESPN",
-      "video_url": "https://www.youtube.com/results?search_query=Fulham+AFC+Bournemouth+English+Premier+League+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
-      "video_title": "ابحث عن ملخص المباراة على YouTube",
-      "video_source": "YouTube"
+      "source": "ESPN"
     },
     {
       "id": "401879224",
@@ -179,10 +161,7 @@
       "channel": "Peacock",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401879224/tottenham-hotspur-sunderland",
-      "source": "ESPN",
-      "video_url": "https://www.youtube.com/results?search_query=Sunderland+Tottenham+Hotspur+English+Premier+League+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
-      "video_title": "ابحث عن ملخص المباراة على YouTube",
-      "video_source": "YouTube"
+      "source": "ESPN"
     },
     {
       "id": "401882794",
@@ -200,10 +179,7 @@
       "channel": "ESPN Deportes، ESPN+",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401882794/barcelona-deportivo",
-      "source": "ESPN",
-      "video_url": "https://www.youtube.com/results?search_query=Deportivo+Barcelona+Spanish+LALIGA+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
-      "video_title": "ابحث عن ملخص المباراة على YouTube",
-      "video_source": "YouTube"
+      "source": "ESPN"
     },
     {
       "id": "401932110",
@@ -221,10 +197,7 @@
       "channel": "",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401932110/cd-primeiro-de-agosto-al-ahly",
-      "source": "ESPN",
-      "video_url": "https://www.youtube.com/results?search_query=Al+Ahly+CD+Primeiro+de+Agosto+CAF+Confederation+Cup+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
-      "video_title": "ابحث عن ملخص المباراة على YouTube",
-      "video_source": "YouTube"
+      "source": "ESPN"
     },
     {
       "id": "401932106",
@@ -242,10 +215,7 @@
       "channel": "",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401932106/associacao-black-bulls-club-sportif-sfaxien",
-      "source": "ESPN",
-      "video_url": "https://www.youtube.com/results?search_query=Club+Sportif+Sfaxien+Associa%C3%A7%C3%A3o+Black+Bulls+CAF+Confederation+Cup+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
-      "video_title": "ابحث عن ملخص المباراة على YouTube",
-      "video_source": "YouTube"
+      "source": "ESPN"
     },
     {
       "id": "401876386",
@@ -263,10 +233,7 @@
       "channel": "beIn Sports",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401876386/stade-rennais-toulouse",
-      "source": "ESPN",
-      "video_url": "https://www.youtube.com/results?search_query=Toulouse+Stade+Rennais+French+Ligue+1+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
-      "video_title": "ابحث عن ملخص المباراة على YouTube",
-      "video_source": "YouTube"
+      "source": "ESPN"
     },
     {
       "id": "401878753",
@@ -284,10 +251,7 @@
       "channel": "USA Net، Tele",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401878753/manchester-city-arsenal",
-      "source": "ESPN",
-      "video_url": "https://www.youtube.com/results?search_query=Arsenal+Manchester+City+English+Premier+League+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
-      "video_title": "ابحث عن ملخص المباراة على YouTube",
-      "video_source": "YouTube"
+      "source": "ESPN"
     },
     {
       "id": "401882795",
@@ -305,10 +269,7 @@
       "channel": "ESPN Deportes، ESPN+",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401882795/villarreal-celta-vigo",
-      "source": "ESPN",
-      "video_url": "https://www.youtube.com/results?search_query=Celta+Vigo+Villarreal+Spanish+LALIGA+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
-      "video_title": "ابحث عن ملخص المباراة على YouTube",
-      "video_source": "YouTube"
+      "source": "ESPN"
     },
     {
       "id": "401932107",
