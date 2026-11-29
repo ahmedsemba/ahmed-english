@@ -1,12 +1,16 @@
-name: Update YallaKora daily matches
+name: Update YallaKora live matches
 
 on:
   schedule:
-    - cron: '15 0 * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: update-live-matches
+  cancel-in-progress: true
 
 jobs:
   update-matches:
@@ -21,7 +25,7 @@ jobs:
           python-version: '3.11'
       - name: Install scraper dependencies
         run: python -m pip install requests beautifulsoup4
-      - name: Fetch today's fixtures
+      - name: Fetch today's fixtures and live scores
         run: python scripts/update_matches.py
       - name: Save updated match data
         run: |
@@ -31,6 +35,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No match-data changes."
           else
-            git commit -m "Update today's YallaKora matches"
+            git commit -m "Update live match scores"
             git push
           fi
