@@ -94,6 +94,12 @@ TEAM_ALIASES = {
     "esperance": ["الترجي"],
     "mamelodi sundowns": ["ماميلودي صن داونز", "صن داونز"],
     "pyramids fc": ["بيراميدز"],
+    "hull city": ["هال سيتي"],
+    "deportivo": ["ديبورتيفو"],
+    "celta vigo": ["سيلتا فيجو"],
+    "stade rennais": ["رين"],
+    "toulouse": ["تولوز"],
+    "real bamako": ["ريال باماكو"],
 }
 
 def normalize(value: str) -> str:
@@ -138,32 +144,38 @@ class VideoLinkParser(HTMLParser):
             self._href = ""
             self._text = []
 
-def attach_bein_highlights(session, matches):
-    """Find match highlights through YouTube feeds, but attach only videos from the official beIN channel."""
-    channel_id = "UCJUCcJUeh0Cz2xyKwkw5Q1w"
+def attach_verified_highlights(session, matches):
+    """Attach genuine match recaps only from explicitly approved official YouTube channels."""
     base_feed = "https://www.youtube.com/feeds/videos.xml"
     ns = {
         "atom": "http://www.w3.org/2005/Atom",
         "yt": "http://www.youtube.com/xml/schemas/2015",
     }
+    # Channel IDs were checked against the channels' verified YouTube pages.
+    official_channels = {
+        "UCJUCcJUeh0Cz2xyKwkw5Q1w": "beIN SPORTS",
+        "UCyGa1YEx9ST66rYrJTGIKOw": "UEFA",
+        "UCTv-XvfzLX3i4IGWAm4sbmA": "LALIGA",
+        "UCr5K057x3mHroPHsNk9OiwA": "CAF TV",
+        "UCNyKhK1GI6CUbJ-BDtJ44DA": "Sports United",
+    }
     excluded = re.compile(
         r"تحليل|تصريحات|ماذا|لماذا|كيف|مؤتمر|كواليس|توقعات|قبل المباراة|بعد المباراة|"
         r"analysis|reaction|preview|press conference|interview|prediction|"
-        r"tactical|review|post.?match|pre.?match",
+        r"tactical|review|post.?match|pre.?match|podcast|shorts|reel|"
+        r"top.?10|best goals|every goal|all goals|goal of the",
         re.IGNORECASE,
     )
-    highlight_words = (
-        "ملخص", "اهداف", "أهداف", "هدف", "highlights", "match highlights",
-        "goals", "goal", "extended highlights",
-    )
+    # Require a match-recap label; single-goal clips and generic football content do not qualify.
+    highlight_words = ("ملخص", "highlights", "resumen", "recap", "extended highlights")
 
-    def read_feed(params):
+    def read_feed(channel_id, source_name):
         try:
-            response = session.get(base_feed, params=params, timeout=8)
+            response = session.get(base_feed, params={"channel_id": channel_id}, timeout=10)
             response.raise_for_status()
             root = ET.fromstring(response.content)
         except Exception as exc:
-            logging.info("YouTube feed unavailable for %s: %s", params, exc)
+            logging.info("YouTube feed unavailable for %s: %s", source_name, exc)
             return []
         found = []
         for entry in root.findall("atom:entry", ns):
@@ -176,7 +188,7 @@ def attach_bein_highlights(session, matches):
             entry_channel = (entry.findtext("yt:channelId", default="", namespaces=ns) or "").strip()
             if not video_id or not title:
                 continue
-            # Search feeds can contain videos from any uploader: exact channel verification is mandatory.
+            # Exact uploader identity is mandatory; never trust a title or search result alone.
             if entry_channel != channel_id and channel_id not in author_uri:
                 continue
             normalized_title = normalize(title)
@@ -187,24 +199,45 @@ def attach_bein_highlights(session, matches):
             found.append({
                 "title": title,
                 "url": "https://www.youtube.com/watch?v=" + video_id,
+                "source": source_name,
+                "video_id": video_id,
             })
         return found
 
-    # The channel upload feed is the only automatic discovery source. YouTube's
-    # feeds endpoint does not support search_query as a reliable per-match search.
     videos_by_url = {}
-    for video in read_feed({"channel_id": channel_id}):
-        videos_by_url[video["url"]] = video
-
+    for channel_id, source_name in official_channels.items():
+        for video in read_feed(channel_id, source_name):
+            videos_by_url[video["url"]] = video
     entries = list(videos_by_url.values())
 
-    # Curated video supplied for this fixture by the site owner after pointing
-    # to the official beIN SPORTS MENA channel. Keep this explicit mapping so
-    # the normal daily refresh does not erase a confirmed manual association.
+    # YouTube's public watch-page metadata provides duration. If it cannot be checked,
+    # fail closed rather than embedding a possibly short-form or unrelated upload.
+    duration_cache = {}
+    def video_duration_seconds(video):
+        video_id = video["video_id"]
+        if video_id in duration_cache:
+            return duration_cache[video_id]
+        try:
+            response = session.get(
+                "https://www.youtube.com/watch",
+                params={"v": video_id},
+                timeout=10,
+            )
+            response.raise_for_status()
+            match = re.search(r'"lengthSeconds"\s*:\s*"(\d+)"', response.text)
+            duration = int(match.group(1)) if match else 0
+        except Exception as exc:
+            logging.info("Could not verify YouTube duration for %s: %s", video_id, exc)
+            duration = 0
+        duration_cache[video_id] = duration
+        return duration
+
+    # Keep the manually curated fixture association supplied by the site owner.
     verified_overrides = {
         "401932110": {
             "url": "https://youtu.be/062zu5JHOWQ",
             "title": "ملخص الأهلي × CD Primeiro de Agosto",
+            "source": "beIN SPORTS",
         },
     }
     attached = 0
@@ -215,7 +248,7 @@ def attach_bein_highlights(session, matches):
         if override:
             match["video_url"] = override["url"]
             match["video_title"] = override["title"]
-            match["video_source"] = "beIN SPORTS"
+            match["video_source"] = override["source"]
             attached += 1
 
     for match in matches:
@@ -230,13 +263,21 @@ def attach_bein_highlights(session, matches):
             padded_title = " " + title + " "
             home_found = any((" " + term + " ") in padded_title for term in home_terms)
             away_found = any((" " + term + " ") in padded_title for term in away_terms)
-            if home_found and away_found:
-                match["video_url"] = video["url"]
-                match["video_title"] = video["title"]
-                match["video_source"] = "beIN SPORTS"
-                attached += 1
-                break
-    print(f"Attached {attached} confirmed beIN SPORTS highlights from {len(entries)} official-channel videos.")
+            if not (home_found and away_found):
+                continue
+            # 90 seconds is a conservative floor that removes most single clips/reels
+            # while retaining legitimate concise match summaries published by leagues.
+            if video_duration_seconds(video) < 90:
+                continue
+            match["video_url"] = video["url"]
+            match["video_title"] = video["title"]
+            match["video_source"] = video["source"]
+            attached += 1
+            break
+    print(
+        f"Attached {attached} match summaries from {len(official_channels)} approved official channels "
+        f"({len(entries)} qualifying channel-feed uploads)."
+    )
 
 
 class BtolatFixturesParser(HTMLParser):
@@ -441,10 +482,10 @@ def main():
     matches.extend(egypt_fixtures)
     unique = {match["id"]: match for match in matches}
     matches = sorted(unique.values(), key=lambda item: item["time"])
-    attach_bein_highlights(session, matches)
+    attach_verified_highlights(session, matches)
 
     payload = {
-        "source": "ESPN fixtures and scores; Btolat Egyptian fixtures; verified beIN SPORTS official-channel match highlights",
+        "source": "ESPN fixtures and scores; Btolat Egyptian fixtures; verified official-channel match highlights",
         "source_url": "https://www.espn.com/soccer/",
         "date": now.strftime("%Y-%m-%d"),
         "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -453,8 +494,8 @@ def main():
         "matches": matches,
     }
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    video_count = sum(1 for match in matches if match.get("video_source") == "beIN SPORTS")
-    print(f"Saved {len(matches)} selected matches; attached {video_count} verified beIN SPORTS highlights.")
+    video_count = sum(1 for match in matches if match.get("video_url"))
+    print(f"Saved {len(matches)} selected matches; attached {video_count} verified official-channel match summaries.")
     if failures:
         print("Unavailable competitions: " + "; ".join(failures))
 
