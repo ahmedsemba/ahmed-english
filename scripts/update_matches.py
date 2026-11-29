@@ -525,7 +525,22 @@ def parse_yallakora_match_link(text):
 def same_team_name(source_name, yalla_name):
     source_terms = set(team_terms(source_name))
     yalla_terms = set(team_terms(yalla_name))
-    return bool(source_terms.intersection(yalla_terms)) or normalize(source_name) == normalize(yalla_name)
+    if source_terms.intersection(yalla_terms) or normalize(source_name) == normalize(yalla_name):
+        return True
+    # A few YallaKora Arabic display names are longer than the aliases used by ESPN.
+    extra_aliases = {
+        "cd primeiro de agosto": ("بريميرو دي اوجوستو", "بريميرو دي أوجوستو"),
+        "deportivo": ("ديبورتيفو لاكورونيا",),
+        "as maniema union": ("أس مانيما يونيون", "اس مانيما يونيون"),
+        "celta vigo": ("سيلتا فيغو",),
+    }
+    for known, aliases in extra_aliases.items():
+        known_key = normalize(known)
+        if normalize(source_name) == known_key:
+            source_terms.update(normalize(alias) for alias in aliases)
+        if normalize(yalla_name) in {normalize(alias) for alias in aliases}:
+            yalla_terms.add(normalize(yalla_name))
+    return bool(source_terms.intersection(yalla_terms))
 
 def attach_yallakora_channels(session, matches, match_date):
     """Attach Egypt-facing broadcaster names from YallaKora's official match center."""
