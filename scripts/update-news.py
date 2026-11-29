@@ -3,7 +3,9 @@
 import html
 import json
 import re
+import time
 import urllib.request
+import urllib.error
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from email.utils import parsedate_to_datetime
@@ -43,8 +45,18 @@ def main():
         FEED_URL,
         headers={"User-Agent": "Mozilla/5.0 (compatible; AhmedEnglishNewsBot/1.0)"}
     )
-    with urllib.request.urlopen(request, timeout=30) as response:
-        xml_data = response.read()
+    # Retry brief RSS outages instead of failing the scheduled refresh immediately.
+    last_error = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                xml_data = response.read()
+            break
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last_error = exc
+            if attempt == 2:
+                raise RuntimeError("Youm7 RSS unavailable after 3 attempts: " + str(exc)) from exc
+            time.sleep(3 * (attempt + 1))
 
     root = parse_feed(xml_data)
     items = []
