@@ -1,0 +1,29 @@
+/* الصفحة الرئيسية: ثلاثة أقسام رئيسية */
+.home-main-grid{max-width:1180px;margin:18px auto 28px;padding:0 14px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1.15fr) minmax(210px,.72fr);gap:14px;align-items:stretch}
+.home-main-card{min-width:0;padding:17px;border:1px solid var(--border-color);border-radius:18px;background:var(--bg-surface);box-shadow:var(--shadow-sm)}
+.home-main-heading{display:flex;align-items:center;gap:11px;margin-bottom:15px}
+.home-main-heading h2{font-size:19px;line-height:1.35;margin:0;color:var(--text-main)}
+.home-main-heading p{font-size:11px;color:var(--text-muted);margin:3px 0 0}
+.home-main-icon{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border-radius:14px;background:var(--bg-surface-alt);font-size:24px}
+.home-link-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.home-link-tile{min-width:0;min-height:54px;display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-surface-alt);color:var(--text-main);font-size:12px;font-weight:800;text-decoration:none;line-height:1.45}
+.home-link-tile>span{font-size:19px;flex:0 0 23px;text-align:center}
+.home-link-tile small{display:block;color:var(--text-muted);font-size:9px;font-weight:600}
+.home-link-tile:hover{border-color:var(--accent-teal);background:var(--bg-card-hover);transform:translateY(-1px)}
+.home-service-links .home-link-tile{align-content:center;flex-wrap:wrap}
+.daily-english-fact{margin-top:13px;padding:12px;border:1px solid var(--accent-teal);border-radius:13px;background:linear-gradient(120deg,var(--bg-surface-alt),var(--bg-surface))}
+.daily-fact-title{display:flex;align-items:center;gap:7px;margin-bottom:6px;color:var(--accent-teal-light);font-size:12px}
+.daily-fact-title>span{font-size:17px}
+.daily-fact-title small{margin-right:auto;color:var(--text-muted);font-size:9px}
+#dailyEnglishFactText{font-size:12px;line-height:1.8;color:var(--text-main);font-weight:700}
+.home-services-note{margin:12px 2px 0;font-size:10px;line-height:1.7;color:var(--text-muted)}
+.home-admin-card{display:flex;flex-direction:column}
+.home-admin-entry{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;flex:1;min-height:190px;padding:20px 12px;border:1px solid var(--border-color);border-radius:15px;background:var(--bg-surface-alt);color:var(--text-main);text-align:center;text-decoration:none}
+.home-admin-entry:hover{border-color:var(--accent-teal);background:var(--bg-card-hover)}
+.home-admin-entry-icon{font-size:34px}
+.home-admin-entry strong{font-size:14px}
+.home-admin-entry small,.home-admin-note{font-size:10px;color:var(--text-muted)}
+.home-admin-arrow{font-size:20px;color:var(--accent-teal-light)}
+.home-admin-note{text-align:center;margin:12px 0 0}
+@media(max-width:900px){.home-main-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-admin-card{grid-column:1/-1}.home-admin-entry{min-height:120px}}
+@media(max-width:600px){.home-main-grid{grid-template-columns:1fr;margin:14px auto 22px;padding:0 11px;gap:11px}.home-main-card{padding:14px}.home-main-heading h2{font-size:18px}.home-link-grid{gap:7px}.home-link-tile{font-size:11px;padding:9px 8px}.home-admin-card{grid-column:auto}.home-admin-entry{min-height:135px}}
