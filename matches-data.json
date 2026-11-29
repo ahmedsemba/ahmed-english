@@ -2,7 +2,7 @@
   "source": "ESPN fixtures and scores; Btolat Egyptian fixtures; verified beIN SPORTS official-channel match highlights",
   "source_url": "https://www.espn.com/soccer/",
   "date": "2026-11-29",
-  "updated_at": "2026-11-29T19:47:31+00:00",
+  "updated_at": "2026-11-29T19:53:07+00:00",
   "count": 17,
   "coverage": [
     "eng.1",
@@ -194,7 +194,10 @@
       "channel": "",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401932110/cd-primeiro-de-agosto-al-ahly",
-      "source": "ESPN"
+      "source": "ESPN",
+      "video_url": "https://youtu.be/062zu5JHOWQ",
+      "video_title": "ملخص الأهلي × CD Primeiro de Agosto",
+      "video_source": "beIN SPORTS"
     },
     {
       "id": "401932106",
