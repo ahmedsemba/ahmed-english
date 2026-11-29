@@ -92,7 +92,11 @@ async function toggleMatchDetails(card,match){
   if(!panel.isConnected)return;
   const plays=Array.isArray(data.scoringPlays)?data.scoringPlays:[];
   const videos=[...(Array.isArray(data.videos)?data.videos:[]),...(Array.isArray(data.highlights)?data.highlights:[])];
-  const uniqueVideos=[...new Map(videos.filter(v=>v&&v.id).map(v=>[String(v.id),v])).values()];
+  // Only show actual match footage: highlight/recap/goal clips. Exclude studio analysis, previews, interviews and reaction videos.
+  const videoTitle=v=>String(v.headline||v.title||v.description||'').toLowerCase();
+  const analysisTerms=/analysis|analyst|breakdown|tactical|preview|prediction|reaction|debate|discussion|interview|press conference|studio|post.?game|post.?match|review|مدرب|تحليل|استوديو|مؤتمر صحفي|مقابلة|توقعات/;
+  const matchClipTerms=/highlight|highlights|recap|goals?|extended.?highlights|match.?clip|goal.?clip|ملخص|أهداف|هدف|لقطات/;
+  const uniqueVideos=[...new Map(videos.filter(v=>v&&v.id&&videoTitle(v)&&!analysisTerms.test(videoTitle(v))&&matchClipTerms.test(videoTitle(v))).map(v=>[String(v.id),v])).values()];
   const videoHtml=uniqueVideos.slice(0,3).map(v=>{
    const id=String(v.id).replace(/[^0-9]/g,'');
    if(!id)return '';
