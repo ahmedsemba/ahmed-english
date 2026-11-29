@@ -1,7 +1,8 @@
 name: Refresh Youm7 breaking news
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    # Stagger away from the top of the hour to avoid GitHub Actions peak load.
+    - cron: "3,13,23,33,43,53 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -13,7 +14,7 @@ permissions:
   contents: write
 concurrency:
   group: refresh-youm7-news
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   refresh-news:
     runs-on: ubuntu-latest
