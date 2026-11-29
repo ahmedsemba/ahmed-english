@@ -10,9 +10,25 @@ function speak(item){
  if(!('speechSynthesis'in window)){alert('تشغيل الصوت غير مدعوم في هذا المتصفح. جرّب Chrome أو حدّث المتصفح.');return;}
  stopSpeech();
  const voices=window.speechSynthesis.getVoices();
- const voice=voices.find(v=>/^en(-|_)/i.test(v.lang)&&/Google|Microsoft|English/i.test(v.name))||voices.find(v=>/^en(-|_)/i.test(v.lang));
+ const englishVoices=voices.filter(v=>/^en(-|_)/i.test(v.lang));
+ const preferredVoices=englishVoices.filter(v=>/Google|Microsoft|English/i.test(v.name));
+ const availableVoices=preferredVoices.length?preferredVoices:englishVoices;
+ const speakers=[...new Set(item[3].map(line=>line[0]))];
+ const speakerVoices=new Map();
+ speakers.forEach((speaker,index)=>{
+   if(availableVoices.length) speakerVoices.set(speaker,availableVoices[index%availableVoices.length]);
+ });
  $('dailyConversationPlay').disabled=true;$('dailyConversationStop').disabled=false;
- item[3].forEach((line,i)=>{const u=new SpeechSynthesisUtterance(line[1]);u.lang='en-US';u.rate=item[0]==='primary'?0.82:0.88;if(voice)u.voice=voice;u.onend=()=>{if(i===item[3].length-1){$('dailyConversationPlay').disabled=false;$('dailyConversationStop').disabled=true;activeUtterances=[];}};u.onerror=()=>{$('dailyConversationPlay').disabled=false;$('dailyConversationStop').disabled=true;};activeUtterances.push(u);});
+ item[3].forEach((line,i)=>{
+   const u=new SpeechSynthesisUtterance(line[1]);
+   u.lang='en-US';
+   u.rate=item[0]==='primary'?0.82:0.88;
+   const speakerVoice=speakerVoices.get(line[0]);
+   if(speakerVoice)u.voice=speakerVoice;
+   u.onend=()=>{if(i===item[3].length-1){$('dailyConversationPlay').disabled=false;$('dailyConversationStop').disabled=true;activeUtterances=[];}};
+   u.onerror=()=>{$('dailyConversationPlay').disabled=false;$('dailyConversationStop').disabled=true;};
+   activeUtterances.push(u);
+ });
  activeUtterances.forEach(u=>window.speechSynthesis.speak(u));
 }
 function showDaily(grade){
