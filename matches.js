@@ -100,7 +100,7 @@ async function toggleMatchDetails(card,match){
  }).join('')+'</ul></div>':'';
  const videoUrl=safeUrl(match.video_url);
  const videoTitle=esc(match.video_title||'أهداف وملخص المباراة');
- const videoHtml=videoUrl?'<div class="match-video"><h4>'+videoTitle+'</h4><iframe src="'+esc(videoUrl)+'" title="'+videoTitle+'" loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p class="match-video-fallback"><a href="'+esc(videoUrl)+'" target="_blank" rel="noopener noreferrer">لو الفيديو لم يعمل هنا، افتحه على موقع بطولات</a></p></div>':'<p class="match-details-empty">لم نعثر بعد على فيديو مطابق لهذه المباراة في بطولات.</p>';
+ const videoHtml=videoUrl?'<div class="match-video"><h4>'+videoTitle+'</h4><p class="match-details-empty">رابط بطولات يفتح صفحة المباراة وقد يعرض إعلانًا قبل الفيديو؛ لم نتحقق بعد من رابط تشغيل الفيديو المباشر.</p><p class="match-video-fallback"><a href="'+esc(videoUrl)+'" target="_blank" rel="noopener noreferrer">افتح أهداف المباراة على موقع بطولات</a></p></div>':'<p class="match-details-empty">لم نعثر بعد على فيديو مطابق لهذه المباراة في بطولات.</p>';
  const score=match.home_score!==null&&match.away_score!==null?esc(match.home_score)+' - '+esc(match.away_score):'';
  panel.innerHTML='<div class="match-details-heading"><strong>'+esc(match.home_team)+' '+score+' '+esc(match.away_team)+'</strong><span>'+esc(match.competition||'')+'</span></div>'+goalsHtml+videoHtml;
 }
