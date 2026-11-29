@@ -2,7 +2,7 @@
   "source": "ESPN public soccer scoreboard",
   "source_url": "https://www.espn.com/soccer/",
   "date": "2026-11-29",
-  "updated_at": "2026-11-29T14:35:58+00:00",
+  "updated_at": "2026-11-29T14:43:16+00:00",
   "count": 30,
   "coverage": [
     "eng.1",
@@ -21,6 +21,7 @@
     {
       "id": "401841328",
       "competition": "Brazilian Serie A",
+      "league_code": "bra.1",
       "competition_logo": "",
       "home_team": "Atlético-MG",
       "away_team": "Vasco da Gama",
@@ -38,6 +39,7 @@
     {
       "id": "401875031",
       "competition": "Italian Serie A",
+      "league_code": "ita.1",
       "competition_logo": "",
       "home_team": "Udinese",
       "away_team": "Fiorentina",
@@ -55,6 +57,7 @@
     {
       "id": "401879229",
       "competition": "English Premier League",
+      "league_code": "eng.1",
       "competition_logo": "",
       "home_team": "Everton",
       "away_team": "Liverpool",
@@ -72,6 +75,7 @@
     {
       "id": "401882787",
       "competition": "Spanish LALIGA",
+      "league_code": "esp.1",
       "competition_logo": "",
       "home_team": "Valencia",
       "away_team": "Osasuna",
@@ -89,6 +93,7 @@
     {
       "id": "401932120",
       "competition": "CAF Confederation Cup",
+      "league_code": "caf.confed",
       "competition_logo": "",
       "home_team": "AS Maniema Union",
       "away_team": "Singida Black Stars",
@@ -106,6 +111,7 @@
     {
       "id": "401874992",
       "competition": "Italian Serie A",
+      "league_code": "ita.1",
       "competition_logo": "",
       "home_team": "Sassuolo",
       "away_team": "Napoli",
@@ -123,6 +129,7 @@
     {
       "id": "401876393",
       "competition": "French Ligue 1",
+      "league_code": "fra.1",
       "competition_logo": "",
       "home_team": "AJ Auxerre",
       "away_team": "Marseille",
@@ -140,6 +147,7 @@
     {
       "id": "401879231",
       "competition": "English Premier League",
+      "league_code": "eng.1",
       "competition_logo": "",
       "home_team": "Brighton & Hove Albion",
       "away_team": "Newcastle United",
@@ -157,6 +165,7 @@
     {
       "id": "401879230",
       "competition": "English Premier League",
+      "league_code": "eng.1",
       "competition_logo": "",
       "home_team": "Crystal Palace",
       "away_team": "Hull City",
@@ -174,6 +183,7 @@
     {
       "id": "401879228",
       "competition": "English Premier League",
+      "league_code": "eng.1",
       "competition_logo": "",
       "home_team": "Fulham",
       "away_team": "AFC Bournemouth",
@@ -191,13 +201,14 @@
     {
       "id": "401879224",
       "competition": "English Premier League",
+      "league_code": "eng.1",
       "competition_logo": "",
       "home_team": "Sunderland",
       "away_team": "Tottenham Hotspur",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
       "home_score": "0",
-      "away_score": "0",
+      "away_score": "1",
       "time": "16:05",
       "status": "مباشر",
       "channel": "Peacock",
@@ -208,12 +219,13 @@
     {
       "id": "401884724",
       "competition": "German Bundesliga",
+      "league_code": "ger.1",
       "competition_logo": "",
       "home_team": "SC Freiburg",
       "away_team": "RB Leipzig",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png",
-      "home_score": "0",
+      "home_score": "1",
       "away_score": "0",
       "time": "16:30",
       "status": "مباشر",
@@ -225,6 +237,7 @@
     {
       "id": "401882794",
       "competition": "Spanish LALIGA",
+      "league_code": "esp.1",
       "competition_logo": "",
       "home_team": "Deportivo",
       "away_team": "Barcelona",
@@ -242,6 +255,7 @@
     {
       "id": "401932110",
       "competition": "CAF Confederation Cup",
+      "league_code": "caf.confed",
       "competition_logo": "",
       "home_team": "Al Ahly",
       "away_team": "CD Primeiro de Agosto",
@@ -259,6 +273,7 @@
     {
       "id": "401932106",
       "competition": "CAF Confederation Cup",
+      "league_code": "caf.confed",
       "competition_logo": "",
       "home_team": "Club Sportif Sfaxien",
       "away_team": "Associação Black Bulls",
@@ -276,6 +291,7 @@
     {
       "id": "401876386",
       "competition": "French Ligue 1",
+      "league_code": "fra.1",
       "competition_logo": "",
       "home_team": "Toulouse",
       "away_team": "Stade Rennais",
@@ -293,6 +309,7 @@
     {
       "id": "401878753",
       "competition": "English Premier League",
+      "league_code": "eng.1",
       "competition_logo": "",
       "home_team": "Arsenal",
       "away_team": "Manchester City",
@@ -310,6 +327,7 @@
     {
       "id": "401884725",
       "competition": "German Bundesliga",
+      "league_code": "ger.1",
       "competition_logo": "",
       "home_team": "TSG Hoffenheim",
       "away_team": "FC Augsburg",
@@ -327,6 +345,7 @@
     {
       "id": "401874769",
       "competition": "Italian Serie A",
+      "league_code": "ita.1",
       "competition_logo": "",
       "home_team": "AS Roma",
       "away_team": "Monza",
@@ -344,6 +363,7 @@
     {
       "id": "401882795",
       "competition": "Spanish LALIGA",
+      "league_code": "esp.1",
       "competition_logo": "",
       "home_team": "Celta Vigo",
       "away_team": "Villarreal",
@@ -361,6 +381,7 @@
     {
       "id": "401884727",
       "competition": "German Bundesliga",
+      "league_code": "ger.1",
       "competition_logo": "",
       "home_team": "Borussia Dortmund",
       "away_team": "Bayer Leverkusen",
@@ -378,6 +399,7 @@
     {
       "id": "401841333",
       "competition": "Brazilian Serie A",
+      "league_code": "bra.1",
       "competition_logo": "",
       "home_team": "Coritiba",
       "away_team": "Flamengo",
@@ -395,6 +417,7 @@
     {
       "id": "401841332",
       "competition": "Brazilian Serie A",
+      "league_code": "bra.1",
       "competition_logo": "",
       "home_team": "Vitória",
       "away_team": "Santos",
@@ -412,6 +435,7 @@
     {
       "id": "401932107",
       "competition": "CAF Confederation Cup",
+      "league_code": "caf.confed",
       "competition_logo": "",
       "home_team": "USM Alger",
       "away_team": "Réal Bamako",
@@ -429,6 +453,7 @@
     {
       "id": "401874994",
       "competition": "Italian Serie A",
+      "league_code": "ita.1",
       "competition_logo": "",
       "home_team": "Como",
       "away_team": "Juventus",
@@ -446,6 +471,7 @@
     {
       "id": "401876389",
       "competition": "French Ligue 1",
+      "league_code": "fra.1",
       "competition_logo": "",
       "home_team": "Lyon",
       "away_team": "AS Monaco",
@@ -463,6 +489,7 @@
     {
       "id": "401882788",
       "competition": "Spanish LALIGA",
+      "league_code": "esp.1",
       "competition_logo": "",
       "home_team": "Real Sociedad",
       "away_team": "Sevilla",
@@ -480,6 +507,7 @@
     {
       "id": "401841334",
       "competition": "Brazilian Serie A",
+      "league_code": "bra.1",
       "competition_logo": "",
       "home_team": "Corinthians",
       "away_team": "Grêmio",
@@ -497,6 +525,7 @@
     {
       "id": "401841331",
       "competition": "Brazilian Serie A",
+      "league_code": "bra.1",
       "competition_logo": "",
       "home_team": "Internacional",
       "away_team": "Red Bull Bragantino",
@@ -514,6 +543,7 @@
     {
       "id": "401841330",
       "competition": "Brazilian Serie A",
+      "league_code": "bra.1",
       "competition_logo": "",
       "home_team": "Mirassol",
       "away_team": "Athletico-PR",
