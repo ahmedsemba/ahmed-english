@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>طرق الدفع والاشتراك | منصة مستر أحمد السيد</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="logo.png">
+  <meta name="theme-color" content="#102a43">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="assistant-bot.css">
+  <script>
+    (function() {
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.classList.add('theme-light');
+      }
+    })();
+  </script>
+</head>
+<body data-page="payment">
+  <div class="site-top-bar">
+    <a href="index.html" class="top-back-btn">← العودة للرئيسية</a>
+    <span class="top-page-badge">💳 طرق الدفع والاشتراك</span>
+    <div class="top-actions">
+      <button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button>
+    </div>
+  </div>
+
+  <main class="container" style="max-width:980px;padding-top:22px">
+    <section id="paymentSection" class="payment-section-box" aria-label="طرق الدفع والاشتراك">
+      <h3 class="payment-section-title">💰 طرق الدفع والاشتراك</h3>
+      <p class="payment-section-sub">يمكنك سداد الاشتراك الشهري بسهولة عبر تطبيق إنستاباي أو أي محفظة إلكترونية (فودافون كاش / اتصالات كاش / أورنج كاش).</p>
+
+      <div class="lesson-prices" aria-label="أسعار الحصص">
+        <h4 class="lesson-prices-title">📚 أسعار الحصص</h4>
+        <p class="lesson-prices-note">سعر الحصة للطالب</p>
+        <div class="lesson-prices-grid">
+          <article class="lesson-price-card">
+            <h5>المرحلة الابتدائية</h5>
+            <div class="lesson-price-row"><span>برايفت</span><strong>100 جنيه</strong></div>
+            <div class="lesson-price-row"><span>مجموعة صغيرة</span><strong>50 جنيه</strong></div>
+          </article>
+          <article class="lesson-price-card">
+            <h5>المرحلة الإعدادية</h5>
+            <div class="lesson-price-row"><span>برايفت</span><strong>120 جنيه</strong></div>
+            <div class="lesson-price-row"><span>مجموعة صغيرة</span><strong>70 جنيه</strong></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="payment-methods-grid">
+        <div class="payment-card">
+          <div class="payment-card-info">
+            <span class="payment-card-name">⚡ إنستاباي أو محفظة إلكترونية</span>
+            <span class="payment-card-num">01116811324</span>
+          </div>
+          <button type="button" class="btn-copy-num" onclick="copyPaymentNumber()">📋 نسخ الرقم</button>
+        </div>
+      </div>
+
+      <a href="https://wa.me/201116811324" target="_blank" rel="noopener" class="payment-whatsapp-btn">
+        💬 تأكيد الدفع وإرسال الإيصال عبر واتساب
+      </a>
+    </section>
+  </main>
+
+  <script type="module" src="platform.js"></script>
+  <script src="assistant-bot-data.js" defer></script>
+  <script src="assistant-bot.js" defer></script>
+</body>
+</html>
