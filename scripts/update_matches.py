@@ -278,6 +278,12 @@ def attach_verified_highlights(session, matches):
         f"Attached {attached} match summaries from {len(official_channels)} approved official channels "
         f"({len(entries)} qualifying channel-feed uploads)."
     )
+    for match in matches:
+        if match.get("video_url"):
+            print(
+                f"VIDEO MATCH: {match.get('home_team')} - {match.get('away_team')} | "
+                f"{match.get('video_source')} | {match.get('video_title')} | {match.get('video_url')}"
+            )
 
 
 class BtolatFixturesParser(HTMLParser):
