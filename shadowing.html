@@ -10,13 +10,26 @@
 <body data-page="daily-conversations">
 <div class="site-top-bar"><a href="index.html" class="top-back-btn">← العودة للرئيسية</a><span class="top-page-badge">💬 محادثة اليوم</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
 <main class="container conversations-wrap">
-<section class="card conversations-hero"><span class="conversations-kicker">LISTEN • READ • LEARN</span><h1>💬 محادثات إنجليزية مسموعة</h1><p>اختر المرحلة، وابحث عن موضوع المحادثة، ثم استمع إلى الحوار أكثر من مرة.</p>
-<div class="conversation-filters"><label for="conversationGrade">المرحلة الدراسية</label><select id="conversationGrade"><option value="primary">المرحلة الابتدائية</option><option value="prep">المرحلة الإعدادية</option></select>
-<label for="conversationSearch">ابحث عن محادثة</label><input id="conversationSearch" type="search" placeholder="اكتب موضوع المحادثة بالإنجليزية أو العربية..."></div>
-<div class="conversation-count" id="conversationCount" aria-live="polite"></div></section>
-<section class="conversation-feature card"><div><small>DAILY PICK</small><h2>محادثة اليوم</h2><h3 id="dailyConversationTitle"></h3><p id="dailyConversationLevel"></p></div><button type="button" id="dailyConversationPlay" class="conversation-play">🔊 استمع لمحادثة اليوم</button></section>
-<section id="conversationList" class="conversation-grid" aria-live="polite"></section>
-<p class="conversation-footnote">الصوت يُشغَّل باستخدام الصوت الإنجليزي المتاح على جهاز الطالب أو في المتصفح؛ قد يختلف الصوت من جهاز لآخر. لا يحتاج القسم إلى ميكروفون أو اشتراك مدفوع.</p>
+<section class="card conversations-hero">
+  <span class="conversations-kicker">ONE CONVERSATION EVERY DAY</span>
+  <h1>💬 محادثة اليوم</h1>
+  <p>اختر مرحلتك الدراسية لتشاهد محادثة واحدة جديدة كل يوم، واقرأها ثم استمع إلى نطقها.</p>
+</section>
+<section class="stage-picker card" id="stagePicker" aria-label="اختيار المرحلة الدراسية">
+  <h2>أنت في أي مرحلة دراسية؟</h2>
+  <div class="stage-options">
+    <button type="button" class="stage-option" data-grade="primary"><span>🎒</span><strong>المرحلة الابتدائية</strong><small>Primary Stage</small></button>
+    <button type="button" class="stage-option" data-grade="prep"><span>📘</span><strong>المرحلة الإعدادية</strong><small>Preparatory Stage</small></button>
+  </div>
+</section>
+<section class="daily-conversation card" id="dailyConversation" hidden aria-live="polite">
+  <div class="daily-conversation-top"><div><small>YOUR DAILY ENGLISH PRACTICE</small><h2>محادثة اليوم</h2></div><button type="button" class="change-stage" id="changeStage">تغيير المرحلة</button></div>
+  <div class="daily-conversation-meta" id="dailyConversationMeta"></div>
+  <h3 id="dailyConversationTitle" lang="en" dir="ltr"></h3>
+  <div class="daily-conversation-lines" id="dailyConversationLines" lang="en" dir="ltr"></div>
+  <div class="daily-conversation-actions"><button type="button" id="dailyConversationPlay" class="conversation-play">🔊 استمع للمحادثة</button><button type="button" id="dailyConversationStop" class="conversation-stop" disabled>⏹ إيقاف الصوت</button></div>
+  <p class="conversation-footnote">الصوت يُشغَّل باستخدام النطق الإنجليزي المتاح على جهازك أو المتصفح، وقد تختلف جودته من جهاز لآخر.</p>
+</section>
 </main>
 <script type="module" src="platform.js"></script><script src="shadowing.js" defer></script><script src="assistant-bot-data.js" defer></script><script src="assistant-bot.js" defer></script>
 </body></html>
