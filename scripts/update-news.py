@@ -12,7 +12,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-FEED_URL = "https://www.youm7.com/rss/rss"
+FEED_URL = "https://www.youm7.com/rss/SectionRss?SectionID=65"
 OUTPUT = Path("news-data.json")
 CAIRO = ZoneInfo("Africa/Cairo")
 
@@ -43,20 +43,20 @@ def cairo_label(value):
 def main():
     request = urllib.request.Request(
         FEED_URL,
-        headers={"User-Agent": "Mozilla/5.0 (compatible; AhmedEnglishNewsBot/1.0)"}
+        headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36", "Accept": "application/rss+xml, application/xml, text/xml, */*", "Accept-Language": "ar-EG,ar;q=0.9,en;q=0.8", "Referer": "https://www.youm7.com/", "Cache-Control": "no-cache"}
     )
     # Retry brief RSS outages instead of failing the scheduled refresh immediately.
     last_error = None
-    for attempt in range(3):
+    for attempt in range(5):
         try:
             with urllib.request.urlopen(request, timeout=30) as response:
                 xml_data = response.read()
             break
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
             last_error = exc
-            if attempt == 2:
+            if attempt == 4:
                 raise RuntimeError("Youm7 RSS unavailable after 3 attempts: " + str(exc)) from exc
-            time.sleep(3 * (attempt + 1))
+            time.sleep(5 * (attempt + 1))
 
     root = parse_feed(xml_data)
     items = []
@@ -65,7 +65,7 @@ def main():
         link = (item.findtext("link") or "").strip()
         description = clean_text(item.findtext("description"))
         pub_date = (item.findtext("pubDate") or "").strip()
-        if not title or not link.startswith("https://www.youm7.com/"):
+        if not title or not link.startswith(("https://www.youm7.com/", "http://www.youm7.com/", "https://youm7.com/")):
             continue
         items.append({
             "category": "breaking",
