@@ -54,7 +54,7 @@ function render(){
    const center=hasScore?'<div class="match-score">'+esc(m.home_score)+' - '+esc(m.away_score)+'</div>':'<div class="match-time">'+esc(m.time||'--:--')+'</div>';
    const statusClass=isLive(m)?'live':isFinished(m)?'finished':'';
    const rawChannel=String(m.channel||'').trim();
-   const channel=rawChannel||'لم تُحدد بعد';
+   const channel=m.channel_source==='YallaKora'&&rawChannel?rawChannel:'لم تُحدد بعد';
    html+='<article class="match-card"><div class="match-team home">'+(homeLogo?'<img src="'+esc(homeLogo)+'" alt="" loading="lazy">':'')+'<span>'+esc(m.home_team)+'</span></div><div class="match-center">'+center+'<span class="match-status '+statusClass+'">'+esc(displayedStatus(m))+'</span></div><div class="match-team away">'+(awayLogo?'<img src="'+esc(awayLogo)+'" alt="" loading="lazy">':'')+'<span>'+esc(m.away_team)+'</span></div><div class="match-extra"><span class="match-channel">📺 القناة الناقلة: '+esc(channel)+'</span></div></article>';
   }
   html+='</section>';
