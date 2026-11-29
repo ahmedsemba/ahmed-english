@@ -29,6 +29,18 @@ function render(){
   const voice=speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(voice)utterance.voice=voice;speechSynthesis.speak(utterance);
  }));
 }
-const freshUrl=dataUrl+'?v='+Date.now();
-fetch(freshUrl,{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('News unavailable');return response.json();}).then(data=>{state.items=Array.isArray(data.items)?data.items:[];render();}).catch(()=>{root.innerHTML='<div class="news-heading"><div><span class="news-eyebrow">LEARN ENGLISH WITH THE NEWS</span><h2>📰 خبر اليوم</h2><p>الأخبار غير متاحة مؤقتًا. حاول مرة أخرى لاحقًا.</p></div></div><p class="news-empty">تعذر تحميل الأخبار الآن.</p>';});
+async function loadNews(){
+ try{
+  const response=await fetch(dataUrl+'?v='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw new Error('News unavailable');
+  const data=await response.json();
+  state.items=Array.isArray(data.items)?data.items:[];
+  render();
+ }catch(error){
+  if(!state.items.length)root.innerHTML='<div class="news-heading"><div><span class="news-eyebrow">LEARN ENGLISH WITH THE NEWS</span><h2>📰 خبر اليوم</h2><p>الأخبار غير متاحة مؤقتًا. حاول مرة أخرى لاحقًا.</p></div></div><p class="news-empty">تعذر تحميل الأخبار الآن.</p>';
+ }
+}
+loadNews();
+// Refresh displayed news every minute; GitHub Actions fetches fresh news every five minutes.
+setInterval(loadNews,60*1000);
 })();

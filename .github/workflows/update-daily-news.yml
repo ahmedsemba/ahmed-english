@@ -1,16 +1,17 @@
 name: Update daily English news
 on:
   schedule:
-    - cron: '15 */3 * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
 concurrency:
   group: daily-news-update
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   update-news:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
