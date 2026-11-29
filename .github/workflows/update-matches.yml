@@ -42,6 +42,12 @@ jobs:
             git commit -m "Update live match scores"
             # The source files may be updated while this scheduled job is running.
             # Rebase the generated data commit onto the latest main before pushing.
-            git pull --rebase origin main
+            if ! git pull --rebase origin main; then
+              # Another scheduled run may have updated this same generated file.
+              # Keep this run's freshly generated match data and finish the rebase.
+              git checkout --theirs matches-data.json
+              git add matches-data.json
+              GIT_EDITOR=true git rebase --continue
+            fi
             git push origin HEAD:main
           fi
