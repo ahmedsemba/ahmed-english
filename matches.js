@@ -23,6 +23,14 @@ function kickoffDate(m){
  const value=new Date(state.date+'T'+m.time+':00'+offset);
  return Number.isNaN(value.getTime())?null:value;
 }
+function renderAvailableHighlights(){
+ const videos=state.items.filter(m=>isFinished(m)&&youtubeEmbedUrl(m.video_url));
+ if(!videos.length)return '';
+ return '<section class="available-highlights"><div class="available-highlights-heading"><h2>🎬 ملخصات المباريات المتاحة</h2><span>'+videos.length+' ملخص</span></div><div class="available-highlights-grid">'+videos.map(m=>{
+  const url=youtubeEmbedUrl(m.video_url);
+  return '<article class="available-highlight-card"><div class="available-highlight-title"><strong>'+esc(m.home_team)+' × '+esc(m.away_team)+'</strong><span>'+esc(m.video_source||'مصدر رسمي')+'</span></div><div class="available-highlight-player"><iframe src="'+esc(url)+'" title="'+esc(m.video_title||'ملخص المباراة')+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p>'+esc(m.video_title||'ملخص المباراة')+'</p><a href="'+esc(m.video_url)+'" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube</a></article>';
+ }).join('')+'</div></section>';
+}
 function displayedStatus(m){
  const status=String(m.status||'لم تبدأ');
  if(/لم تبدأ|لم تبدا/.test(status)){
@@ -42,6 +50,7 @@ function render(){
  const counts={all:state.items.length,live:state.items.filter(isLive).length,finished:state.items.filter(isFinished).length,upcoming:state.items.filter(m=>!isLive(m)&&!isFinished(m)).length};
  const dateLabel=state.date?new Date(state.date+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'}):'مباريات اليوم';
  let html='<div class="matches-heading"><div><span class="matches-eyebrow">TODAY\'S FOOTBALL FIXTURES</span><h1>⚽ مباريات اليوم</h1><p>'+esc(dateLabel)+' · '+state.items.length+' مباراة · النتائج: <a href="https://www.espn.com/soccer/" target="_blank" rel="noopener noreferrer">ESPN</a> · مصادر الملخصات الرسمية: <a href="https://www.youtube.com/@beINSPORTS" target="_blank" rel="noopener noreferrer">beIN</a>، <a href="https://www.youtube.com/@UEFA" target="_blank" rel="noopener noreferrer">UEFA</a>، <a href="https://www.youtube.com/@LaLiga" target="_blank" rel="noopener noreferrer">LALIGA</a>، <a href="https://www.youtube.com/@CAF_TV" target="_blank" rel="noopener noreferrer">CAF</a>، <a href="https://www.youtube.com/@SportsUnitedeg" target="_blank" rel="noopener noreferrer">Sports United</a></p></div><div class="matches-meta"><span>آخر تحديث: '+esc(state.updatedAt?new Date(state.updatedAt).toLocaleString('ar-EG'):'لم يتم التحديث بعد')+'</span><button type="button" class="matches-refresh" id="matchesRefresh">↻ تحديث</button></div></div>';
+ html+=renderAvailableHighlights();
  const filters=[['all','كل المباريات'],['live','مباشر الآن'],['upcoming','لم تبدأ'],['finished','انتهت']];
  html+='<div class="matches-filters" role="group" aria-label="تصفية المباريات">'+filters.map(([key,label])=>'<button type="button" class="matches-filter '+(state.filter===key?'active':'')+'" data-filter="'+key+'">'+label+' ('+counts[key]+')</button>').join('')+'</div>';
  if(!items.length){html+='<p class="matches-empty">'+(state.items.length?'لا توجد مباريات في هذا التصنيف.':'لا توجد مباريات معلنة اليوم حتى الآن.')+'</p>';root.innerHTML=html;bind();return;}
