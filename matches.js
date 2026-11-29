@@ -44,5 +44,6 @@ async function load(){
  }catch(error){root.innerHTML='<p class="matches-empty">تعذر تحميل المباريات مؤقتًا. حاول مرة أخرى بعد قليل.</p>';}
 }
 load();
-setInterval(load,15*60*1000);
+// Refresh the displayed data every minute; the source file is updated by GitHub Actions every 5 minutes.
+setInterval(load,60*1000);
 })();
