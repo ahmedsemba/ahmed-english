@@ -1,6 +1,6 @@
 const SOURCES = {
   gold: "https://golden-circle.net/ar/prices",
-  currency: "https://www.cbe.org.eg/ar/economic-research/statistics/exchange-rates",
+  currency: "https://www.cbe.org.eg/en/economic-research/statistics/cbe-exchange-rates",
   prayer: "https://www.esa.gov.eg/praytimes.aspx"
 };
 
