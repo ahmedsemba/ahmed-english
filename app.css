@@ -198,6 +198,11 @@ header.main-header {
   gap: 5px;
 }
 
+.btn-header-install .install-btn-icon {
+  font-size: 10px;
+  line-height: 1;
+}
+
 .btn-header-pay {
   background: #0f766e;
   color: #fff;
