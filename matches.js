@@ -53,7 +53,8 @@ function render(){
    const hasScore=(isLive(m)||isFinished(m))&&m.home_score!==null&&m.away_score!==null&&m.home_score!==''&&m.away_score!=='';
    const center=hasScore?'<div class="match-score">'+esc(m.home_score)+' - '+esc(m.away_score)+'</div>':'<div class="match-time">'+esc(m.time||'--:--')+'</div>';
    const statusClass=isLive(m)?'live':isFinished(m)?'finished':'';
-   const channel=String(m.channel||'').trim()||'لم تُحدد بعد';
+   const rawChannel=String(m.channel||'').trim();
+   const channel=/be\\s?in|بي\\s?إن|on\\s?time|اون|أون|\\bssc\\b|أبوظبي|ad sports|الكأس|الكاس|الرياضية السعودية/i.test(rawChannel)?rawChannel:'لم تُحدد بعد';
    html+='<article class="match-card"><div class="match-team home">'+(homeLogo?'<img src="'+esc(homeLogo)+'" alt="" loading="lazy">':'')+'<span>'+esc(m.home_team)+'</span></div><div class="match-center">'+center+'<span class="match-status '+statusClass+'">'+esc(displayedStatus(m))+'</span></div><div class="match-team away">'+(awayLogo?'<img src="'+esc(awayLogo)+'" alt="" loading="lazy">':'')+'<span>'+esc(m.away_team)+'</span></div><div class="match-extra"><span class="match-channel">📺 القناة الناقلة: '+esc(channel)+'</span></div></article>';
   }
   html+='</section>';
