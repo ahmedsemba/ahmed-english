@@ -719,3 +719,63 @@ button:hover {
     margin-bottom: 8px;
   }
 }
+
+
+/* أسعار الحصص داخل قسم التواصل والدفع */
+.lesson-prices {
+  margin: 18px 0 20px;
+  padding: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  background: var(--bg-body);
+}
+.lesson-prices-title {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 17px;
+  font-weight: 900;
+}
+.lesson-prices-note {
+  margin: 4px 0 12px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.lesson-prices-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.lesson-price-card {
+  padding: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-surface);
+  text-align: right;
+}
+.lesson-price-card h5 {
+  margin: 0 0 10px;
+  color: var(--accent-teal-light);
+  font-size: 15px;
+  font-weight: 900;
+}
+.lesson-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  color: var(--text-main);
+  font-size: 14px;
+  border-top: 1px solid var(--border-color);
+}
+.lesson-price-row strong {
+  color: var(--text-main);
+  font-size: 15px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .lesson-prices { padding: 12px; }
+  .lesson-prices-grid { grid-template-columns: 1fr; gap: 9px; }
+  .lesson-price-card { padding: 12px; }
+}
