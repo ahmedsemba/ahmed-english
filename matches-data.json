@@ -2,7 +2,7 @@
   "source": "ESPN fixtures and scores; Btolat Egyptian fixtures",
   "source_url": "https://www.espn.com/soccer/",
   "date": "2026-11-29",
-  "updated_at": "2026-11-29T20:37:01+00:00",
+  "updated_at": "2026-11-29T20:37:44+00:00",
   "count": 17,
   "coverage": [
     "eng.1",
@@ -67,10 +67,11 @@
       "away_score": "0",
       "time": "15:00",
       "status": "انتهت",
-      "channel": "",
+      "channel": "بى ان سبورت اكسترا 3",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401932120/singida-black-stars-as-maniema-union",
-      "source": "ESPN"
+      "source": "ESPN",
+      "channel_source": "YallaKora"
     },
     {
       "id": "401876393",
@@ -161,10 +162,11 @@
       "away_score": "2",
       "time": "16:05",
       "status": "انتهت",
-      "channel": "",
+      "channel": "beIN SPORTS 1",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401879224/tottenham-hotspur-sunderland",
-      "source": "ESPN"
+      "source": "ESPN",
+      "channel_source": "YallaKora"
     },
     {
       "id": "401882794",
@@ -179,10 +181,11 @@
       "away_score": "5",
       "time": "17:15",
       "status": "انتهت",
-      "channel": "",
+      "channel": "beIN SPORTS 2",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401882794/barcelona-deportivo",
-      "source": "ESPN"
+      "source": "ESPN",
+      "channel_source": "YallaKora"
     },
     {
       "id": "401932110",
@@ -197,10 +200,11 @@
       "away_score": "0",
       "time": "18:00",
       "status": "انتهت",
-      "channel": "",
+      "channel": "beIN SPORTS 3",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401932110/cd-primeiro-de-agosto-al-ahly",
-      "source": "ESPN"
+      "source": "ESPN",
+      "channel_source": "YallaKora"
     },
     {
       "id": "401932106",
