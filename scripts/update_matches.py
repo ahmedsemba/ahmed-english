@@ -127,7 +127,7 @@ def attach_btolat_videos(matches, session):
                     and any(term and term in title for term in away_terms)):
                 continue
             # Prefer full match goals/highlights or match summaries, not single-goal clips.
-            if not any(word in title for word in ("اهداف مباراة", "ملخص مباراة", "اهداف وملخص")):
+            if not any(word in title for word in ("اهداف مباراه", "ملخص مباراه", "اهداف وملخص")):
                 continue
             match["video_url"] = video["url"]
             match["video_title"] = video["title"]
