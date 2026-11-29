@@ -47,7 +47,7 @@ def local_time(value):
         return "--:--"
 
 
-def parse_event(event, league_name):
+def parse_event(event, league_name, league_code):
     competitions = event.get("competitions") or []
     if not competitions:
         return None
@@ -73,6 +73,7 @@ def parse_event(event, league_name):
     return {
         "id": str(event.get("id", "")),
         "competition": league_name or event.get("name", "مباريات أخرى"),
+        "league_code": league_code,
         "competition_logo": "",
         "home_team": home_team.get("displayName") or home_team.get("name") or "الفريق صاحب الأرض",
         "away_team": away_team.get("displayName") or away_team.get("name") or "الفريق الضيف",
@@ -110,7 +111,7 @@ def main():
             if league_items:
                 league_name = league_items[0].get("name", "")
             for event in payload.get("events") or []:
-                parsed = parse_event(event, league_name)
+                parsed = parse_event(event, league_name, league)
                 if parsed and parsed["id"]:
                     matches.append(parsed)
         except Exception as exc:
