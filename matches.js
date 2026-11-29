@@ -29,7 +29,7 @@ function displayedStatus(m){
 }
 function leagueCode(m){
  if(m.league_code)return m.league_code;
- const map={'Premier League':'eng.1','LaLiga':'esp.1','Bundesliga':'ger.1','Serie A':'ita.1','Ligue 1':'fra.1','UEFA Champions League':'uefa.champions','UEFA Europa League':'uefa.europa','Major League Soccer':'usa.1','Campeonato Brasileiro Série A':'bra.1','FIFA World Cup':'fifa.world','CAF Confederation Cup':'caf.confed'};
+ const map={'Premier League':'eng.1','English Premier League':'eng.1','LaLiga':'esp.1','Spanish LALIGA':'esp.1','Bundesliga':'ger.1','German Bundesliga':'ger.1','Serie A':'ita.1','Italian Serie A':'ita.1','Ligue 1':'fra.1','French Ligue 1':'fra.1','UEFA Champions League':'uefa.champions','UEFA Europa League':'uefa.europa','Major League Soccer':'usa.1','Campeonato Brasileiro Série A':'bra.1','Brazilian Serie A':'bra.1','FIFA World Cup':'fifa.world','CAF Confederation Cup':'caf.confed'};
  return map[m.competition]||'';
 }
 function filtered(){return state.items.filter(m=>state.filter==='all'||(state.filter==='live'&&isLive(m))||(state.filter==='finished'&&isFinished(m))||(state.filter==='upcoming'&&!isLive(m)&&!isFinished(m)));}
