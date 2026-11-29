@@ -339,7 +339,7 @@ def main():
     }
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     video_count = sum(1 for match in matches if match.get("video_url"))
-    print(f"Saved {len(matches)} selected matches; attached {video_count} Btolat videos.")
+    print(f"Saved {len(matches)} selected matches; attached {video_count} YouTube search links.")
     if failures:
         print("Unavailable competitions: " + "; ".join(failures))
 
