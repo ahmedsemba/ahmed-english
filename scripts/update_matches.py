@@ -540,7 +540,15 @@ def same_team_name(source_name, yalla_name):
             source_terms.update(normalize(alias) for alias in aliases)
         if normalize(yalla_name) in {normalize(alias) for alias in aliases}:
             yalla_terms.add(normalize(yalla_name))
-    return bool(source_terms.intersection(yalla_terms))
+    if source_terms.intersection(yalla_terms):
+        return True
+    # Accept a longer official Arabic display name containing a known short alias.
+    return any(
+        len(short) >= 5 and short in long
+        for left in source_terms
+        for right in yalla_terms
+        for short, long in ((left, right), (right, left))
+    )
 
 def attach_yallakora_channels(session, matches, match_date):
     """Attach Egypt-facing broadcaster names from YallaKora's official match center."""
