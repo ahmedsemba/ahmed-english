@@ -185,6 +185,8 @@ header.main-header {
 }
 
 .btn-header-install {
+  width: auto;
+  flex: 0 0 auto;
   background: var(--accent-green);
   color: #fff;
   border: none;
