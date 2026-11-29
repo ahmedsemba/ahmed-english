@@ -1,6 +1,7 @@
 name: Update ESPN live matches
 on:
   schedule:
+    # Run every five minutes; keep scheduled runs from cancelling one another.
     - cron: "*/5 * * * *"
   workflow_dispatch:
   push:
@@ -13,7 +14,7 @@ permissions:
   contents: write
 concurrency:
   group: update-live-matches
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   update-matches:
     runs-on: ubuntu-latest
