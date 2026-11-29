@@ -1,9 +1,8 @@
 {
-  "source": "ESPN fixtures and scores; Btolat Egyptian fixtures and match goals",
+  "source": "ESPN fixtures and scores; Btolat Egyptian fixtures; YouTube highlight search links",
   "source_url": "https://www.espn.com/soccer/",
-  "video_source_url": "https://mobile.btolat.com/video/type/15/أهداف-المباريات",
   "date": "2026-11-29",
-  "updated_at": "2026-11-29T15:41:57+00:00",
+  "updated_at": "2026-11-29T17:48:53+00:00",
   "count": 17,
   "coverage": [
     "eng.1",
@@ -34,9 +33,9 @@
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401879229/liverpool-everton",
       "source": "ESPN",
-      "video_url": "https://mobile.btolat.com/video/96577",
-      "video_title": "اهداف مباراة ليفربول وايفرتون (1-1) الدوري الانجليزي",
-      "video_source": "Btolat"
+      "video_url": "https://www.youtube.com/results?search_query=Everton+Liverpool+English+Premier+League+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
+      "video_title": "ابحث عن ملخص المباراة على YouTube",
+      "video_source": "YouTube"
     },
     {
       "id": "401882787",
@@ -54,7 +53,10 @@
       "channel": "ESPN Deportes، ESPN+",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401882787/osasuna-valencia",
-      "source": "ESPN"
+      "source": "ESPN",
+      "video_url": "https://www.youtube.com/results?search_query=Valencia+Osasuna+Spanish+LALIGA+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
+      "video_title": "ابحث عن ملخص المباراة على YouTube",
+      "video_source": "YouTube"
     },
     {
       "id": "401932120",
@@ -73,9 +75,9 @@
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401932120/singida-black-stars-as-maniema-union",
       "source": "ESPN",
-      "video_url": "https://mobile.btolat.com/video/96586",
-      "video_title": "اهداف مباراة مانيما وسينجيدا بلاك ستارز (2-0) كأس الكونفيدرالية",
-      "video_source": "Btolat"
+      "video_url": "https://www.youtube.com/results?search_query=AS+Maniema+Union+Singida+Black+Stars+CAF+Confederation+Cup+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
+      "video_title": "ابحث عن ملخص المباراة على YouTube",
+      "video_source": "YouTube"
     },
     {
       "id": "401876393",
@@ -89,11 +91,14 @@
       "home_score": "0",
       "away_score": "2",
       "time": "16:00",
-      "status": "مباشر",
+      "status": "انتهت",
       "channel": "beIn Sports",
       "round": "",
-      "url": "https://www.espn.com/soccer/match/_/gameId/401876393",
-      "source": "ESPN"
+      "url": "https://www.espn.com/soccer/match/_/gameId/401876393/marseille-aj-auxerre",
+      "source": "ESPN",
+      "video_url": "https://www.youtube.com/results?search_query=AJ+Auxerre+Marseille+French+Ligue+1+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
+      "video_title": "ابحث عن ملخص المباراة على YouTube",
+      "video_source": "YouTube"
     },
     {
       "id": "401879231",
@@ -107,14 +112,14 @@
       "home_score": "0",
       "away_score": "1",
       "time": "16:05",
-      "status": "مباشر",
+      "status": "انتهت",
       "channel": "USA Net، Universo",
       "round": "",
-      "url": "https://www.espn.com/soccer/match/_/gameId/401879231",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401879231/newcastle-united-brighton-hove-albion",
       "source": "ESPN",
-      "video_url": "https://mobile.btolat.com/video/96581",
-      "video_title": "اهداف مباراة برايتون ونيوكاسل يونايتد الدوري الإنجليزي",
-      "video_source": "Btolat"
+      "video_url": "https://www.youtube.com/results?search_query=Brighton+%26+Hove+Albion+Newcastle+United+English+Premier+League+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
+      "video_title": "ابحث عن ملخص المباراة على YouTube",
+      "video_source": "YouTube"
     },
     {
       "id": "401879230",
@@ -125,14 +130,17 @@
       "away_team": "Hull City",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
-      "home_score": "0",
-      "away_score": "2",
+      "home_score": "2",
+      "away_score": "3",
       "time": "16:05",
-      "status": "مباشر",
+      "status": "انتهت",
       "channel": "Peacock",
       "round": "",
-      "url": "https://www.espn.com/soccer/match/_/gameId/401879230",
-      "source": "ESPN"
+      "url": "https://www.espn.com/soccer/match/_/gameId/401879230/hull-city-crystal-palace",
+      "source": "ESPN",
+      "video_url": "https://www.youtube.com/results?search_query=Crystal+Palace+Hull+City+English+Premier+League+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
+      "video_title": "ابحث عن ملخص المباراة على YouTube",
+      "video_source": "YouTube"
     },
     {
       "id": "401879228",
@@ -146,11 +154,14 @@
       "home_score": "1",
       "away_score": "2",
       "time": "16:05",
-      "status": "مباشر",
+      "status": "انتهت",
       "channel": "Peacock",
       "round": "",
-      "url": "https://www.espn.com/soccer/match/_/gameId/401879228",
-      "source": "ESPN"
+      "url": "https://www.espn.com/soccer/match/_/gameId/401879228/afc-bournemouth-fulham",
+      "source": "ESPN",
+      "video_url": "https://www.youtube.com/results?search_query=Fulham+AFC+Bournemouth+English+Premier+League+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
+      "video_title": "ابحث عن ملخص المباراة على YouTube",
+      "video_source": "YouTube"
     },
     {
       "id": "401879224",
@@ -164,14 +175,14 @@
       "home_score": "0",
       "away_score": "2",
       "time": "16:05",
-      "status": "مباشر",
+      "status": "انتهت",
       "channel": "Peacock",
       "round": "",
-      "url": "https://www.espn.com/soccer/match/_/gameId/401879224",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401879224/tottenham-hotspur-sunderland",
       "source": "ESPN",
-      "video_url": "https://mobile.btolat.com/video/96584",
-      "video_title": "اهداف مباراة توتنهام وسندرلاند في الدوري الانجليزي",
-      "video_source": "Btolat"
+      "video_url": "https://www.youtube.com/results?search_query=Sunderland+Tottenham+Hotspur+English+Premier+League+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
+      "video_title": "ابحث عن ملخص المباراة على YouTube",
+      "video_source": "YouTube"
     },
     {
       "id": "401882794",
@@ -183,13 +194,16 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
       "home_score": "1",
-      "away_score": "2",
+      "away_score": "5",
       "time": "17:15",
-      "status": "مباشر",
+      "status": "انتهت",
       "channel": "ESPN Deportes، ESPN+",
       "round": "",
-      "url": "https://www.espn.com/soccer/match/_/gameId/401882794",
-      "source": "ESPN"
+      "url": "https://www.espn.com/soccer/match/_/gameId/401882794/barcelona-deportivo",
+      "source": "ESPN",
+      "video_url": "https://www.youtube.com/results?search_query=Deportivo+Barcelona+Spanish+LALIGA+%D9%85%D9%84%D8%AE%D8%B5+%D8%A3%D9%87%D8%AF%D8%A7%D9%81+%D8%A7%D9%84%D9%85%D8%A8%D8%A7%D8%B1%D8%A7%D8%A9",
+      "video_title": "ابحث عن ملخص المباراة على YouTube",
+      "video_source": "YouTube"
     },
     {
       "id": "401932110",
@@ -200,13 +214,13 @@
       "away_team": "CD Primeiro de Agosto",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10207.png",
       "away_logo": "",
-      "home_score": "0",
+      "home_score": "3",
       "away_score": "0",
       "time": "18:00",
-      "status": "لم تبدأ",
+      "status": "مباشر",
       "channel": "",
       "round": "",
-      "url": "https://www.espn.com/soccer/match/_/gameId/401932110/cd-primeiro-de-agosto-al-ahly",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401932110",
       "source": "ESPN"
     },
     {
@@ -218,13 +232,13 @@
       "away_team": "Associação Black Bulls",
       "home_logo": "",
       "away_logo": "",
-      "home_score": "0",
+      "home_score": "1",
       "away_score": "0",
       "time": "18:00",
-      "status": "لم تبدأ",
+      "status": "مباشر",
       "channel": "",
       "round": "",
-      "url": "https://www.espn.com/soccer/match/_/gameId/401932106/associacao-black-bulls-club-sportif-sfaxien",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401932106",
       "source": "ESPN"
     },
     {
@@ -236,13 +250,13 @@
       "away_team": "Stade Rennais",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/179.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/169.png",
-      "home_score": "0",
+      "home_score": "3",
       "away_score": "0",
       "time": "18:15",
-      "status": "لم تبدأ",
+      "status": "مباشر",
       "channel": "beIn Sports",
       "round": "",
-      "url": "https://www.espn.com/soccer/match/_/gameId/401876386/stade-rennais-toulouse",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401876386",
       "source": "ESPN"
     },
     {
@@ -254,13 +268,13 @@
       "away_team": "Manchester City",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
-      "home_score": "0",
-      "away_score": "0",
+      "home_score": "1",
+      "away_score": "2",
       "time": "18:30",
-      "status": "لم تبدأ",
+      "status": "مباشر",
       "channel": "USA Net، Tele",
       "round": "",
-      "url": "https://www.espn.com/soccer/match/_/gameId/401878753/manchester-city-arsenal",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401878753",
       "source": "ESPN"
     },
     {
@@ -273,12 +287,12 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
       "home_score": "0",
-      "away_score": "0",
+      "away_score": "1",
       "time": "19:30",
-      "status": "لم تبدأ",
+      "status": "مباشر",
       "channel": "ESPN Deportes، ESPN+",
       "round": "",
-      "url": "https://www.espn.com/soccer/match/_/gameId/401882795/villarreal-celta-vigo",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401882795",
       "source": "ESPN"
     },
     {
