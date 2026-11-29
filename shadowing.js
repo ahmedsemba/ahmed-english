@@ -20,7 +20,7 @@ const challenges = [
 ];
 const $=id=>document.getElementById(id);
 const grade=$('shadowGrade'), result=$('shadowResult'), status=$('shadowStatus'), record=$('shadowRecord');
-let current,recognition=null;
+let current,recognition=null,isRecording=false;
 const dayNumber=()=>{const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));return Math.floor(Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day))/86400000);};
 function selectChallenge(){
  const list=challenges.filter(x=>x.g===grade.value), item=list[dayNumber()%list.length]; current=item;
@@ -42,16 +42,17 @@ function score(expected,heard){
  return Math.max(0,Math.round((1-dp[a.length][b.length]/Math.max(a.length,b.length,1))*100));
 }
 function startRecognition(){
+ if(isRecording && recognition){recognition.stop();return;}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){status.textContent='المتصفح لا يدعم التعرف على الكلام. جرّب Google Chrome على الهاتف.';return;}
  if(!navigator.mediaDevices && !location.protocol.includes('https')){status.textContent='يلزم فتح الصفحة عبر اتصال آمن HTTPS.';return;}
  window.speechSynthesis?.cancel();recognition=new SR();recognition.lang='en-US';recognition.continuous=true;recognition.interimResults=true;
  let heard='';
- recognition.onstart=()=>{record.disabled=true;record.textContent='🎙️ جاري الاستماع...';status.textContent='تحدث الآن وقلّد الحوار بالترتيب.';};
+ recognition.onstart=()=>{isRecording=true;record.disabled=false;record.textContent='⏹ إيقاف التسجيل وإنهاء التقييم';status.textContent='تحدث الآن وقلّد الحوار بالترتيب.';};
  recognition.onresult=e=>{heard='';for(let i=0;i<e.results.length;i++)heard+=e.results[i][0].transcript+' ';};
  recognition.onerror=e=>{status.textContent=e.error==='not-allowed'?'لم يتم السماح باستخدام الميكروفون. اسمح للمتصفح باستخدامه ثم حاول مرة أخرى.':'تعذر التقاط الصوت: '+e.error;};
  recognition.onend=()=>{
- record.disabled=false;record.textContent='🎙️ أعد المحاولة';
+ isRecording=false;record.disabled=false;record.textContent='🎙️ أعد المحاولة';
  if(!heard.trim()){status.textContent='لم نلتقط كلامًا واضحًا. حاول في مكان هادئ وتأكد من الميكروفون.';return;}
  const expected=current.lines.join(' '),pct=score(expected,heard);
  result.hidden=false;result.replaceChildren();
@@ -62,7 +63,7 @@ function startRecognition(){
  const transcript=document.createElement('p');transcript.className='shadowing-heard';transcript.textContent=heard;
  result.append(heading,value,detail,heardTitle,transcript);status.textContent='انتهت المحاولة. يمكنك إعادة التسجيل.';
  };
- try{recognition.start();}catch(e){record.disabled=false;status.textContent='تعذر بدء التسجيل. انتظر لحظة ثم حاول مرة أخرى.';}
+ try{recognition.start();}catch(e){isRecording=false;record.disabled=false;record.textContent='🎙️ ابدأ التسجيل والتقييم';status.textContent='تعذر بدء التسجيل. انتظر لحظة ثم حاول مرة أخرى.';}
 }
 grade.addEventListener('change',selectChallenge);$('shadowPlay').addEventListener('click',speak);$('shadowStop').addEventListener('click',()=>speechSynthesis?.cancel());record.addEventListener('click',startRecognition);
 selectChallenge();
