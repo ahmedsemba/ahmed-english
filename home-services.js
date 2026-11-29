@@ -8,7 +8,7 @@
 
   const sources = {
     gold: { title: 'أسعار الذهب في مصر', url: 'https://golden-circle.net/ar/prices', label: 'Golden Circle' },
-    currency: { title: 'أسعار العملات', url: 'https://www.cbe.org.eg/ar/economic-research/statistics/exchange-rates', label: 'البنك المركزي المصري' },
+    currency: { title: 'أسعار العملات', url: 'https://www.cbe.org.eg/ar/economic-research/statistics/exchange-rates', label: 'بنك مصر' },
     prayer: { title: 'مواقيت الصلاة في مصر', url: 'https://www.esa.gov.eg/praytimes.aspx', label: 'الهيئة المصرية العامة للمساحة' },
     traffic: { title: 'حركة المرور', label: 'خرائط Google' }
   };
