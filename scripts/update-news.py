@@ -21,6 +21,15 @@ def clean_text(value):
     return re.sub(r"\s+", " ", value).strip()
 
 
+def parse_feed(xml_data):
+    # Some responses contain more than one RSS root element. Wrapping the
+    # document fragments in one root lets us safely read all item elements.
+    xml_text = xml_data.decode("utf-8-sig", errors="replace")
+    xml_text = re.sub(r"<\?xml[^>]*\?>", "", xml_text, flags=re.IGNORECASE)
+    xml_text = re.sub(r"<!DOCTYPE[^>]*>", "", xml_text, flags=re.IGNORECASE)
+    return ET.fromstring("<feed-wrapper>" + xml_text + "</feed-wrapper>")
+
+
 def cairo_label(value):
     try:
         dt = parsedate_to_datetime(value).astimezone(CAIRO)
@@ -37,7 +46,7 @@ def main():
     with urllib.request.urlopen(request, timeout=30) as response:
         xml_data = response.read()
 
-    root = ET.fromstring(xml_data)
+    root = parse_feed(xml_data)
     items = []
     for item in root.findall(".//item"):
         title = clean_text(item.findtext("title"))
