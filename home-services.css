@@ -1,0 +1,17 @@
+.home-services{max-width:940px;margin:22px auto 28px;padding:0 2px}
+.home-services-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:13px}
+.home-services-eyebrow{font-size:10px;font-weight:900;letter-spacing:1px;color:var(--accent-teal-light)}
+.home-services-heading h2{margin:3px 0;font-size:21px;color:var(--text-main)}
+.home-services-heading p{margin:0;color:var(--text-muted);font-size:12px}
+.home-services-refresh{font-size:10px;color:var(--text-muted);white-space:nowrap}
+.home-services-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.home-service-card{min-width:0;padding:15px;border:1px solid var(--border-color);border-radius:15px;background:var(--bg-surface);box-shadow:var(--shadow-sm)}
+.home-service-card h3{font-size:15px;margin:0 0 10px;color:var(--text-main)}
+.home-service-main{font-size:19px;font-weight:900;color:var(--accent-teal-light);margin-bottom:5px;font-variant-numeric:tabular-nums}
+.home-service-lines{font-size:13px;line-height:1.9;color:var(--text-main);font-weight:700;font-variant-numeric:tabular-nums}
+.home-service-card small{display:block;margin-top:7px;font-size:10px;color:var(--text-muted)}
+.home-service-card a{display:inline-block;margin-top:8px;color:var(--accent-teal-light);font-size:11px;font-weight:800;text-decoration:none}
+.home-service-card a:hover{text-decoration:underline}
+.home-service-traffic p{font-size:12px;color:var(--text-sub);margin:0;line-height:1.8}
+.home-services-note{font-size:10px;color:var(--text-muted);margin:10px 2px 0;line-height:1.7}
+@media(max-width:650px){.home-services{margin:18px 12px 24px}.home-services-grid{grid-template-columns:1fr;gap:9px}.home-services-heading{align-items:flex-start;flex-direction:column;gap:4px}.home-services-heading h2{font-size:19px}.home-service-card{padding:13px}}
