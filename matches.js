@@ -28,7 +28,7 @@ function displayedStatus(m){
 }
 function leagueCode(m){
  if(m.league_code)return m.league_code;
- const map={'Premier League':'eng.1','English Premier League':'eng.1','LaLiga':'esp.1','Spanish LALIGA':'esp.1','FIFA World Cup':'fifa.world','CAF Confederation Cup':'caf.confed'};
+ const map={'Premier League':'eng.1','English Premier League':'eng.1','LaLiga':'esp.1','Spanish LALIGA':'esp.1','French Ligue 1':'fra.1','Ligue 1':'fra.1','UEFA Europa League':'uefa.europa','FIFA U20 World Cup':'fifa.world.u20','FIFA World Cup':'fifa.world','CAF Confederation Cup':'caf.confed'};
  return map[m.competition]||'';
 }
 function filtered(){return state.items.filter(m=>state.filter==='all'||(state.filter==='live'&&isLive(m))||(state.filter==='finished'&&isFinished(m))||(state.filter==='upcoming'&&!isLive(m)&&!isFinished(m)));}
