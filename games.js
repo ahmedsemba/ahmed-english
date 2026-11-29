@@ -69,7 +69,7 @@ function placeTile(player,index,side){
  if(domino.turn===1&&domino.mode==="cpu")setTimeout(cpuDomino,550);return true;
 }
 function drawTile(){const player=domino.mode==="local"?domino.turn:0;if(domino.over||domino.turn!==player||!domino.stock.length)return;say("اسحبنا لك قطعة جديدة.");domino.hands[player].push(domino.stock.pop());renderDomino();}
-function passTurn(player){domino.passes++;if(domino.passes>=2||(!domino.stock.length&&!domino.hands[player].some(canPlace))){finishBlocked();return;}domino.turn=1-player;renderDomino();say("لا توجد قطعة مناسبة؛ تم تمرير الدور.");if(domino.turn===1&&domino.mode==="cpu")setTimeout(cpuDomino,450);}
+function passTurn(player){domino.passes++;if(domino.passes>=2){finishBlocked();return;}domino.turn=1-player;renderDomino();say("لا توجد قطعة مناسبة؛ تم تمرير الدور.");if(domino.turn===1&&domino.mode==="cpu")setTimeout(cpuDomino,450);}
 function cpuDomino(){
  if(domino.over||domino.turn!==1)return;const hand=domino.hands[1];let choices=hand.map((t,i)=>({t,i})).filter(x=>canPlace(x.t));
  if(choices.length){choices.sort((a,b)=>(b.t[0]+b.t[1])-(a.t[0]+a.t[1]));const c=choices[0],e=ends(),side=!e||c.t.includes(e[1])?"right":"left";placeTile(1,c.i,side);}
