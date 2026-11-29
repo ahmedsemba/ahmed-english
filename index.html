@@ -166,6 +166,21 @@
     </section>
   </main>
 
+  <section class="platform-visit-counter" aria-label="إجمالي زيارات المنصة">
+    <div class="visit-counter-icon" aria-hidden="true">👥</div>
+    <div class="visit-counter-label">سعداء بزيارتكم لمنصتنا</div>
+    <div class="visit-counter-number" id="totalPlatformVisits" aria-live="polite">جارٍ تحميل العداد...</div>
+    <div class="visit-counter-caption">إجمالي زيارات المنصة منذ إطلاقها</div>
+  </section>
+
+  <style>
+    .platform-visit-counter{max-width:360px;margin:18px auto 8px;padding:18px 20px;text-align:center;border:1px solid var(--border-color);border-radius:18px;background:var(--bg-surface);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+    .visit-counter-icon{font-size:25px;margin-bottom:5px}
+    .visit-counter-label{font-size:13px;color:var(--text-muted);font-weight:700}
+    .visit-counter-number{font-size:30px;line-height:1.5;font-weight:900;letter-spacing:1px;color:var(--accent-teal-light);font-variant-numeric:tabular-nums}
+    .visit-counter-caption{font-size:12px;color:var(--text-muted)}
+  </style>
+
   <footer style="text-align:center;padding:20px;color:var(--text-muted);font-size:12px">
     منصة مستر أحمد السيد انجليزي © جميع الحقوق محفوظة
   </footer>
