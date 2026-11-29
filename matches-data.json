@@ -2,7 +2,7 @@
   "source": "ESPN fixtures and scores; Btolat Egyptian fixtures; verified beIN SPORTS official-channel match highlights",
   "source_url": "https://www.espn.com/soccer/",
   "date": "2026-11-29",
-  "updated_at": "2026-11-29T19:39:09+00:00",
+  "updated_at": "2026-11-29T19:47:31+00:00",
   "count": 17,
   "coverage": [
     "eng.1",
@@ -32,10 +32,7 @@
       "channel": "USA Net، Universo",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401879229/liverpool-everton",
-      "source": "ESPN",
-      "video_url": "https://www.youtube.com/watch?v=r31IiBbsZFU",
-      "video_title": "ملخص مباراة إيفرتون وليفربول | الدوري الإنجليزي الممتاز - الجولة 12",
-      "video_source": "beIN SPORTS"
+      "source": "ESPN"
     },
     {
       "id": "401882787",
@@ -301,10 +298,10 @@
       "home_score": "0",
       "away_score": "0",
       "time": "21:45",
-      "status": "لم تبدأ",
+      "status": "مباشر",
       "channel": "beIn Sports",
       "round": "",
-      "url": "https://www.espn.com/soccer/match/_/gameId/401876389/as-monaco-lyon",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401876389",
       "source": "ESPN"
     },
     {
