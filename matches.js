@@ -3,6 +3,7 @@
 const root=document.getElementById('dailyMatches');
 if(!root)return;
 const state={items:[],filter:'all',updatedAt:'',date:''};
+const summaryCache=new Map();
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const safeUrl=value=>/^https:\/\//i.test(String(value||''))?String(value):'';
 const isLive=m=>/مباشر|جارية|الشوط|استراحة/.test(m.status||'');
@@ -26,6 +27,11 @@ function displayedStatus(m){
  }
  return status;
 }
+function leagueCode(m){
+ if(m.league_code)return m.league_code;
+ const map={'Premier League':'eng.1','LaLiga':'esp.1','Bundesliga':'ger.1','Serie A':'ita.1','Ligue 1':'fra.1','UEFA Champions League':'uefa.champions','UEFA Europa League':'uefa.europa','Major League Soccer':'usa.1','Campeonato Brasileiro Série A':'bra.1','FIFA World Cup':'fifa.world','CAF Confederation Cup':'caf.confed'};
+ return map[m.competition]||'';
+}
 function filtered(){return state.items.filter(m=>state.filter==='all'||(state.filter==='live'&&isLive(m))||(state.filter==='finished'&&isFinished(m))||(state.filter==='upcoming'&&!isLive(m)&&!isFinished(m)));}
 function render(){
  const items=filtered();
@@ -47,14 +53,59 @@ function render(){
   const score=(isLive(m)||isFinished(m))&&m.home_score!==null&&m.away_score!==null&&m.home_score!==''&&m.away_score!==''?esc(m.home_score)+' - '+esc(m.away_score):'';
   const status=displayedStatus(m);
   const statusClass=isLive(m)?'live':isFinished(m)?'finished':'';
-  html+='<article class="match-card"><div class="match-team home">'+(homeLogo?'<img src="'+esc(homeLogo)+'" alt="">':'')+'<span>'+esc(m.home_team)+'</span></div><div class="match-center">'+(score?'<div class="match-score">'+score+'</div>':'<div class="match-time">'+esc(m.time||'--:--')+'</div>')+'<span class="match-status '+statusClass+'">'+esc(status)+'</span></div><div class="match-team away">'+(awayLogo?'<img src="'+esc(awayLogo)+'" alt="">':'')+'<span>'+esc(m.away_team)+'</span></div><div class="match-extra"><span class="match-channel">'+esc(m.competition||'مباريات أخرى')+(m.channel?' · 📺 '+esc(m.channel):m.round?' · '+esc(m.round):'')+'</span>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">تفاصيل المباراة ↗</a>':'')+'</div></article>';
+  html+='<article class="match-card '+(isFinished(m)?'match-card-clickable':'')+'" '+(isFinished(m)?'data-match-id="'+esc(m.id)+'" tabindex="0" role="button" aria-expanded="false"':'')+'><div class="match-team home">'+(homeLogo?'<img src="'+esc(homeLogo)+'" alt="">':'')+'<span>'+esc(m.home_team)+'</span></div><div class="match-center">'+(score?'<div class="match-score">'+score+'</div>':'<div class="match-time">'+esc(m.time||'--:--')+'</div>')+'<span class="match-status '+statusClass+'">'+esc(status)+'</span></div><div class="match-team away">'+(awayLogo?'<img src="'+esc(awayLogo)+'" alt="">':'')+'<span>'+esc(m.away_team)+'</span></div><div class="match-extra"><span class="match-channel">'+esc(m.competition||'مباريات أخرى')+(m.channel?' · 📺 '+esc(m.channel):m.round?' · '+esc(m.round):'')+'</span>'+(isFinished(m)?'<span class="match-open-hint">اضغط لعرض الملخص ＋</span>':'')+'</div></article>';
  }
  html+='</section>';
  root.innerHTML=html;bind();
 }
 function bind(){
  root.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{state.filter=btn.dataset.filter;render();}));
+ root.querySelectorAll('.match-card-clickable').forEach(card=>{
+  const open=()=>toggleMatchDetails(card,state.items.find(m=>String(m.id)===card.dataset.matchId));
+  card.addEventListener('click',event=>{if(event.target.closest('a,button'))return;open();});
+  card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();open();}});
+ });
  const refresh=root.querySelector('#matchesRefresh');if(refresh)refresh.addEventListener('click',load);
+}
+async function toggleMatchDetails(card,match){
+ if(!match)return;
+ const current=card.nextElementSibling;
+ root.querySelectorAll('.match-details').forEach(panel=>panel.remove());
+ root.querySelectorAll('.match-card-clickable').forEach(item=>item.setAttribute('aria-expanded','false'));
+ if(current&&current.classList.contains('match-details'))return;
+ const panel=document.createElement('section');
+ panel.className='match-details';
+ panel.innerHTML='<p class="match-details-loading">جارٍ تحميل ملخص المباراة...</p>';
+ card.insertAdjacentElement('afterend',panel);
+ card.setAttribute('aria-expanded','true');
+ try{
+  const key=String(match.id);
+  let data=summaryCache.get(key);
+  if(!data){
+   const league=leagueCode(match);
+   if(!league)throw new Error('league');
+   const response=await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/'+encodeURIComponent(league)+'/summary?event='+encodeURIComponent(match.id),{cache:'no-store'});
+   if(!response.ok)throw new Error('summary');
+   data=await response.json();
+   summaryCache.set(key,data);
+  }
+  if(!panel.isConnected)return;
+  const plays=Array.isArray(data.scoringPlays)?data.scoringPlays:[];
+  const videos=[...(Array.isArray(data.videos)?data.videos:[]),...(Array.isArray(data.highlights)?data.highlights:[])];
+  const uniqueVideos=[...new Map(videos.filter(v=>v&&v.id).map(v=>[String(v.id),v])).values()];
+  const videoHtml=uniqueVideos.slice(0,3).map(v=>{
+   const id=String(v.id).replace(/[^0-9]/g,'');
+   if(!id)return '';
+   return '<div class="match-video"><h4>'+esc(v.headline||v.title||'ملخص المباراة')+'</h4><iframe src="https://www.espn.com/core/video/iframe?id='+id+'" title="'+esc(v.headline||'فيديو المباراة')+'" loading="lazy" allowfullscreen></iframe></div>';
+  }).join('');
+  const goalsHtml=plays.length?'<div class="match-events"><h4>الأهداف</h4><ul>'+plays.map(play=>{
+   const names=(play.participants||[]).map(p=>p.athlete?.displayName||p.name).filter(Boolean).join('، ');
+   return '<li><strong>'+esc(play.clock?.displayValue||'')+'</strong> · '+esc(play.team?.displayName||'')+' — '+esc(names||play.type?.text||'هدف')+'</li>';
+  }).join('')+'</ul></div>':'<p class="match-details-empty">لا تتوفر تفاصيل الأهداف لهذه المباراة.</p>';
+  panel.innerHTML='<div class="match-details-heading"><strong>'+esc(match.home_team)+' '+esc(match.home_score)+' - '+esc(match.away_score)+' '+esc(match.away_team)+'</strong><span>'+esc(match.competition||'')+'</span></div>'+goalsHtml+(videoHtml||'<p class="match-details-empty">فيديو الملخص غير متاح حاليًا لهذه المباراة.</p>');
+ }catch(error){
+  if(panel.isConnected)panel.innerHTML='<p class="match-details-empty">تعذر تحميل تفاصيل المباراة حاليًا. حاول مرة أخرى لاحقًا.</p>';
+ }
 }
 async function load(){
  try{
