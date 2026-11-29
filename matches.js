@@ -35,18 +35,21 @@ function render(){
  const filters=[['all','كل المباريات'],['live','مباشر الآن'],['upcoming','لم تبدأ'],['finished','انتهت']];
  html+='<div class="matches-filters" role="group" aria-label="تصفية المباريات">'+filters.map(([key,label])=>'<button type="button" class="matches-filter '+(state.filter===key?'active':'')+'" data-filter="'+key+'">'+label+' ('+counts[key]+')</button>').join('')+'</div>';
  if(!items.length){html+='<p class="matches-empty">'+(state.items.length?'لا توجد مباريات في هذا التصنيف.':'لا توجد مباريات معلنة اليوم حتى الآن.')+'</p>';root.innerHTML=html;bind();return;}
- const groups=new Map();items.forEach(m=>{const key=m.competition||'مباريات أخرى';if(!groups.has(key))groups.set(key,[]);groups.get(key).push(m);});
- for(const [competition,matches] of groups){
-  html+='<section class="matches-group"><div class="matches-competition">'+(safeUrl(matches[0].competition_logo)?'<img src="'+esc(matches[0].competition_logo)+'" alt="">':'')+'<span>'+esc(competition)+'</span><small>'+matches.length+' مباراة</small></div>';
-  for(const m of matches){
-   const homeLogo=safeUrl(m.home_logo),awayLogo=safeUrl(m.away_logo),url=safeUrl(m.url);
-   const score=(isLive(m)||isFinished(m))&&m.home_score!==null&&m.away_score!==null&&m.home_score!==''&&m.away_score!==''?esc(m.home_score)+' - '+esc(m.away_score):'';
-   const status=displayedStatus(m);
-   const statusClass=isLive(m)?'live':isFinished(m)?'finished':'';
-   html+='<article class="match-card"><div class="match-team home">'+(homeLogo?'<img src="'+esc(homeLogo)+'" alt="">':'')+'<span>'+esc(m.home_team)+'</span></div><div class="match-center">'+(score?'<div class="match-score">'+score+'</div>':'<div class="match-time">'+esc(m.time||'--:--')+'</div>')+'<span class="match-status '+statusClass+'">'+esc(status)+'</span></div><div class="match-team away">'+(awayLogo?'<img src="'+esc(awayLogo)+'" alt="">':'')+'<span>'+esc(m.away_team)+'</span></div><div class="match-extra"><span class="match-channel">'+(m.channel?'📺 '+esc(m.channel):esc(m.round||''))+'</span>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">تفاصيل المباراة ↗</a>':'')+'</div></article>';
-  }
-  html+='</section>';
+ const sortedItems=[...items].sort((a,b)=>{
+  const dateA=kickoffDate(a),dateB=kickoffDate(b);
+  const timeA=dateA?dateA.getTime():Number.POSITIVE_INFINITY;
+  const timeB=dateB?dateB.getTime():Number.POSITIVE_INFINITY;
+  return timeA-timeB;
+ });
+ html+='<section class="matches-group">';
+ for(const m of sortedItems){
+  const homeLogo=safeUrl(m.home_logo),awayLogo=safeUrl(m.away_logo),url=safeUrl(m.url);
+  const score=(isLive(m)||isFinished(m))&&m.home_score!==null&&m.away_score!==null&&m.home_score!==''&&m.away_score!==''?esc(m.home_score)+' - '+esc(m.away_score):'';
+  const status=displayedStatus(m);
+  const statusClass=isLive(m)?'live':isFinished(m)?'finished':'';
+  html+='<article class="match-card"><div class="match-team home">'+(homeLogo?'<img src="'+esc(homeLogo)+'" alt="">':'')+'<span>'+esc(m.home_team)+'</span></div><div class="match-center">'+(score?'<div class="match-score">'+score+'</div>':'<div class="match-time">'+esc(m.time||'--:--')+'</div>')+'<span class="match-status '+statusClass+'">'+esc(status)+'</span></div><div class="match-team away">'+(awayLogo?'<img src="'+esc(awayLogo)+'" alt="">':'')+'<span>'+esc(m.away_team)+'</span></div><div class="match-extra"><span class="match-channel">'+esc(m.competition||'مباريات أخرى')+(m.channel?' · 📺 '+esc(m.channel):m.round?' · '+esc(m.round):'')+'</span>'+(url?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">تفاصيل المباراة ↗</a>':'')+'</div></article>';
  }
+ html+='</section>';
  root.innerHTML=html;bind();
 }
 function bind(){
