@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الألعاب | منصة مستر أحمد السيد</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png">
+<meta name="theme-color" content="#102a43">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="games.css">
+<script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light');})();</script>
+</head>
+<body data-page="games">
+<div class="site-top-bar">
+  <a href="index.html" class="top-back-btn">← العودة للرئيسية</a>
+  <span class="top-page-badge">🎮 الألعاب</span>
+  <div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div>
+</div>
+<main class="container games-container">
+  <header class="games-hero">
+    <span class="games-kicker">PLAY • THINK • HAVE FUN</span>
+    <h1>وقت التحدّي والمرح! 🎯</h1>
+    <p>اختار لعبتك، شغّل تفكيرك، واستمتع بوقت لطيف بعد المذاكرة.</p>
+  </header>
+
+  <section class="games-grid" aria-label="الألعاب المتاحة">
+    <article class="game-card chess-card">
+      <div class="game-card-head"><span class="game-icon">♟️</span><span class="game-tag">لعبة تفكير</span></div>
+      <h2>الشطرنج</h2>
+      <p>خطط لحركاتك، واحمِ الملك، وحاول تكسب المباراة.</p>
+      <div class="chess-preview" aria-hidden="true">
+        <div>♜ ♞ ♝ ♛ ♚ ♝ ♞ ♜</div>
+        <div>♟ ♟ ♟ ♟ ♟ ♟ ♟ ♟</div>
+        <div>· · · · · · · ·</div><div>· · · · · · · ·</div>
+        <div>· · · · · · · ·</div><div>· · · · · · · ·</div>
+        <div>♙ ♙ ♙ ♙ ♙ ♙ ♙ ♙</div>
+        <div>♖ ♘ ♗ ♕ ♔ ♗ ♘ ♖</div>
+      </div>
+      <div class="game-card-foot"><span>👥 لاعبان أو ضد الكمبيوتر</span><span class="coming-soon">قريبًا</span></div>
+    </article>
+
+    <article class="game-card domino-card">
+      <div class="game-card-head"><span class="game-icon">🁣</span><span class="game-tag">لعبة تركيز</span></div>
+      <h2>الدومينو</h2>
+      <p>طابق الأرقام، رتّب قطعك، واجمع النقاط للفوز.</p>
+      <div class="domino-preview" aria-hidden="true">
+        <span class="domino-piece"><i>● ●</i><b></b><i>●</i></span>
+        <span class="domino-piece"><i>● ● ●</i><b></b><i>● ●</i></span>
+        <span class="domino-piece"><i>●</i><b></b><i>● ● ●</i></span>
+        <span class="domino-piece"><i>● ●</i><b></b><i>● ● ● ●</i></span>
+      </div>
+      <div class="game-card-foot"><span>👥 مع صديق أو ضد الكمبيوتر</span><span class="coming-soon">قريبًا</span></div>
+    </article>
+  </section>
+  <p class="games-note">الألعاب للترفيه وتنشيط التفكير، ومش بتأثر على درجات الطالب أو متابعته الدراسية.</p>
+</main>
+<script type="module" src="platform.js"></script>
+</body>
+</html>
