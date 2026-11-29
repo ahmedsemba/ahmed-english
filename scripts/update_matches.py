@@ -589,12 +589,20 @@ def attach_yallakora_channels(session, matches, match_date):
 
     attached = 0
     for match in matches:
-        candidates = [
+        direct = [
             row for row in yalla_rows
-            if row["time"] == str(match.get("time") or "")
-            and same_team_name(match.get("home_team", ""), row["home_team"])
+            if same_team_name(match.get("home_team", ""), row["home_team"])
             and same_team_name(match.get("away_team", ""), row["away_team"])
         ]
+        reversed_order = [
+            row for row in yalla_rows
+            if same_team_name(match.get("home_team", ""), row["away_team"])
+            and same_team_name(match.get("away_team", ""), row["home_team"])
+        ]
+        candidates = direct if direct else reversed_order
+        if len(candidates) > 1:
+            same_time = [row for row in candidates if row["time"] == str(match.get("time") or "")]
+            candidates = same_time
         if len(candidates) == 1:
             match["channel"] = candidates[0]["channel"]
             match["channel_source"] = "YallaKora"
