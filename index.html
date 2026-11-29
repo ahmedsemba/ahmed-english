@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assistant-bot.css">
   <link rel="stylesheet" href="home-info.css">
   <link rel="stylesheet" href="home-services.css">
+  <link rel="stylesheet" href="home-layout.css">
   <script>
     (function() {
       if (localStorage.getItem('theme') === 'light') {
@@ -64,134 +65,60 @@
     </div>
   </section>
 
-  <!-- لوحة الخدمات الرئيسية -->
-  <main class="home-dashboard">
-    <section class="home-welcome">
-      <span class="home-eyebrow">WELCOME TO YOUR ENGLISH JOURNEY</span>
-      <h2>ابدأ رحلتك في تعلّم اللغة الإنجليزية</h2>
-      <p>كل أدواتك التعليمية، متابعة الحصص، حل الواجبات، والتقييمات في مكان واحد بتصميم سهل وسريع من الموبايل أو الكمبيوتر.</p>
-    </section>
-
-    <section class="home-actions" aria-label="أقسام المنصة">
-      <a class="home-action home-action-primary" href="register.html">
-        <span class="home-action-icon">✍️</span>
-        <span><b>سجل الآن</b><small>أنشئ حسابك كطالب جديد</small></span>
-        <span class="home-arrow">←</span>
-      </a>
-
-      <a class="home-action" href="student.html">
-        <span class="home-action-icon">🎓</span>
-        <span><b>دخول الطالب</b><small>حصصك وواجباتك وتقييماتك</small></span>
-        <span class="home-arrow">←</span>
-      </a>
-
-      <a class="home-action" href="parent.html">
-        <span class="home-action-icon">👨‍👩‍👧</span>
-        <span><b>دخول ولي الأمر</b><small>تابع الحضور والدرجات أولاً بأول</small></span>
-        <span class="home-arrow">←</span>
-      </a>
-
-      <a class="home-action" href="materials.html">
-        <span class="home-action-icon">📚</span>
-        <span><b>الملازم المجانية</b><small>مذكرات وشيتات لكل الصفوف</small></span>
-        <span class="home-arrow">←</span>
-      </a>
-
-      <a class="home-action" href="self-learning.html">
-        <span class="home-action-icon">🧠</span>
-        <span><b>علّم نفسك</b><small>تدريب يومي على القراءة والفهم</small></span>
-        <span class="home-arrow">←</span>
-      </a>
-
-      <a class="home-action" href="daily-grammar.html">
-        <span class="home-action-icon">📘</span>
-        <span><b>قاعدة اليوم</b><small>قواعد إنجليزية بشرح مبسط</small></span>
-        <span class="home-arrow">←</span>
-      </a>
-
-      <a class="home-action" href="champions-challenge.html">
-        <span class="home-action-icon">🏆</span>
-        <span><b>تحدي الأبطال</b><small>مراحل وتحديات إنجليزية متدرجة</small></span>
-        <span class="home-arrow">←</span>
-      </a>
-
-      <a class="home-action" href="stories.html#kids">
-        <span class="home-action-icon">🧸</span>
-        <span><b>قصص باللغة الإنجليزية للصغار</b><small>10 قصص قصيرة برسومات توضيحية</small></span>
-        <span class="home-arrow">←</span>
-      </a>
-
-      <a class="home-action" href="stories.html#older">
-        <span class="home-action-icon">📚</span>
-        <span><b>قصص باللغة الإنجليزية للكبار</b><small>10 قصص أطول لتطوير القراءة</small></span>
-        <span class="home-arrow">←</span>
-      </a>
-
-      <a class="home-action home-action-primary" href="shadowing.html">
-        <span class="home-action-icon">💬</span>
-        <span><b>محادثة اليوم</b><small>محادثة إنجليزية واحدة جديدة كل يوم للابتدائي والإعدادي</small></span>
-        <span class="home-arrow">←</span>
-      </a>
-
-      <a class="home-action home-action-primary" href="news.html">
-        <span class="home-action-icon">📰</span>
-        <span><b>خبر اليوم</b><small>أخبار عاجلة وأخبار رياضية بالعربية والإنجليزية</small></span>
-        <span class="home-arrow">←</span>
-      </a>
-
-      <a class="home-action home-action-primary" href="matches.html">
-        <span class="home-action-icon">⚽</span>
-        <span><b>مباريات اليوم</b><small>جدول مباريات اليوم ومواعيدها ونتائجها</small></span>
-        <span class="home-arrow">←</span>
-      </a>
-
-      <a class="home-action home-action-admin" href="admin.html">
-        <span class="home-action-icon">🧑‍🏫</span>
-        <span><b>لوحة المستر</b><small>إدارة الطلاب والحصص والمنصة (خاص بالمعلم)</small></span>
-        <span class="home-arrow">←</span>
-      </a>
-    </section>
-
-    <!-- خدمات عامة تتحدث تلقائيًا -->
-    <section class="home-services" aria-labelledby="homeServicesTitle">
-      <div class="home-services-heading">
-        <div>
-          <span class="home-services-eyebrow">DAILY PUBLIC SERVICES</span>
-          <h2 id="homeServicesTitle">🌍 خدمات تهمك كل يوم</h2>
-          <p>معلومات عامة محدثة تلقائيًا من مصادرها</p>
-        </div>
-        <span class="home-services-refresh" id="servicesUpdated">جارٍ تحميل البيانات...</span>
+  <!-- الأقسام الرئيسية الثلاثة -->
+  <main class="home-dashboard home-main-grid" aria-label="الأقسام الرئيسية للمنصة">
+    <section class="home-main-card home-english-card" aria-labelledby="englishSectionTitle">
+      <div class="home-main-heading">
+        <span class="home-main-icon" aria-hidden="true">📚</span>
+        <div><h2 id="englishSectionTitle">اللغة الإنجليزية</h2><p>كل ما تحتاجه للتعلم والمتابعة في مكان واحد</p></div>
       </div>
-      <div class="home-services-grid">
-        <article class="home-service-card" aria-labelledby="goldTitle">
-          <h3 id="goldTitle">🪙 أسعار الذهب في مصر</h3>
-          <div class="home-service-main" id="gold21">عيار 21: -- جنيه</div>
-          <div class="home-service-lines" id="goldOther">عيار 24: -- | عيار 18: --</div>
-          <small id="goldUpdated">جارٍ تحميل الأسعار...</small>
-          <a href="https://getdaleelak.com/ar/metals/gold-21k/buy#via=embed" target="_blank" rel="noopener noreferrer">تفاصيل الأسعار والمصدر ↗</a>
-        </article>
-        <article class="home-service-card" aria-labelledby="currencyTitle">
-          <h3 id="currencyTitle">💱 أسعار العملات</h3>
-          <div class="home-service-lines" id="currencyRates">الدولار: --<br>اليورو: --<br>الريال السعودي: --<br>الدرهم الإماراتي: --</div>
-          <small id="currencyUpdated">جارٍ تحميل الأسعار...</small>
-          <a href="https://getdaleelak.com/ar" target="_blank" rel="noopener noreferrer">تفاصيل أسعار البنوك ↗</a>
-        </article>
-        <article class="home-service-card" aria-labelledby="prayerTitle">
-          <h3 id="prayerTitle">🕌 مواقيت الصلاة – القاهرة</h3>
-          <div class="home-service-lines" id="prayerTimes">الفجر: -- | الظهر: --<br>العصر: -- | المغرب: --<br>العشاء: --</div>
-          <small id="prayerUpdated">جارٍ تحميل المواقيت...</small>
-          <a href="https://aladhan.com/prayer-times-api" target="_blank" rel="noopener noreferrer">مصدر المواقيت ↗</a>
-        </article>
-        <article class="home-service-card home-service-traffic" aria-labelledby="trafficTitle">
-          <h3 id="trafficTitle">🚗 حركة المرور</h3>
-          <p>تابع حالة الطرق والزحام لحظيًا على الخريطة، وحدد موقعك أو وجهتك لعرض أفضل طريق.</p>
-          <small>بيانات المرور تتحدث مباشرة عند فتح خرائط Google.</small>
-          <a href="https://www.google.com/maps/search/?api=1&query=traffic+near+Obour+City+Egypt" target="_blank" rel="noopener noreferrer">افتح خريطة المرور ↗</a>
-        </article>
-      </div>
-      <p class="home-services-note">الأسعار استرشادية وقد تختلف حسب البنك أو التاجر. مواقيت الصلاة محسوبة وفق الهيئة المصرية العامة للمساحة، وقد تختلف دقائق بسيطة عن توقيت المسجد المحلي.</p>
+      <nav class="home-link-grid" aria-label="خدمات اللغة الإنجليزية">
+        <a class="home-link-tile" href="register.html"><span>✍️</span>سجل الآن</a>
+        <a class="home-link-tile" href="student.html"><span>🎓</span>دخول الطالب</a>
+        <a class="home-link-tile" href="parent.html"><span>👨‍👩‍👧</span>دخول ولي الأمر</a>
+        <a class="home-link-tile" href="materials.html"><span>📚</span>الملازم المجانية</a>
+        <a class="home-link-tile" href="self-learning.html"><span>🧠</span>علم نفسك</a>
+        <a class="home-link-tile" href="daily-grammar.html"><span>📘</span>قاعدة اليوم</a>
+        <a class="home-link-tile" href="champions-challenge.html"><span>🏆</span>تحدي الأبطال</a>
+        <a class="home-link-tile" href="stories.html#kids"><span>🧸</span>القصص للصغار</a>
+        <a class="home-link-tile" href="stories.html#older"><span>📖</span>القصص للكبار</a>
+        <a class="home-link-tile" href="shadowing.html"><span>💬</span>محادثة اليوم</a>
+      </nav>
+      <article class="daily-english-fact" aria-live="polite">
+        <div class="daily-fact-title"><span>💡</span><strong>معلومة إنجليزية في دقيقة</strong><small>تتجدد يوميًا</small></div>
+        <div id="dailyEnglishFactText">جارٍ تحميل معلومة اليوم...</div>
+      </article>
     </section>
 
+    <section class="home-main-card home-services-card" aria-labelledby="dailyServicesTitle">
+      <div class="home-main-heading">
+        <span class="home-main-icon" aria-hidden="true">🌍</span>
+        <div><h2 id="dailyServicesTitle">خدمات تهمك كل يوم</h2><p>افتح الخدمة لمتابعة أحدث البيانات من مصدرها</p></div>
+      </div>
+      <nav class="home-link-grid home-service-links" aria-label="الخدمات اليومية">
+        <a class="home-link-tile" href="news.html"><span>📰</span>خبر اليوم</a>
+        <a class="home-link-tile" href="matches.html"><span>⚽</span>مباريات اليوم</a>
+        <a class="home-link-tile" href="https://golden-circle.net/ar/prices" target="_blank" rel="noopener noreferrer"><span>🪙</span>أسعار الذهب في مصر<small>تحديث مباشر من Golden Circle</small></a>
+        <a class="home-link-tile" href="https://www.cbe.org.eg/ar/economic-research/statistics/exchange-rates" target="_blank" rel="noopener noreferrer"><span>💱</span>أسعار العملات<small>البنك المركزي المصري</small></a>
+        <a class="home-link-tile" href="https://www.esa.gov.eg/praytimes.aspx" target="_blank" rel="noopener noreferrer"><span>🕌</span>مواقيت الصلاة في مصر<small>الهيئة المصرية العامة للمساحة</small></a>
+        <a class="home-link-tile" href="https://www.google.com/maps/search/?api=1&query=traffic+near+Obour+City+Egypt" target="_blank" rel="noopener noreferrer"><span>🚗</span>حركة المرور<small>افتح خرائط Google لمتابعة الزحام</small></a>
+      </nav>
+      <p class="home-services-note">الأسعار والمواعيد تُعرض في مواقع مصادرها، وقد تختلف حسب وقت التحديث والمدينة.</p>
+    </section>
+
+    <section class="home-main-card home-admin-card" aria-labelledby="adminSectionTitle">
+      <div class="home-main-heading">
+        <span class="home-main-icon" aria-hidden="true">⚙️</span>
+        <div><h2 id="adminSectionTitle">الإدارة</h2><p>منطقة خاصة بإدارة المنصة</p></div>
+      </div>
+      <a class="home-admin-entry" href="admin.html">
+        <span class="home-admin-entry-icon">🔐</span>
+        <strong>دخول لوحة الإدارة</strong>
+        <small>إدارة الطلاب والمحتوى والحصص</small>
+        <span class="home-admin-arrow" aria-hidden="true">←</span>
+      </a>
+      <p class="home-admin-note">الدخول متاح للمستخدمين المصرح لهم فقط.</p>
+    </section>
   </main>
 
   <section class="platform-visit-counter" aria-label="إجمالي زيارات المنصة">
@@ -219,6 +146,7 @@
   <script src="word-of-day.js" defer></script>
   <script src="home-info.js" defer></script>
   <script src="home-services.js" defer></script>
+  <script src="daily-english-fact.js" defer></script>
   <script src="audio-feedback.js" defer></script>
   <script src="assistant-bot-data.js" defer></script>
   <script src="assistant-bot.js" defer></script>
