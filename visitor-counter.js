@@ -13,7 +13,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig, "homepage-visitor-counter");
 const db = getFirestore(app);
 const counterRef = doc(db, "publicStats", "homepageVisits");
-const installCounterRef = doc(db, "publicStats", "installButtonClicks");
 const output = document.getElementById("totalPlatformVisits");
 const installOutput = document.getElementById("totalInstallClicks");
 
@@ -53,11 +52,12 @@ async function countVisit() {
 async function countInstallButtonClick() {
   if (!installOutput) return;
   try {
-    await setDoc(installCounterRef, {
-      total: increment(1),
+    await setDoc(counterRef, {
+      installClicks: increment(1),
       updatedAt: serverTimestamp()
     }, { merge: true });
-    await loadCount(installCounterRef, installOutput, "Install click counter");
+    const snapshot = await getDoc(counterRef);
+    if (snapshot.exists()) showCount(installOutput, Number(snapshot.data().installClicks || 0));
   } catch (error) {
     console.warn("Install click counter unavailable:", error);
     installOutput.textContent = "غير متاح مؤقتًا";
@@ -70,4 +70,11 @@ if (installButton) {
 }
 
 countVisit();
-loadCount(installCounterRef, installOutput, "Install click counter");
+loadCount(counterRef, installOutput, "Install click counter").then(async () => {
+  try {
+    const snapshot = await getDoc(counterRef);
+    if (snapshot.exists()) showCount(installOutput, Number(snapshot.data().installClicks || 0));
+  } catch (error) {
+    console.warn("Install click counter unavailable:", error);
+  }
+});
