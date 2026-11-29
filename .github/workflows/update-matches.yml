@@ -1,4 +1,4 @@
-name: Update YallaKora live matches
+name: Update ESPN live matches
 on:
   schedule:
     - cron: "*/5 * * * *"
