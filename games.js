@@ -44,8 +44,9 @@ function pieceValue(p){return ({q:9,r:5,b:3,n:3,p:1})[p]||0;}
 
 /* دومينو: مجموعة مزدوجة ستة، 7 قطع لكل لاعب */
 let domino={hands:[[],[]],line:[],stock:[],turn:0,passes:0,mode:"cpu",over:false,score:[0,0]};
-const pip=n=>n===0?"—":"●".repeat(n);
-function tileHTML(t,cls=""){return '<span class="domino-tile '+cls+'"><i>'+pip(t[0])+'</i><b></b><i>'+pip(t[1])+'</i></span>';}
+const pipPositions={0:[],1:[[2,2]],2:[[1,1],[3,3]],3:[[1,1],[2,2],[3,3]],4:[[1,1],[1,3],[3,1],[3,3]],5:[[1,1],[1,3],[2,2],[3,1],[3,3]],6:[[1,1],[2,1],[3,1],[1,3],[2,3],[3,3]]};
+function pipHalf(n){return '<span class="domino-half" aria-label="'+n+'"><span class="pip-grid">'+pipPositions[n].map(([r,col])=>'<i style="grid-row:'+r+';grid-column:'+col+'"></i>').join('')+'</span></span>';}
+function tileHTML(t,cls=""){return '<span class="domino-tile '+cls+'">'+pipHalf(t[0])+pipHalf(t[1])+'</span>';}
 function startDomino(){
  domino={hands:[[],[]],line:[],stock:[],turn:0,passes:0,mode:$("#dominoMode").value,over:false,score:[0,0]};
  const pack=[];for(let a=0;a<=6;a++)for(let b=a;b<=6;b++)pack.push([a,b]);
@@ -80,8 +81,8 @@ function renderDomino(){
  const human=$("#dominoHand");human.innerHTML="";
  const activePlayer=domino.mode==="local"?domino.turn:0;
  const hand=domino.hands[activePlayer];
- hand.forEach((t,i)=>{const wrap=document.createElement("button");wrap.type="button";wrap.className="hand-choice";wrap.innerHTML=tileHTML(t);wrap.disabled=domino.over||domino.turn!==activePlayer||!canPlace(t);wrap.addEventListener("click",()=>{const e=ends();if(!e)placeTile(activePlayer,i,"right");else{const side=t.includes(e[0])?"left":"right";placeTile(activePlayer,i,side);}});human.appendChild(wrap);});
- $("#dominoLine").innerHTML=domino.line.length?domino.line.map(t=>tileHTML(t)).join(""):'<span class="empty-line">ابدأ بوضع أول قطعة هنا</span>';
+ hand.forEach((t,i)=>{const wrap=document.createElement("button");wrap.type="button";wrap.className="hand-choice";wrap.innerHTML=tileHTML(t,"hand-tile");wrap.disabled=domino.over||domino.turn!==activePlayer||!canPlace(t);wrap.addEventListener("click",()=>{const e=ends();if(!e)placeTile(activePlayer,i,"right");else{const side=t.includes(e[0])?"left":"right";placeTile(activePlayer,i,side);}});human.appendChild(wrap);});
+ $("#dominoLine").innerHTML=domino.line.length?domino.line.map(t=>tileHTML(t,"board-tile")).join(""):'<span class="empty-line">ابدأ بوضع أول قطعة هنا</span>';
  $("#dominoStock").textContent="قطع السحب: "+domino.stock.length;
  $("#dominoOpponent").textContent="قطع "+(domino.mode==="cpu"?"الكمبيوتر":"اللاعب الآخر")+": "+domino.hands[1-activePlayer].length;
  $("#dominoTurn").textContent=domino.over?"انتهت اللعبة":domino.turn===0?"دور اللاعب الأول":"دور "+(domino.mode==="cpu"?"الكمبيوتر":"اللاعب الثاني");
