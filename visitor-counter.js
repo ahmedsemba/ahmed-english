@@ -13,12 +13,25 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig, "homepage-visitor-counter");
 const db = getFirestore(app);
 const counterRef = doc(db, "publicStats", "homepageVisits");
+const installCounterRef = doc(db, "publicStats", "installButtonClicks");
 const output = document.getElementById("totalPlatformVisits");
+const installOutput = document.getElementById("totalInstallClicks");
 
-function showCount(value) {
-  if (!output || !Number.isFinite(value)) return;
-  output.textContent = new Intl.NumberFormat("ar-EG").format(value);
-  output.dataset.loaded = "true";
+function showCount(element, value) {
+  if (!element || !Number.isFinite(value)) return;
+  element.textContent = new Intl.NumberFormat("ar-EG").format(value);
+  element.dataset.loaded = "true";
+}
+
+async function loadCount(ref, element, label) {
+  if (!element) return;
+  try {
+    const snapshot = await getDoc(ref);
+    showCount(element, snapshot.exists() ? Number(snapshot.data().total || 0) : 0);
+  } catch (error) {
+    console.warn(label + " unavailable:", error);
+    element.textContent = "غير متاح مؤقتًا";
+  }
 }
 
 async function countVisit() {
@@ -29,8 +42,7 @@ async function countVisit() {
       total: increment(1),
       updatedAt: serverTimestamp()
     }, { merge: true });
-    const snapshot = await getDoc(counterRef);
-    if (snapshot.exists()) showCount(Number(snapshot.data().total));
+    await loadCount(counterRef, output, "Visitor counter");
   } catch (error) {
     console.warn("Visitor counter unavailable:", error);
     output.textContent = "غير متاح مؤقتًا";
@@ -38,4 +50,24 @@ async function countVisit() {
   }
 }
 
+async function countInstallButtonClick() {
+  if (!installOutput) return;
+  try {
+    await setDoc(installCounterRef, {
+      total: increment(1),
+      updatedAt: serverTimestamp()
+    }, { merge: true });
+    await loadCount(installCounterRef, installOutput, "Install click counter");
+  } catch (error) {
+    console.warn("Install click counter unavailable:", error);
+    installOutput.textContent = "غير متاح مؤقتًا";
+  }
+}
+
+const installButton = document.getElementById("installBtn");
+if (installButton) {
+  installButton.addEventListener("click", countInstallButtonClick);
+}
+
 countVisit();
+loadCount(installCounterRef, installOutput, "Install click counter");
