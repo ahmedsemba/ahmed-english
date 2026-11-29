@@ -1,37 +1,199 @@
 (() => {
   'use strict';
+
   const modal = document.getElementById('daily-service-modal');
   const title = document.getElementById('dailyServiceTitle');
   const content = document.getElementById('dailyServiceContent');
   const foot = document.getElementById('dailyServiceFoot');
-  if (!modal || !content) return;
+  if (!modal || !title || !content || !foot) return;
 
-  const sources = {
-    gold: { title: 'أسعار الذهب في مصر', url: 'https://golden-circle.net/ar/prices', label: 'Golden Circle' },
-    currency: { title: 'أسعار العملات', url: 'https://www.banquemisr.com/ar-EG/CAPITAL-MARKETS/Exchange-Rates-and-Currencies', label: 'بنك مصر' },
-    prayer: { title: 'مواقيت الصلاة في مصر', url: 'https://www.esa.gov.eg/praytimes.aspx', label: 'الهيئة المصرية العامة للمساحة' },
-    traffic: { title: 'حركة المرور', label: 'خرائط Google' }
+  const services = {
+    gold: { title: 'أسعار الذهب في مصر' },
+    currency: { title: 'أسعار العملات في مصر' },
+    prayer: { title: 'مواقيت الصلاة في مصر' },
+    traffic: { title: 'حركة المرور' }
   };
-  let activeService = '';
-  let prayerHtml = '';
+  const currencyNames = {
+    'us-dollar':'الدولار الأمريكي','euro':'اليورو','british-pound':'الجنيه الإسترليني',
+    'saudi-riyal':'الريال السعودي','uae-dirham':'الدرهم الإماراتي','kuwaiti-dinar':'الدينار الكويتي',
+    'canadian-dollar':'الدولار الكندي','australian-dollar':'الدولار الأسترالي','qatari-riyal':'الريال القطري',
+    'omani-rial':'الريال العماني','bahraini-dinar':'الدينار البحريني','jordanian-dinar':'الدينار الأردني',
+    'chinese-yuan':'اليوان الصيني'
+  };
+  const goldNames = {
+    'gold-24k':'ذهب عيار 24','gold-21k':'ذهب عيار 21',
+    'gold-18k':'ذهب عيار 18','gold-pound':'الجنيه الذهب'
+  };
+  const cities = [
+    ['Obour','العبور'],['Cairo','القاهرة'],['Giza','الجيزة'],['Alexandria','الإسكندرية'],
+    ['Qalyubia','القليوبية'],['Shibin El Kom','المنوفية'],['Tanta','الغربية'],
+    ['Damanhur','البحيرة'],['Kafr El Sheikh','كفر الشيخ'],['Mansoura','الدقهلية'],
+    ['Damietta','دمياط'],['Port Said','بورسعيد'],['Ismailia','الإسماعيلية'],
+    ['Suez','السويس'],['Zagazig','الشرقية'],['Banha','بنها'],
+    ['Fayoum','الفيوم'],['Beni Suef','بني سويف'],['Minya','المنيا'],
+    ['Assiut','أسيوط'],['Sohag','سوهاج'],['Qena','قنا'],['Luxor','الأقصر'],
+    ['Aswan','أسوان'],['Hurghada','البحر الأحمر'],['Marsa Matruh','مطروح'],
+    ['El Arish','شمال سيناء'],['Sharm El Sheikh','جنوب سيناء'],['Kharga','الوادي الجديد']
+  ];
 
-  const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-  const number = value => Number(String(value).replace(/,/g,''));
-  const timeNow = () => new Date().toLocaleString('ar-EG', { dateStyle:'medium', timeStyle:'short' });
-  const proxy = async source => {
-    const response = await fetch('./api/source-proxy?source=' + encodeURIComponent(source), { cache:'no-store' });
-    if (!response.ok) throw new Error('تعذر الاتصال بالمصدر');
-    return response.text();
+  let currentService = '';
+  let feedMemory = null;
+  const prayerMemory = new Map();
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[ch]));
+  const fmt = value => Number(value).toLocaleString('ar-EG', {
+    minimumFractionDigits: 2, maximumFractionDigits: 2
+  });
+  const stamp = value => {
+    if (!value) return new Date().toLocaleString('ar-EG');
+    return new Date(value).toLocaleString('ar-EG', { dateStyle:'medium', timeStyle:'short' });
   };
+  const sourceFooter = (label, time, url) => {
+    foot.innerHTML = 'المصدر: <a href="' + url + '" target="_blank" rel="noopener noreferrer">' +
+      esc(label) + '</a> · آخر تحديث للبيانات: ' + esc(stamp(time));
+  };
+  const showError = message => {
+    content.innerHTML = '<div class="daily-service-warning">' + esc(message) +
+      '<br>تأكد من اتصال الإنترنت ثم اضغط على الخدمة مرة أخرى.</div>';
+    foot.textContent = '';
+  };
+
+  async function getFeed() {
+    if (feedMemory && Date.now() - feedMemory.savedAt < 5 * 60 * 1000) return feedMemory.data;
+    const key = 'ahmedEnglishDailyPricesV2';
+    try {
+      const cached = JSON.parse(localStorage.getItem(key) || 'null');
+      if (cached && cached.savedAt && Date.now() - cached.savedAt < 5 * 60 * 1000 && cached.data?.assets) {
+        feedMemory = cached;
+        return cached.data;
+      }
+    } catch (_) {}
+    const response = await fetch('https://getdaleelak.com/api/v1/feed.json', {
+      method:'GET', mode:'cors', cache:'no-store'
+    });
+    if (!response.ok) throw new Error('تعذر الوصول إلى خدمة الأسعار');
+    const data = await response.json();
+    if (!Array.isArray(data.assets)) throw new Error('صيغة بيانات الأسعار غير متوقعة');
+    feedMemory = { savedAt:Date.now(), data };
+    try { localStorage.setItem(key, JSON.stringify(feedMemory)); } catch (_) {}
+    return data;
+  }
+
+  function renderGold(data) {
+    const assets = data.assets.filter(item => item.category === 'metals' && goldNames[item.slug]);
+    if (!assets.length) throw new Error('بيانات الذهب غير متاحة حاليًا');
+    const order = ['gold-24k','gold-21k','gold-18k','gold-pound'];
+    assets.sort((a,b) => order.indexOf(a.slug) - order.indexOf(b.slug));
+    content.innerHTML =
+      '<div class="daily-service-table-wrap"><table class="daily-service-table"><thead><tr>' +
+      '<th>العيار</th><th>سعر البيع</th><th>سعر الشراء</th></tr></thead><tbody>' +
+      assets.map(item => {
+        const sell = item.directions?.sell?.best?.value;
+        const buy = item.directions?.buy?.best?.value;
+        return '<tr><td>' + goldNames[item.slug] + '</td><td>' +
+          (sell == null ? '—' : fmt(sell) + ' جنيه') + '</td><td>' +
+          (buy == null ? '—' : fmt(buy) + ' جنيه') + '</td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<p class="daily-service-source">أسعار استرشادية للجرام، ولا تشمل المصنعية أو الدمغة. قد يختلف السعر النهائي من تاجر لآخر.</p>' +
+      '<p class="daily-service-source">الأسعار المعروضة من أفضل عروض الجهات التي يرصدها المصدر.</p>';
+    const latest = assets.map(x => x.observedAt).filter(Boolean).sort().pop() || data.generatedAt;
+    sourceFooter('دليلك – بيانات الذهب', latest, 'https://getdaleelak.com/ar/api');
+  }
+
+  function renderCurrencies(data) {
+    const assets = data.assets.filter(item => item.category === 'currencies' && currencyNames[item.slug]);
+    if (!assets.length) throw new Error('بيانات العملات غير متاحة حاليًا');
+    content.innerHTML =
+      '<div class="daily-service-table-wrap"><table class="daily-service-table"><thead><tr>' +
+      '<th>العملة</th><th>البنك يبيع لك</th><th>البنك يشتري منك</th></tr></thead><tbody>' +
+      assets.map(item => {
+        const sell = item.directions?.sell?.best;
+        const buy = item.directions?.buy?.best;
+        return '<tr><td>' + currencyNames[item.slug] + '</td><td>' +
+          (sell?.value == null ? '—' : fmt(sell.value)) + '<small>' + esc(sell?.sellerAr || sell?.seller || '') + '</small></td><td>' +
+          (buy?.value == null ? '—' : fmt(buy.value)) + '<small>' + esc(buy?.sellerAr || buy?.seller || '') + '</small></td></tr>';
+      }).join('') + '</tbody></table></div>' +
+      '<p class="daily-service-source">جميع الأسعار بالجنيه المصري لكل وحدة من العملة. الأسعار استرشادية وتعكس أفضل عروض الجهات التي يرصدها المصدر، وقد تتغير.</p>';
+    const latest = assets.map(x => x.observedAt).filter(Boolean).sort().pop() || data.generatedAt;
+    sourceFooter('دليلك – بيانات العملات', latest, 'https://getdaleelak.com/ar/api');
+  }
+
+  async function loadPrayer(cityCode, cityLabel) {
+    const dateKey = new Date().toLocaleDateString('en-CA');
+    const key = cityCode + ':' + dateKey;
+    if (prayerMemory.has(key)) return prayerMemory.get(key);
+    const url = 'https://api.aladhan.com/v1/timingsByCity?city=' +
+      encodeURIComponent(cityCode) + '&country=Egypt&method=5';
+    const response = await fetch(url, { method:'GET', mode:'cors', cache:'no-store' });
+    if (!response.ok) throw new Error('تعذر تحميل مواقيت الصلاة');
+    const result = await response.json();
+    if (result.code !== 200 || !result.data?.timings) throw new Error('لم تصل مواقيت الصلاة لهذه المدينة');
+    prayerMemory.set(key, result.data);
+    return result.data;
+  }
+
+  async function renderPrayer(cityCode) {
+    const selected = cities.find(city => city[0] === cityCode) || cities[0];
+    content.innerHTML = '<p>جارٍ تحميل مواقيت الصلاة لمدينة ' + esc(selected[1]) + '...</p>';
+    try {
+      const data = await loadPrayer(selected[0], selected[1]);
+      const times = [
+        ['الفجر',data.timings.Fajr],['الشروق',data.timings.Sunrise],
+        ['الظهر',data.timings.Dhuhr],['العصر',data.timings.Asr],
+        ['المغرب',data.timings.Maghrib],['العشاء',data.timings.Isha]
+      ];
+      content.innerHTML =
+        '<label for="prayerCitySelect">اختر المدينة أو المحافظة:</label>' +
+        '<select class="daily-service-select" id="prayerCitySelect">' +
+        cities.map(city => '<option value="' + esc(city[0]) + '"' +
+          (city[0] === selected[0] ? ' selected' : '') + '>' + esc(city[1]) + '</option>').join('') +
+        '</select><div class="daily-service-grid">' +
+        times.map(time => '<div class="daily-service-stat"><strong>' + time[0] +
+          '</strong><span>' + esc(String(time[1] || '').slice(0,5)) + '</span></div>').join('') +
+        '</div><p class="daily-service-source">التاريخ: ' + esc(data.date?.readable || '') +
+        ' · طريقة الحساب: الهيئة المصرية العامة للمساحة.</p>';
+      document.getElementById('prayerCitySelect').addEventListener('change', event => {
+        renderPrayer(event.target.value);
+      });
+      sourceFooter('AlAdhan API – طريقة الهيئة المصرية العامة للمساحة',
+        data.date?.gregorian?.date ? new Date().toISOString() : null,
+        'https://aladhan.com/prayer-times-api');
+    } catch (error) {
+      showError(error.message || 'تعذر تحميل مواقيت الصلاة الآن');
+    }
+  }
+
+  function showTraffic() {
+    content.innerHTML =
+      '<p>خريطة متابعة حركة المرور حول مدينة العبور. قد تختلف تغطية بيانات الزحام حسب المنطقة.</p>' +
+      '<iframe class="daily-service-map" title="خريطة حركة المرور حول العبور" loading="lazy" ' +
+      'referrerpolicy="no-referrer-when-downgrade" ' +
+      'src="https://www.google.com/maps?output=embed&layer=traffic&q=traffic%20near%20Obour%20City%20Egypt"></iframe>';
+    foot.textContent = 'الخريطة معروضة داخل المنصة.';
+  }
+
+  async function loadService(service) {
+    try {
+      if (service === 'traffic') return showTraffic();
+      if (service === 'prayer') return renderPrayer('Obour');
+      content.innerHTML = '<p>جارٍ تحميل أحدث البيانات...</p>';
+      const data = await getFeed();
+      if (service === 'gold') renderGold(data);
+      if (service === 'currency') renderCurrencies(data);
+    } catch (error) {
+      showError(error.message || 'تعذر تحميل البيانات الآن');
+    }
+  }
+
   function openModal(service) {
-    const info = sources[service];
-    if (!info) return;
-    activeService = service;
-    title.textContent = info.title;
+    if (!services[service]) return;
+    currentService = service;
+    title.textContent = services[service].title;
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden','false');
     document.body.style.overflow = 'hidden';
-    content.innerHTML = '<p>جارٍ تحميل أحدث البيانات من المصدر...</p>';
+    content.innerHTML = '<p>جارٍ تحميل البيانات...</p>';
     foot.textContent = '';
     loadService(service);
   }
@@ -40,81 +202,17 @@
     modal.setAttribute('aria-hidden','true');
     document.body.style.overflow = '';
   }
-  async function loadService(service) {
-    try {
-      if (service === 'traffic') return showTraffic();
-      const html = await proxy(service);
-      const doc = new DOMParser().parseFromString(html, 'text/html');
-      if (service === 'gold') renderGold(doc);
-      if (service === 'currency') renderCurrency(doc);
-      if (service === 'prayer') { prayerHtml = html; renderPrayer(doc, 'العبور'); }
-    } catch (error) {
-      content.innerHTML = '<div class="daily-service-warning">تعذر تحميل البيانات الآن. تأكد من فتح النسخة المنشورة على Cloudflare Pages، ثم حاول مرة أخرى بعد قليل.</div>';
-      foot.textContent = 'لم يتم عرض بيانات قديمة حتى لا تظهر أسعار أو مواعيد غير دقيقة.';
-    }
-  }
-  function sourceFooter(source, updated) {
-    const info = sources[source];
-    foot.innerHTML = 'المصدر: <a href="' + info.url + '" target="_blank" rel="noopener noreferrer">' + esc(info.label) + '</a> · آخر تحقق: ' + esc(updated || timeNow());
-  }
-  function getPageText(doc) { return (doc.body?.innerText || doc.body?.textContent || '').replace(/\u00a0/g,' '); }
-  function renderGold(doc) {
-    const text = getPageText(doc);
-    const findGrade = grade => {
-      const index = text.indexOf('جرام عيار ' + grade);
-      if (index < 0) return null;
-      const chunk = text.slice(index, index + 500);
-      const values = (chunk.match(/[0-9][0-9,]*(?:\.[0-9]+)?/g) || []).map(number).filter(n => Number.isFinite(n) && n >= 100);
-      return values.length >= 2 ? { buy:values[0], sell:values[1] } : null;
-    };
-    const grades = [24,21,18,14].map(g => ({grade:g,values:findGrade(g)}));
-    if (!grades.some(x => x.values)) throw new Error('لم يتم التعرف على جدول الذهب');
-    const fmt = n => n.toLocaleString('ar-EG',{minimumFractionDigits:2,maximumFractionDigits:2});
-    content.innerHTML = '<div class="daily-service-grid">' + grades.map(x => '<div class="daily-service-stat"><strong>جرام عيار ' + x.grade + '</strong><span>' + (x.values ? fmt(x.values.buy) + ' جنيه' : 'غير متاح') + '</span><small>شراء</small><span>' + (x.values ? fmt(x.values.sell) + ' جنيه' : '—') + '</span><small>بيع</small></div>').join('') + '</div><p class="daily-service-source">الأسعار للجرام الخام ولا تشمل المصنعية أو الدمغة.</p>';
-    const stamp = text.match(/آخر تحديث[:：\s]*([^\n]+)/);
-    sourceFooter('gold', stamp?.[1]?.trim() || timeNow());
-  }
-  function renderCurrency(doc) {
-    const rows = [...doc.querySelectorAll('#generic-table table tbody tr')].map(row => [...row.querySelectorAll('td')].map(cell => cell.innerText.trim()).filter((v,i) => i===0 || v !== ''));
-    const usable = rows.filter(row => row.length >= 5 && row.slice(1,5).some(v => /[0-9]/.test(v)));
-    if (!usable.length) throw new Error('تعذر قراءة جدول بنك مصر');
-    const wanted = ['دولار أمريكي','يورو','جنيه إسترليني','درهم الإمارات العربية','دينار كويتي','ريال سعودي','فرنك سويسري','اليوان الصيني','دينار أردني','ريال عماني','ريال قطري','دولار كندي','دولار استرالي','دينار بحريني','ين ياباني'];
-    const selected = usable.filter(row => wanted.some(name => row[0].replace(/\\s/g,'').includes(name.replace(/\\s/g,''))));
-    const shown = selected.length ? selected : usable;
-    content.innerHTML = '<div style="overflow-x:auto"><table class="daily-service-table"><thead><tr><th>العملة</th><th>شراء نقدي</th><th>بيع نقدي</th><th>شراء تحويل</th><th>بيع تحويل</th></tr></thead><tbody>' + shown.map(row => '<tr>' + [row[0],...row.slice(1,5)].map(cell => '<td>' + esc(cell || '—') + '</td>').join('') + '</tr>').join('') + '</tbody></table></div><p class="daily-service-source">الأسعار بالجنيه المصري. أسعار التحويل قد تختلف عن أسعار البنكنوت.</p>';
-    const stamp = getPageText(doc).match(/\\d{2}-\\d{2}-\\d{4}\\s+\\d{2}:\\d{2}:\\d{2}/);
-    sourceFooter('currency', stamp?.[0] || timeNow());
-  }
-  function renderPrayer(doc, selectedCity) {
-    const select = [...doc.querySelectorAll('select')].find(el => [...el.options].some(o => /القاهرة|العبور/.test(o.textContent)));
-    const options = select ? [...select.options].filter(o => o.value && o.textContent.trim()).map(o => ({value:o.value,label:o.textContent.trim()})) : [];
-    const rows = [...doc.querySelectorAll('table tr')].map(row => [...row.querySelectorAll('th,td')].map(cell => cell.textContent.trim()).filter(Boolean)).filter(cells => cells.length >= 8);
-    const row = rows.find(cells => cells[0].replace(/\s/g,'').includes(selectedCity.replace(/\s/g,'')));
-    const choices = options.length ? options : [...new Set(rows.map(r => r[0]))].map(city => ({value:city,label:city}));
-    const safeOptions = choices.map(o => '<option value="' + esc(o.label) + '"' + (o.label === selectedCity ? ' selected' : '') + '>' + esc(o.label) + '</option>').join('');
-    let table = '<div class="daily-service-warning">لم أجد مواقيت هذه المدينة في جدول الهيئة لهذا اليوم. جرّب مدينة أخرى من القائمة.</div>';
-    if (row) {
-      const labels = ['الفجر','الشروق','الظهر','العصر','المغرب','العشاء'];
-      const times = row.slice(3,9);
-      table = '<div class="daily-service-grid">' + labels.map((label,i) => '<div class="daily-service-stat"><strong>' + label + '</strong><span>' + esc(times[i] || '—') + '</span></div>').join('') + '</div>';
-    }
-    content.innerHTML = '<label for="prayerCitySelect">اختر المدينة أو المحافظة:</label><select class="daily-service-select" id="prayerCitySelect">' + safeOptions + '</select>' + table;
-    document.getElementById('prayerCitySelect').addEventListener('change', event => {
-      const city = event.target.value;
-      const current = new DOMParser().parseFromString(prayerHtml,'text/html');
-      renderPrayer(current, city);
-    });
-    sourceFooter('prayer', timeNow() + ' · المواقيت حسب جدول الهيئة المنشور');
-  }
-  function showTraffic() {
-    content.innerHTML = '<p>خريطة متابعة حركة المرور حول مدينة العبور. قد تختلف تغطية بيانات الزحام حسب المنطقة وتوفرها لدى خرائط Google.</p><iframe class="daily-service-map" title="خريطة حركة المرور حول العبور" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?output=embed&layer=traffic&q=traffic%20near%20Obour%20City%20Egypt"></iframe>';
-    foot.innerHTML = 'المصدر: <a href="https://www.google.com/maps/search/traffic+near+Obour+City+Egypt" target="_blank" rel="noopener noreferrer">Google Maps</a>';
-  }
+
   document.addEventListener('click', event => {
     const tile = event.target.closest('[data-service]');
-    if (tile) { event.preventDefault(); openModal(tile.dataset.service); return; }
+    if (tile) {
+      event.preventDefault();
+      openModal(tile.dataset.service);
+      return;
+    }
     if (event.target.closest('[data-service-close]')) closeModal();
   });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
-  window.addEventListener('hashchange', () => { if (modal.classList.contains('is-open')) closeModal(); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+  });
 })();
