@@ -6,10 +6,14 @@ const state={items:[],filter:'all',updatedAt:'',date:''};
 const summaryCache=new Map();
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const safeUrl=value=>/^https:\/\//i.test(String(value||''))?String(value):'';
-function youtubeEmbedUrl(value){
+function youtubeVideoId(value){
  const url=safeUrl(value);
  const match=url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
- return match?'https://www.youtube-nocookie.com/embed/'+match[1]:'';
+ return match?match[1]:'';
+}
+function youtubeEmbedUrl(value){
+ const id=youtubeVideoId(value);
+ return id?'https://www.youtube-nocookie.com/embed/'+id:'';
 }
 const isLive=m=>/مباشر|جارية|الشوط|استراحة/.test(m.status||'');
 const isFinished=m=>/انتهت|نهاية|مكتملة/.test(m.status||'');
@@ -24,11 +28,12 @@ function kickoffDate(m){
  return Number.isNaN(value.getTime())?null:value;
 }
 function renderAvailableHighlights(){
- const videos=state.items.filter(m=>isFinished(m)&&youtubeEmbedUrl(m.video_url));
+ const videos=state.items.filter(m=>isFinished(m)&&youtubeVideoId(m.video_url));
  if(!videos.length)return '';
- return '<section class="available-highlights"><div class="available-highlights-heading"><h2>🎬 ملخصات المباريات المتاحة</h2><span>'+videos.length+' ملخص</span></div><div class="available-highlights-grid">'+videos.map(m=>{
-  const url=youtubeEmbedUrl(m.video_url);
-  return '<article class="available-highlight-card"><div class="available-highlight-title"><strong>'+esc(m.home_team)+' × '+esc(m.away_team)+'</strong><span>'+esc(m.video_source||'مصدر رسمي')+'</span></div><div class="available-highlight-player"><iframe src="'+esc(url)+'" title="'+esc(m.video_title||'ملخص المباراة')+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p>'+esc(m.video_title||'ملخص المباراة')+'</p><a href="'+esc(m.video_url)+'" target="_blank" rel="noopener noreferrer">مشاهدة على YouTube</a></article>';
+ return '<section class="available-highlights"><div class="available-highlights-heading"><h2>🎬 ملخصات وأهداف المباريات</h2><span>'+videos.length+' فيديو</span></div><div class="available-highlights-grid">'+videos.map(m=>{
+  const id=youtubeVideoId(m.video_url);
+  const thumbnail='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';
+  return '<article class="available-highlight-card"><a class="available-highlight-link" href="'+esc(m.video_url)+'" target="_blank" rel="noopener noreferrer" aria-label="مشاهدة ملخص '+esc(m.home_team)+' ضد '+esc(m.away_team)+' على يوتيوب"><div class="available-highlight-thumb"><img src="'+thumbnail+'" alt="" loading="lazy"><span class="available-highlight-play" aria-hidden="true">▶</span></div><div class="available-highlight-info"><strong>'+esc(m.home_team)+' × '+esc(m.away_team)+'</strong><span>'+esc(m.home_score??'')+' - '+esc(m.away_score??'')+'</span></div><p>'+esc(m.video_title||'ملخص وأهداف المباراة')+'</p><span class="available-highlight-cta">▶ شاهد الملخص أو الأهداف على YouTube</span><small>المصدر: '+esc(m.video_source||'قناة فيديو')+'</small></a></article>';
  }).join('')+'</div></section>';
 }
 function displayedStatus(m){
@@ -66,7 +71,7 @@ function render(){
   const score=(isLive(m)||isFinished(m))&&m.home_score!==null&&m.away_score!==null&&m.home_score!==''&&m.away_score!==''?esc(m.home_score)+' - '+esc(m.away_score):'';
   const status=displayedStatus(m);
   const statusClass=isLive(m)?'live':isFinished(m)?'finished':'';
-  html+='<article class="match-card '+(isFinished(m)?'match-card-clickable':'')+'" '+(isFinished(m)?'data-match-id="'+esc(m.id)+'" tabindex="0" role="button" aria-expanded="false"':'')+'><div class="match-team home">'+(homeLogo?'<img src="'+esc(homeLogo)+'" alt="">':'')+'<span>'+esc(m.home_team)+'</span></div><div class="match-center">'+(score?'<div class="match-score">'+score+'</div>':'<div class="match-time">'+esc(m.time||'--:--')+'</div>')+'<span class="match-status '+statusClass+'">'+esc(status)+'</span></div><div class="match-team away">'+(awayLogo?'<img src="'+esc(awayLogo)+'" alt="">':'')+'<span>'+esc(m.away_team)+'</span></div><div class="match-extra"><span class="match-channel">'+esc(m.competition||'مباريات أخرى')+(m.channel?' · 📺 '+esc(m.channel):m.round?' · '+esc(m.round):'')+'</span>'+(isFinished(m)?'<span class="match-open-hint">اضغط لعرض الأهداف والملخص ＋</span>':'')+'</div></article>';
+  html+='<article class="match-card '+(isFinished(m)?'match-card-clickable':'')+'" '+(isFinished(m)?'data-match-id="'+esc(m.id)+'" tabindex="0" role="button" aria-expanded="false"':'')+'><div class="match-team home">'+(homeLogo?'<img src="'+esc(homeLogo)+'" alt="">':'')+'<span>'+esc(m.home_team)+'</span></div><div class="match-center">'+(score?'<div class="match-score">'+score+'</div>':'<div class="match-time">'+esc(m.time||'--:--')+'</div>')+'<span class="match-status '+statusClass+'">'+esc(status)+'</span></div><div class="match-team away">'+(awayLogo?'<img src="'+esc(awayLogo)+'" alt="">':'')+'<span>'+esc(m.away_team)+'</span></div><div class="match-extra"><span class="match-channel">'+esc(m.competition||'مباريات أخرى')+(m.channel?' · 📺 '+esc(m.channel)+' (حسب بيانات المصدر)':m.round?' · '+esc(m.round):'')+'</span>'+(isFinished(m)?'<span class="match-open-hint">اضغط لعرض الأهداف والملخص ＋</span>':'')+'</div></article>';
  }
  html+='</section>';
  root.innerHTML=html;bind();
@@ -112,10 +117,10 @@ async function toggleMatchDetails(card,match){
   const names=(play.participants||[]).map(p=>p.athlete?.displayName||p.name).filter(Boolean).join('، ');
   return '<li><strong>'+esc(play.clock?.displayValue||'')+'</strong> · '+esc(play.team?.displayName||'')+' — '+esc(names||play.type?.text||'هدف')+'</li>';
  }).join('')+'</ul></div>':'';
- const videoUrl=youtubeEmbedUrl(match.video_url);
+ const videoId=youtubeVideoId(match.video_url);
  const videoTitle=esc(match.video_title||'ملخص المباراة');
  const videoSource=esc(match.video_source||'مصدر رسمي');
- const videoHtml=videoUrl?'<div class="match-video"><h4>ملخص المباراة · '+videoSource+'</h4><p class="match-details-empty">'+videoTitle+'</p><iframe src="'+esc(videoUrl)+'" title="'+videoTitle+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p class="match-video-fallback"><a href="'+esc(match.video_url)+'" target="_blank" rel="noopener noreferrer">مشاهدة الملخص على '+videoSource+'</a></p></div>':'<p class="match-details-empty">لم نعثر حتى الآن على ملخص فيديو موثوق لهذه المباراة من القنوات الرسمية المعتمدة. سيظهر هنا فقط عند العثور على فيديو يطابق الفريقين ويجتاز التحقق من نوعه ومصدره.</p>';
+ const videoHtml=videoId?'<div class="match-video"><h4>ملخص المباراة · '+videoSource+'</h4><p class="match-details-empty">'+videoTitle+'</p><a class="match-video-button" href="'+esc(match.video_url)+'" target="_blank" rel="noopener noreferrer">▶ مشاهدة الملخص أو الأهداف على YouTube</a></div>':'<p class="match-details-empty">لم نعثر حتى الآن على ملخص فيديو موثوق لهذه المباراة من القنوات الرسمية المعتمدة. سيظهر هنا فقط عند العثور على فيديو يطابق الفريقين ويجتاز التحقق من نوعه ومصدره.</p>';
  const score=match.home_score!==null&&match.away_score!==null?esc(match.home_score)+' - '+esc(match.away_score):'';
  panel.innerHTML='<div class="match-details-heading"><strong>'+esc(match.home_team)+' '+score+' '+esc(match.away_team)+'</strong><span>'+esc(match.competition||'')+'</span></div>'+goalsHtml+videoHtml;
 }
