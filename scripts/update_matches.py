@@ -62,6 +62,31 @@ TEAM_ALIASES = {
     "usm alger": ["اتحاد العاصمة"], "club sportiv sfaxien": ["الصفاقسي"],
     "wydad": ["الوداد"], "rivers united": ["ريفرز يونايتد"],
     "young africans": ["يانج افريكانز", "يانج أفريكانز"],
+    "paris saint-germain": ["باريس سان جيرمان", "باريس"],
+    "bayern munich": ["بايرن ميونخ", "بايرن ميونيخ"],
+    "inter milan": ["انتر", "إنتر", "انتر ميلان"],
+    "ac milan": ["ميلان"],
+    "juventus": ["يوفنتوس"],
+    "napoli": ["نابولي"],
+    "roma": ["روما"],
+    "borussia dortmund": ["بوروسيا دورتموند", "دورتموند"],
+    "rb leipzig": ["لايبزيج", "ليبزيج"],
+    "bayer leverkusen": ["باير ليفركوزن", "ليفركوزن"],
+    "porto": ["بورتو"],
+    "benfica": ["بنفيكا"],
+    "sporting cp": ["سبورتنج لشبونة", "سبورتينج"],
+    "monaco": ["موناكو"],
+    "lyon": ["ليون"],
+    "marseille": ["مارسيليا"],
+    "lille": ["ليل"],
+    "al nassr": ["النصر"],
+    "al hilal": ["الهلال"],
+    "al ittihad": ["الاتحاد"],
+    "al shabab": ["الشباب"],
+    "al sadd": ["السد"],
+    "esperance": ["الترجي"],
+    "mamelodi sundowns": ["ماميلودي صن داونز", "صن داونز"],
+    "pyramids fc": ["بيراميدز"],
 }
 
 def normalize(value: str) -> str:
@@ -129,7 +154,7 @@ def attach_bein_highlights(session, matches):
             continue
         normalized_title = normalize(title)
         # Strictly accept Arabic match-summary titles, not commentary or analysis.
-        if "ملخص مباراة" not in normalized_title:
+        if "ملخص مباراه" not in normalized_title:
             continue
         if re.search(r"تحليل|تصريحات|ماذا|لماذا|كيف|مؤتمر|كواليس|توقعات|قبل المباراة|بعد المباراة", normalized_title):
             continue
