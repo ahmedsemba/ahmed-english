@@ -12,7 +12,7 @@ function cairoOffset(date){
  return (parts.find(p=>p.type==='timeZoneName')?.value||'GMT+02:00').replace('GMT','');
 }
 function kickoffDate(m){
- if(!state.date||!/^\d{1,2}:\d{2}$/.test(m.time||''))return null;
+ if(!state.date||!/\d{1,2}:\d{2}/.test(m.time||''))return null;
  const value=new Date(state.date+'T'+m.time+':00'+cairoOffset(state.date));
  return Number.isNaN(value.getTime())?null:value;
 }
@@ -31,24 +31,33 @@ function render(){
  const items=filtered();
  const counts={all:state.items.length,live:state.items.filter(isLive).length,finished:state.items.filter(isFinished).length,upcoming:state.items.filter(m=>!isLive(m)&&!isFinished(m)).length};
  const dateLabel=state.date?new Date(state.date+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'}):'مباريات اليوم';
- let html='<div class="matches-heading"><div><span class="matches-eyebrow">TODAY\'S FOOTBALL FIXTURES</span><h1>⚽ مباريات اليوم</h1><p>'+esc(dateLabel)+' · '+state.items.length+' مباراة · المواعيد بتوقيت القاهرة</p></div><div class="matches-meta"><span>آخر تحديث: '+esc(state.updatedAt?new Date(state.updatedAt).toLocaleString('ar-EG'):'لم يتم التحديث بعد')+'</span><button type="button" class="matches-refresh" id="matchesRefresh">↻ تحديث</button></div></div>';
+ let html='<div class="matches-heading"><div><span class="matches-eyebrow">FOOTBALL MATCH CENTER</span><h1>⚽ مباريات اليوم</h1><p>'+esc(dateLabel)+' · '+state.items.length+' مباراة · المواعيد بتوقيت القاهرة</p></div><div class="matches-meta"><span>آخر تحديث: '+esc(state.updatedAt?new Date(state.updatedAt).toLocaleString('ar-EG'):'لم يتم التحديث بعد')+'</span><button type="button" class="matches-refresh" id="matchesRefresh">↻ تحديث</button></div></div>';
  const filters=[['all','كل المباريات'],['live','مباشر الآن'],['upcoming','لم تبدأ'],['finished','انتهت']];
  html+='<div class="matches-filters" role="group" aria-label="تصفية المباريات">'+filters.map(([key,label])=>'<button type="button" class="matches-filter '+(state.filter===key?'active':'')+'" data-filter="'+key+'">'+label+' ('+counts[key]+')</button>').join('')+'</div>';
- if(!items.length){html+='<p class="matches-empty">'+(state.items.length?'لا توجد مباريات في هذا التصنيف.':'لا توجد مباريات معلنة اليوم حتى الآن.')+'</p>';root.innerHTML=html;bind();return;}
+ if(!items.length){html+='<p class="matches-empty">'+(state.items.length?'لا توجد مباريات في هذا التصنيف.':'لا توجد مباريات معلنة في هذا التاريخ حتى الآن.')+'</p>';root.innerHTML=html;bind();return;}
  const sorted=[...items].sort((a,b)=>{
   const ta=kickoffDate(a)?.getTime()??Number.POSITIVE_INFINITY;
   const tb=kickoffDate(b)?.getTime()??Number.POSITIVE_INFINITY;
   return ta-tb;
  });
- html+='<section class="matches-group">';
- for(const m of sorted){
-  const homeLogo=safeUrl(m.home_logo),awayLogo=safeUrl(m.away_logo);
-  const hasScore=(isLive(m)||isFinished(m))&&m.home_score!==null&&m.away_score!==null&&m.home_score!==''&&m.away_score!=='';
-  const center=hasScore?'<div class="match-score">'+esc(m.home_score)+' - '+esc(m.away_score)+'</div>':'<div class="match-time">'+esc(m.time||'--:--')+'</div>';
-  const statusClass=isLive(m)?'live':isFinished(m)?'finished':'';
-  html+='<article class="match-card"><div class="match-team home">'+(homeLogo?'<img src="'+esc(homeLogo)+'" alt="" loading="lazy">':'')+'<span>'+esc(m.home_team)+'</span></div><div class="match-center">'+center+'<span class="match-status '+statusClass+'">'+esc(displayedStatus(m))+'</span></div><div class="match-team away">'+(awayLogo?'<img src="'+esc(awayLogo)+'" alt="" loading="lazy">':'')+'<span>'+esc(m.away_team)+'</span></div><div class="match-extra"><span>'+esc(m.competition||'مباريات أخرى')+'</span></div></article>';
+ const groups=new Map();
+ for(const match of sorted){
+  const name=String(match.competition||'مباريات أخرى').trim()||'مباريات أخرى';
+  if(!groups.has(name))groups.set(name,[]);
+  groups.get(name).push(match);
  }
- html+='</section>';
+ for(const [competition,matches] of groups){
+  html+='<section class="matches-group"><h2 class="matches-competition"><span>'+esc(competition)+'</span><small>'+matches.length+' مباراة</small></h2>';
+  for(const m of matches){
+   const homeLogo=safeUrl(m.home_logo),awayLogo=safeUrl(m.away_logo);
+   const hasScore=(isLive(m)||isFinished(m))&&m.home_score!==null&&m.away_score!==null&&m.home_score!==''&&m.away_score!=='';
+   const center=hasScore?'<div class="match-score">'+esc(m.home_score)+' - '+esc(m.away_score)+'</div>':'<div class="match-time">'+esc(m.time||'--:--')+'</div>';
+   const statusClass=isLive(m)?'live':isFinished(m)?'finished':'';
+   const channel=String(m.channel||'').trim()||'لم تُحدد بعد';
+   html+='<article class="match-card"><div class="match-team home">'+(homeLogo?'<img src="'+esc(homeLogo)+'" alt="" loading="lazy">':'')+'<span>'+esc(m.home_team)+'</span></div><div class="match-center">'+center+'<span class="match-status '+statusClass+'">'+esc(displayedStatus(m))+'</span></div><div class="match-team away">'+(awayLogo?'<img src="'+esc(awayLogo)+'" alt="" loading="lazy">':'')+'<span>'+esc(m.away_team)+'</span></div><div class="match-extra"><span class="match-channel">📺 القناة الناقلة: '+esc(channel)+'</span></div></article>';
+  }
+  html+='</section>';
+ }
  root.innerHTML=html;bind();
 }
 function bind(){
