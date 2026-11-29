@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سمّعنا صوتك | Shadowing</title><link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png"><meta name="theme-color" content="#102a43">
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="assistant-bot.css"><link rel="stylesheet" href="shadowing.css">
+<script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light');})();</script>
+</head>
+<body data-page="shadowing">
+<div class="site-top-bar"><a href="index.html" class="top-back-btn">← العودة للرئيسية</a><span class="top-page-badge">🎙️ سمّعنا صوتك</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
+<main class="container shadowing-wrap">
+<section class="card shadowing-hero"><span class="shadowing-kicker">LISTEN • REPEAT • IMPROVE</span><h1>🎧 تحدّي الـ Shadowing اليومي</h1><p>اسمع الحوار، وقلّد المتحدث بصوتك. تدريب جديد كل يوم!</p>
+<label for="shadowGrade">اختر المرحلة الدراسية</label><select id="shadowGrade"><option value="primary">المرحلة الابتدائية</option><option value="prep">المرحلة الإعدادية</option></select>
+<div class="shadowing-date" id="shadowDate"></div></section>
+<section class="card shadowing-task"><div class="shadowing-task-head"><div><small>CHALLENGE OF THE DAY</small><h2 id="shadowTitle">حوار اليوم</h2></div><span id="shadowLevel" class="shadowing-level">A1</span></div>
+<p id="shadowIntro" class="shadowing-intro"></p><div id="shadowLines" class="shadowing-lines"></div>
+<div class="shadowing-controls"><button type="button" id="shadowPlay" class="shadow-btn shadow-btn-play">🔊 اسمع الحوار</button><button type="button" id="shadowStop" class="shadow-btn shadow-btn-light">⏹ إيقاف الصوت</button></div>
+<div class="shadowing-tip">1. اسمع الحوار مرتين. 2. اضغط تسجيل وقلّد الجمل بالترتيب. 3. راجع الكلمات التي التقطها المتصفح.</div>
+<button type="button" id="shadowRecord" class="shadow-btn shadow-btn-record">🎙️ ابدأ التسجيل والتقييم</button>
+<p id="shadowStatus" class="shadowing-status" aria-live="polite">اضغط على زر التسجيل بعد الاستماع.</p>
+<div id="shadowResult" class="shadowing-result" hidden></div>
+<p class="shadowing-note">ملاحظة: التقييم تقريبي لمطابقة الكلمات التي تعرّف عليها المتصفح، وليس حكمًا دقيقًا على مخارج الحروف. يلزم السماح باستخدام الميكروفون والاتصال بالإنترنت في المتصفحات التي تستخدم التعرف السحابي على الصوت.</p>
+</section></main>
+<script type="module" src="platform.js"></script><script src="shadowing.js" defer></script><script src="assistant-bot-data.js" defer></script><script src="assistant-bot.js" defer></script>
+</body></html>
