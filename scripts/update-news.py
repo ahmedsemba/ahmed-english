@@ -5,17 +5,29 @@ import json
 import re
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 FEED_URL = "https://www.youm7.com/rss/SectionRss?SectionID=65"
 OUTPUT = Path("news-data.json")
+CAIRO = ZoneInfo("Africa/Cairo")
+
 
 def clean_text(value):
     value = html.unescape(value or "")
     value = re.sub(r"<[^>]+>", " ", value)
     return re.sub(r"\s+", " ", value).strip()
+
+
+def cairo_label(value):
+    try:
+        dt = parsedate_to_datetime(value).astimezone(CAIRO)
+        return dt.strftime("%Y-%m-%d %H:%M") + " بتوقيت مصر"
+    except (TypeError, ValueError, OverflowError):
+        return value
+
 
 def main():
     request = urllib.request.Request(
@@ -34,17 +46,12 @@ def main():
         pub_date = (item.findtext("pubDate") or "").strip()
         if not title or not link.startswith("https://www.youm7.com/"):
             continue
-        date_label = ""
-        if pub_date:
-            try:
-                date_label = parsedate_to_datetime(pub_date).astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-            except (TypeError, ValueError, OverflowError):
-                date_label = pub_date
         items.append({
+            "category": "breaking",
             "title_ar": title,
             "summary_ar": description[:420],
             "url": link,
-            "date_label": date_label,
+            "date_label": cairo_label(pub_date) if pub_date else "",
             "source": "اليوم السابع"
         })
         if len(items) >= 30:
@@ -53,10 +60,18 @@ def main():
     if not items:
         raise RuntimeError("The RSS feed returned no usable news items; keeping the previous file.")
 
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    payload = {"updated_at": now, "updated_label": now, "source_url": FEED_URL, "items": items}
+    now = datetime.now(CAIRO)
+    updated = now.isoformat(timespec="seconds")
+    updated_label = now.strftime("%Y-%m-%d %H:%M") + " بتوقيت مصر"
+    payload = {
+        "updated_at": updated,
+        "updated_label": updated_label,
+        "source_url": FEED_URL,
+        "items": items
+    }
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Updated {len(items)} Arabic news items at {now}")
+    print(f"Updated {len(items)} Arabic news items at {updated_label}")
+
 
 if __name__ == "__main__":
     main()
