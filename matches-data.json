@@ -2,8 +2,8 @@
   "source": "ESPN public soccer scoreboard",
   "source_url": "https://www.espn.com/soccer/",
   "date": "2026-11-29",
-  "updated_at": "2026-11-29T14:23:14+00:00",
-  "count": 26,
+  "updated_at": "2026-11-29T14:33:58+00:00",
+  "count": 30,
   "coverage": [
     "eng.1",
     "esp.1",
@@ -14,7 +14,8 @@
     "uefa.europa",
     "usa.1",
     "bra.1",
-    "fifa.world"
+    "fifa.world",
+    "caf.confed"
   ],
   "matches": [
     {
@@ -76,13 +77,30 @@
       "away_team": "Osasuna",
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png",
-      "home_score": "0",
+      "home_score": "1",
       "away_score": "1",
       "time": "15:00",
       "status": "مباشر",
       "channel": "ESPN Deportes، ESPN+",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401882787",
+      "source": "ESPN"
+    },
+    {
+      "id": "401932120",
+      "competition": "CAF Confederation Cup",
+      "competition_logo": "",
+      "home_team": "AS Maniema Union",
+      "away_team": "Singida Black Stars",
+      "home_logo": "",
+      "away_logo": "",
+      "home_score": "2",
+      "away_score": "0",
+      "time": "15:00",
+      "status": "مباشر",
+      "channel": "",
+      "round": "",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401932120",
       "source": "ESPN"
     },
     {
@@ -162,7 +180,7 @@
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
       "home_score": "0",
-      "away_score": "0",
+      "away_score": "1",
       "time": "16:05",
       "status": "مباشر",
       "channel": "Peacock",
@@ -198,10 +216,10 @@
       "home_score": "0",
       "away_score": "0",
       "time": "16:30",
-      "status": "لم تبدأ",
+      "status": "مباشر",
       "channel": "Fandango",
       "round": "",
-      "url": "https://www.espn.com/soccer/match/_/gameId/401884724/rb-leipzig-sc-freiburg",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401884724",
       "source": "ESPN"
     },
     {
@@ -219,6 +237,40 @@
       "channel": "ESPN Deportes، ESPN+",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401882794/barcelona-deportivo",
+      "source": "ESPN"
+    },
+    {
+      "id": "401932110",
+      "competition": "CAF Confederation Cup",
+      "competition_logo": "",
+      "home_team": "Al Ahly",
+      "away_team": "CD Primeiro de Agosto",
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/10207.png",
+      "away_logo": "",
+      "home_score": "0",
+      "away_score": "0",
+      "time": "18:00",
+      "status": "لم تبدأ",
+      "channel": "",
+      "round": "",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401932110/cd-primeiro-de-agosto-al-ahly",
+      "source": "ESPN"
+    },
+    {
+      "id": "401932106",
+      "competition": "CAF Confederation Cup",
+      "competition_logo": "",
+      "home_team": "Club Sportif Sfaxien",
+      "away_team": "Associação Black Bulls",
+      "home_logo": "",
+      "away_logo": "",
+      "home_score": "0",
+      "away_score": "0",
+      "time": "18:00",
+      "status": "لم تبدأ",
+      "channel": "",
+      "round": "",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401932106/associacao-black-bulls-club-sportif-sfaxien",
       "source": "ESPN"
     },
     {
@@ -355,6 +407,23 @@
       "channel": "",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401841332/santos-vitoria",
+      "source": "ESPN"
+    },
+    {
+      "id": "401932107",
+      "competition": "CAF Confederation Cup",
+      "competition_logo": "",
+      "home_team": "USM Alger",
+      "away_team": "Réal Bamako",
+      "home_logo": "",
+      "away_logo": "",
+      "home_score": "0",
+      "away_score": "0",
+      "time": "21:00",
+      "status": "لم تبدأ",
+      "channel": "",
+      "round": "",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401932107/real-bamako-usm-alger",
       "source": "ESPN"
     },
     {
