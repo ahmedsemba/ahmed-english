@@ -6,6 +6,7 @@ import json
 import logging
 import re
 import hashlib
+import unicodedata
 from datetime import datetime, timezone, timedelta
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
@@ -60,6 +61,7 @@ TEAM_ALIASES = {
     "cd primeiro de agosto": ["primeiro de agosto", "1 agosto", "اول اغسطس"],
     "associacao black bulls": ["black bulls", "بلاك بولز"],
     "as maniema union": ["maniema union", "مانيما يونيون"],
+    "club sportif sfaxien": ["club sportiv sfaxien", "sfaxien", "الصفاقسي"],
     "club sportiv sfaxien": ["club sportif sfaxien", "sfaxien", "الصفاقسي"],
     "pyramids": ["بيراميدز"], "ceramica cleopatra": ["سيراميكا كليوباترا"],
     "ismaily": ["الاسماعيلي", "الإسماعيلي"], "maniema union": ["مانيما"],
@@ -95,8 +97,9 @@ TEAM_ALIASES = {
 }
 
 def normalize(value: str) -> str:
-    value = str(value or "").lower()
-    value = value.translate(str.maketrans({"أ":"ا", "إ":"ا", "آ":"ا", "ى":"ي", "ة":"ه"}))
+    value = unicodedata.normalize("NFKD", str(value or "").lower())
+    value = "".join(char for char in value if not unicodedata.combining(char))
+    value = value.translate(str.maketrans({"أ":"ا", "إ":"ا", "آ":"ا", "ى":"ي", "ة":"ه", "ç":"c", "ñ":"n"}))
     value = re.sub(r"[ًٌٍَُِّْـ]", "", value)
     return re.sub(r"[^a-z0-9\u0600-\u06ff]+", " ", value).strip()
 
