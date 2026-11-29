@@ -6,6 +6,7 @@ import json
 import logging
 import re
 import hashlib
+from urllib.parse import quote_plus
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -16,7 +17,6 @@ import requests
 OUTPUT = Path("matches-data.json")
 CAIRO = ZoneInfo("Africa/Cairo")
 BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
-GOALS_URL = "https://mobile.btolat.com/video/type/15/أهداف-المباريات"
 
 # Only competitions requested for the platform.
 LEAGUES = [
@@ -105,40 +105,23 @@ class VideoLinkParser(HTMLParser):
             self._href = ""
             self._text = []
 
-def attach_btolat_videos(matches, session):
-    try:
-        response = session.get(GOALS_URL, timeout=20)
-        response.raise_for_status()
-        response.encoding = response.apparent_encoding
-        parser = VideoLinkParser()
-        parser.feed(response.text)
-        videos = parser.links
-        print(f"Btolat page: HTTP {response.status_code}, {len(response.text)} characters, {len(videos)} video links parsed.")
-        print("Btolat examples: " + " | ".join(video["title"] for video in videos[:5]))
-    except Exception as exc:
-        logging.warning("Btolat goals page unavailable: %s", exc)
-        return
-
+def attach_youtube_search_links(matches):
+    """Attach a safe YouTube search link to each completed match (no API key required)."""
     attached = 0
     for match in matches:
-        home_terms = team_terms(match.get("home_team", ""))
-        away_terms = team_terms(match.get("away_team", ""))
-        if not home_terms or not away_terms:
+        if "انتهت" not in str(match.get("status", "")):
             continue
-        for video in videos:
-            title = normalize(video["title"])
-            if not (any(term and term in title for term in home_terms)
-                    and any(term and term in title for term in away_terms)):
-                continue
-            # Prefer full match goals/highlights or match summaries, not single-goal clips.
-            if not any(word in title for word in ("اهداف مباراه", "ملخص مباراه", "اهداف وملخص")):
-                continue
-            match["video_url"] = video["url"]
-            match["video_title"] = video["title"]
-            match["video_source"] = "Btolat"
-            attached += 1
-            break
-    print(f"Attached Btolat goal videos to {attached} matches.")
+        home = str(match.get("home_team", "")).strip()
+        away = str(match.get("away_team", "")).strip()
+        if not home or not away:
+            continue
+        competition = str(match.get("competition", "")).strip()
+        query = " ".join(part for part in (home, away, competition, "ملخص أهداف المباراة") if part)
+        match["video_url"] = "https://www.youtube.com/results?search_query=" + quote_plus(query)
+        match["video_title"] = "ابحث عن ملخص المباراة على YouTube"
+        match["video_source"] = "YouTube"
+        attached += 1
+    print(f"Attached YouTube highlight searches to {attached} finished matches.")
 
 
 class BtolatFixturesParser(HTMLParser):
@@ -343,12 +326,11 @@ def main():
     matches.extend(egypt_fixtures)
     unique = {match["id"]: match for match in matches}
     matches = sorted(unique.values(), key=lambda item: item["time"])
-    attach_btolat_videos(matches, session)
+    attach_youtube_search_links(matches)
 
     payload = {
-        "source": "ESPN fixtures and scores; Btolat Egyptian fixtures and match goals",
+        "source": "ESPN fixtures and scores; Btolat Egyptian fixtures; YouTube highlight search links",
         "source_url": "https://www.espn.com/soccer/",
-        "video_source_url": GOALS_URL,
         "date": now.strftime("%Y-%m-%d"),
         "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "count": len(matches),
