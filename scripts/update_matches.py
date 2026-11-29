@@ -69,7 +69,8 @@ def normalize(value: str) -> str:
 def team_terms(name: str) -> list[str]:
     key = normalize(name)
     for known, aliases in TEAM_ALIASES.items():
-        if normalize(known) == key:
+        known_key = normalize(known)
+        if key == known_key or key.endswith(" " + known_key) or known_key in key:
             return [normalize(name), *[normalize(alias) for alias in aliases]]
     return [key] if key else []
 
@@ -104,14 +105,17 @@ def attach_btolat_videos(matches, session):
     try:
         response = session.get(GOALS_URL, timeout=20)
         response.raise_for_status()
+        response.encoding = response.apparent_encoding
         parser = VideoLinkParser()
         parser.feed(response.text)
         videos = parser.links
-        logging.info("Read %d Btolat goal-video links.", len(videos))
+        print(f"Btolat page: HTTP {response.status_code}, {len(response.text)} characters, {len(videos)} video links parsed.")
+        print("Btolat examples: " + " | ".join(video["title"] for video in videos[:5]))
     except Exception as exc:
         logging.warning("Btolat goals page unavailable: %s", exc)
         return
 
+    attached = 0
     for match in matches:
         home_terms = team_terms(match.get("home_team", ""))
         away_terms = team_terms(match.get("away_team", ""))
@@ -128,7 +132,9 @@ def attach_btolat_videos(matches, session):
             match["video_url"] = video["url"]
             match["video_title"] = video["title"]
             match["video_source"] = "Btolat"
+            attached += 1
             break
+    print(f"Attached Btolat goal videos to {attached} matches.")
 
 def team_logo(team):
     logos = team.get("logos") or []
