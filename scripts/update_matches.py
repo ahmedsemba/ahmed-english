@@ -20,14 +20,17 @@ GOALS_URL = "https://mobile.btolat.com/video/type/15/أهداف-المباريا
 
 # Only competitions requested for the platform.
 LEAGUES = [
-    "eng.1", "esp.1", "caf.nations", "uefa.euro",
-    "fifa.world", "caf.confed",
+    "egy.1", "eng.1", "esp.1", "fra.1", "uefa.europa",
+    "caf.nations", "uefa.euro", "fifa.world", "fifa.world.u20", "caf.confed",
 ]
 LEAGUE_NAMES = {
     "egy.1": "الدوري المصري",
     "egy.cup": "كأس مصر",
     "eng.1": "الدوري الإنجليزي",
     "esp.1": "الدوري الإسباني",
+    "fra.1": "الدوري الفرنسي",
+    "uefa.europa": "الدوري الأوروبي",
+    "fifa.world.u20": "كأس العالم للشباب تحت 20 سنة",
     "caf.nations": "كأس الأمم الأفريقية",
     "uefa.euro": "كأس أمم أوروبا",
     "fifa.world": "كأس العالم",
