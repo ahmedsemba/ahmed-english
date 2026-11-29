@@ -3,6 +3,12 @@ on:
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/update-news.yml"
+      - "scripts/update-news.py"
+      - "news.js"
 permissions:
   contents: write
 concurrency:
@@ -11,9 +17,14 @@ concurrency:
 jobs:
   refresh-news:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
       - name: Refresh Arabic news feed
         run: python scripts/update-news.py
       - name: Publish updated news data
