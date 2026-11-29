@@ -21,7 +21,7 @@ const challenges = [
 const $=id=>document.getElementById(id);
 const grade=$('shadowGrade'), result=$('shadowResult'), status=$('shadowStatus'), record=$('shadowRecord');
 let current,recognition=null;
-const dayNumber=()=>Math.floor(Date.now()/86400000);
+const dayNumber=()=>{const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));return Math.floor(Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day))/86400000);};
 function selectChallenge(){
  const list=challenges.filter(x=>x.g===grade.value), item=list[dayNumber()%list.length]; current=item;
  $('shadowDate').textContent='تحدّي يوم '+new Intl.DateTimeFormat('ar-EG',{dateStyle:'full',timeZone:'Africa/Cairo'}).format(new Date());
@@ -45,7 +45,7 @@ function startRecognition(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
  if(!SR){status.textContent='المتصفح لا يدعم التعرف على الكلام. جرّب Google Chrome على الهاتف.';return;}
  if(!navigator.mediaDevices && !location.protocol.includes('https')){status.textContent='يلزم فتح الصفحة عبر اتصال آمن HTTPS.';return;}
- speechSynthesis?.cancel();recognition=new SR();recognition.lang='en-US';recognition.continuous=true;recognition.interimResults=true;
+ window.speechSynthesis?.cancel();recognition=new SR();recognition.lang='en-US';recognition.continuous=true;recognition.interimResults=true;
  let heard='';
  recognition.onstart=()=>{record.disabled=true;record.textContent='🎙️ جاري الاستماع...';status.textContent='تحدث الآن وقلّد الحوار بالترتيب.';};
  recognition.onresult=e=>{heard='';for(let i=0;i<e.results.length;i++)heard+=e.results[i][0].transcript+' ';};
