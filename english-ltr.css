@@ -1,0 +1,10 @@
+/* Keep English learning content in its natural left-to-right reading direction. */
+.daily-passage-text,.daily-passage-text p,.daily-question h4,.daily-option,
+#interactiveQuestions .iq-question-title,#interactiveQuestions .iq-passage,
+#interactiveQuestions .iq-options,#interactiveQuestions .iq-options label,
+#interactiveQuestions .iq-options span,#interactiveQuestions .iq-free-answer{
+  direction:ltr!important;text-align:left!important;unicode-bidi:plaintext;
+}
+#interactiveQuestions .iq-options{align-items:stretch}
+#interactiveQuestions .iq-options label{justify-content:flex-start}
+#interactiveQuestions .iq-options input{flex:0 0 auto}
