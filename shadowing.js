@@ -10,7 +10,7 @@ function speak(item,button){
  if(!('speechSynthesis'in window)){alert('تشغيل الصوت غير مدعوم في هذا المتصفح. جرّب Chrome أو حدّث المتصفح.');return;}
  stopSpeech();const voices=window.speechSynthesis.getVoices();const voice=voices.find(v=>/^en(-|_)/i.test(v.lang)&&/Google|Microsoft|English/i.test(v.name))||voices.find(v=>/^en(-|_)/i.test(v.lang));
  activeButton=button;button.dataset.label=button.textContent;button.textContent='⏹ إيقاف المحادثة';
- item.lines.forEach((line,i)=>{const u=new SpeechSynthesisUtterance(line[1]);u.lang='en-US';u.rate=item.g==='primary'?0.82:0.88;if(voice)u.voice=voice;u.onend=()=>{if(i===item.lines.length-1){button.textContent=button.dataset.label;activeButton=null;}};activeUtterances.push(u);});
+ item[3].forEach((line,i)=>{const u=new SpeechSynthesisUtterance(line[1]);u.lang='en-US';u.rate=item.g==='primary'?0.82:0.88;if(voice)u.voice=voice;u.onend=()=>{if(i===item[3].length-1){button.textContent=button.dataset.label;activeButton=null;}};activeUtterances.push(u);});
  activeUtterances.forEach(u=>window.speechSynthesis.speak(u));
 }
 function makeLine(line){const row=document.createElement('div');row.className='conversation-line';row.dir='ltr';const speaker=document.createElement('span');speaker.className='conversation-speaker';speaker.textContent=line[0];const english=document.createElement('span');english.className='conversation-english';english.lang='en';english.dir='ltr';english.textContent=line[1];row.append(speaker,english);return row;}
@@ -20,7 +20,6 @@ function render(){
  list.replaceChildren();
  filtered.forEach((item)=>{const card=document.createElement('article');card.className='conversation-card';const head=document.createElement('div');head.className='conversation-card-head';const title=document.createElement('h3');title.lang='en';title.dir='ltr';title.textContent=item[1];const level=document.createElement('span');level.className='conversation-level';level.textContent=item[2];head.append(title,level);const lines=document.createElement('div');lines.className='conversation-lines';item[3].forEach(x=>lines.appendChild(makeLine(x)));const btn=document.createElement('button');btn.type='button';btn.className='conversation-card-play';btn.textContent='🔊 استمع للمحادثة';btn.addEventListener('click',()=>{if(activeButton===btn){stopSpeech();return;}speak(item,btn);});card.append(head,lines,btn);list.appendChild(card);});
 }
-const today=conversations.filter(c=>c[0]===grade.value)[dayIndex()%conversations.filter(c=>c[0]===grade.value).length];
 function renderDaily(){const pool=conversations.filter(c=>c[0]===grade.value);const item=pool[dayIndex()%pool.length];$('dailyConversationTitle').textContent=item[1];$('dailyConversationLevel').textContent='المستوى '+item[2]+' • '+(grade.value==='primary'?'المرحلة الابتدائية':'المرحلة الإعدادية');$('dailyConversationPlay').onclick=()=>speak(item,$('dailyConversationPlay'));}
 grade.addEventListener('change',()=>{renderDaily();render();});search.addEventListener('input',render);renderDaily();render();
 })();
