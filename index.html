@@ -98,12 +98,12 @@
       <nav class="home-link-grid home-service-links" aria-label="الخدمات اليومية">
         <a class="home-link-tile" href="news.html"><span>📰</span>خبر اليوم</a>
         <a class="home-link-tile" href="matches.html"><span>⚽</span>مباريات اليوم</a>
-        <a class="home-link-tile" href="https://golden-circle.net/ar/prices" target="_blank" rel="noopener noreferrer"><span>🪙</span>أسعار الذهب في مصر<small>تحديث مباشر من Golden Circle</small></a>
-        <a class="home-link-tile" href="https://www.cbe.org.eg/ar/economic-research/statistics/exchange-rates" target="_blank" rel="noopener noreferrer"><span>💱</span>أسعار العملات<small>البنك المركزي المصري</small></a>
-        <a class="home-link-tile" href="https://www.esa.gov.eg/praytimes.aspx" target="_blank" rel="noopener noreferrer"><span>🕌</span>مواقيت الصلاة في مصر<small>الهيئة المصرية العامة للمساحة</small></a>
-        <a class="home-link-tile" href="https://www.google.com/maps/search/?api=1&query=traffic+near+Obour+City+Egypt" target="_blank" rel="noopener noreferrer"><span>🚗</span>حركة المرور<small>افتح خرائط Google لمتابعة الزحام</small></a>
+        <a class="home-link-tile" href="#daily-service-modal" data-service="gold"><span>🪙</span>أسعار الذهب في مصر<small>تحديث مباشر من Golden Circle</small></a>
+        <a class="home-link-tile" href="#daily-service-modal" data-service="currency"><span>💱</span>أسعار العملات<small>البنك المركزي المصري</small></a>
+        <a class="home-link-tile" href="#daily-service-modal" data-service="prayer"><span>🕌</span>مواقيت الصلاة في مصر<small>الهيئة المصرية العامة للمساحة</small></a>
+        <a class="home-link-tile" href="#daily-service-modal" data-service="traffic"><span>🚗</span>حركة المرور<small>افتح خرائط Google لمتابعة الزحام</small></a>
       </nav>
-      <p class="home-services-note">الأسعار والمواعيد تُعرض في مواقع مصادرها، وقد تختلف حسب وقت التحديث والمدينة.</p>
+      <p class="home-services-note">تابع البيانات داخل المنصة مع ذكر المصدر ووقت آخر تحديث.</p>
     </section>
 
     <section class="home-main-card home-admin-card" aria-labelledby="adminSectionTitle">
@@ -120,6 +120,20 @@
       <p class="home-admin-note">الدخول متاح للمستخدمين المصرح لهم فقط.</p>
     </section>
   </main>
+
+
+  <!-- نافذة الخدمات اليومية داخل المنصة -->
+  <section class="daily-service-modal" id="daily-service-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dailyServiceTitle">
+    <div class="daily-service-backdrop" data-service-close></div>
+    <div class="daily-service-dialog">
+      <div class="daily-service-modal-head">
+        <div><span class="daily-service-eyebrow">خدمات تهمك كل يوم</span><h2 id="dailyServiceTitle">الخدمة</h2></div>
+        <button type="button" class="daily-service-close" data-service-close aria-label="إغلاق">×</button>
+      </div>
+      <div class="daily-service-content" id="dailyServiceContent" aria-live="polite"><p>جارٍ تحميل البيانات...</p></div>
+      <div class="daily-service-foot" id="dailyServiceFoot"></div>
+    </div>
+  </section>
 
   <section class="platform-visit-counter" aria-label="إجمالي زيارات المنصة">
     <div class="visit-counter-icon" aria-hidden="true">👥</div>
