@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+import hashlib
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -19,8 +20,8 @@ GOALS_URL = "https://mobile.btolat.com/video/type/15/أهداف-المباريا
 
 # Only competitions requested for the platform.
 LEAGUES = [
-    "egy.1", "egy.cup", "eng.1", "esp.1",
-    "caf.nations", "uefa.euro", "fifa.world", "caf.confed",
+    "eng.1", "esp.1", "caf.nations", "uefa.euro",
+    "fifa.world", "caf.confed",
 ]
 LEAGUE_NAMES = {
     "egy.1": "الدوري المصري",
@@ -136,6 +137,107 @@ def attach_btolat_videos(matches, session):
             break
     print(f"Attached Btolat goal videos to {attached} matches.")
 
+
+class BtolatFixturesParser(HTMLParser):
+    """Extract only Egyptian Premier League and Egypt Cup fixtures from Btolat's public score page."""
+    def __init__(self):
+        super().__init__()
+        self.competition = ""
+        self.heading_parts = None
+        self.anchor = None
+        self.anchors = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag.lower() in ("h2", "h3"):
+            self.heading_parts = []
+        elif tag.lower() == "a":
+            self.anchor = {"href": dict(attrs).get("href", ""), "competition": self.competition, "parts": []}
+
+    def handle_data(self, data):
+        if self.heading_parts is not None:
+            self.heading_parts.append(data)
+        if self.anchor is not None:
+            self.anchor["parts"].append(data)
+
+    def handle_endtag(self, tag):
+        if tag.lower() in ("h2", "h3") and self.heading_parts is not None:
+            self.competition = " ".join(" ".join(self.heading_parts).split())
+            self.heading_parts = None
+        elif tag.lower() == "a" and self.anchor is not None:
+            self.anchor["text"] = " ".join(" ".join(self.anchor["parts"]).split())
+            self.anchors.append(self.anchor)
+            self.anchor = None
+
+def parse_btolat_egypt_fixtures(session):
+    url = "https://mobile.btolat.com/match-score"
+    try:
+        response = session.get(url, timeout=20)
+        response.raise_for_status()
+        response.encoding = response.apparent_encoding
+        parser = BtolatFixturesParser()
+        parser.feed(response.text)
+    except Exception as exc:
+        logging.warning("Btolat match schedule unavailable: %s", exc)
+        return []
+
+    allowed = {
+        normalize("الدوري المصري"): "الدوري المصري",
+        normalize("كأس مصر"): "كأس مصر",
+    }
+    anchors = parser.anchors
+    fixtures = []
+    for index, item in enumerate(anchors):
+        competition = allowed.get(normalize(item.get("competition", "")))
+        text = normalize(item.get("text", ""))
+        if not competition or not re.search(r"انتهت|لم تبدأ|لم تبدا|\d+\s*['’]\s*\d", text):
+            continue
+        if index == 0 or index + 1 >= len(anchors):
+            continue
+        home = anchors[index - 1]
+        away = anchors[index + 1]
+        if normalize(home.get("competition", "")) != normalize(item.get("competition", "")):
+            continue
+        if normalize(away.get("competition", "")) != normalize(item.get("competition", "")):
+            continue
+        home_name, away_name = home.get("text", "").strip(), away.get("text", "").strip()
+        if not home_name or not away_name:
+            continue
+
+        status_text = item.get("text", "")
+        status = "انتهت" if "انتهت" in status_text else "لم تبدأ" if "لم تبدأ" in status_text or "لم تبدا" in status_text else "مباشر"
+        home_score = away_score = None
+        score_match = re.search(r"انتهت\s+(\d+)\s+(\d+)", status_text)
+        if not score_match:
+            score_match = re.search(r"\d+\s*['’]\s*(\d+)\s+(\d+)", status_text)
+        if score_match:
+            home_score, away_score = score_match.group(1), score_match.group(2)
+        time_match = re.search(r"(\d{1,2}:\d{2})", status_text)
+        time_value = time_match.group(1) if time_match else "--:--"
+        href = item.get("href", "")
+        match_url = href if href.startswith("http") else "https://mobile.btolat.com" + href if href.startswith("/") else url
+        raw_id = re.search(r"(\d+)", href)
+        stable = raw_id.group(1) if raw_id else hashlib.sha1((competition + home_name + away_name).encode("utf-8")).hexdigest()[:12]
+        fixtures.append({
+            "id": "btolat-egy-" + stable,
+            "competition": competition,
+            "league_code": "",
+            "competition_logo": "",
+            "home_team": home_name,
+            "away_team": away_name,
+            "home_logo": "",
+            "away_logo": "",
+            "home_score": home_score,
+            "away_score": away_score,
+            "time": time_value,
+            "status": status,
+            "channel": "",
+            "round": "",
+            "url": match_url,
+            "source": "Btolat",
+        })
+    print(f"Btolat Egyptian schedule: parsed {len(fixtures)} selected fixtures.")
+    return fixtures
+
 def team_logo(team):
     logos = team.get("logos") or []
     if logos and isinstance(logos[0], dict):
@@ -234,12 +336,14 @@ def main():
     if not successful_sources:
         raise RuntimeError("All ESPN scoreboard requests failed; previous match data was preserved. " + "; ".join(failures))
 
+    egypt_fixtures = parse_btolat_egypt_fixtures(session)
+    matches.extend(egypt_fixtures)
     unique = {match["id"]: match for match in matches}
     matches = sorted(unique.values(), key=lambda item: item["time"])
     attach_btolat_videos(matches, session)
 
     payload = {
-        "source": "ESPN fixtures and scores; Btolat match goals",
+        "source": "ESPN fixtures and scores; Btolat Egyptian fixtures and match goals",
         "source_url": "https://www.espn.com/soccer/",
         "video_source_url": GOALS_URL,
         "date": now.strftime("%Y-%m-%d"),
