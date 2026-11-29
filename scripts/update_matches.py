@@ -156,7 +156,7 @@ def attach_bein_highlights(session, matches):
 
     def read_feed(params):
         try:
-            response = session.get(base_feed, params=params, timeout=20)
+            response = session.get(base_feed, params=params, timeout=8)
             response.raise_for_status()
             root = ET.fromstring(response.content)
         except Exception as exc:
