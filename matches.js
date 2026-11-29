@@ -6,6 +6,11 @@ const state={items:[],filter:'all',updatedAt:'',date:''};
 const summaryCache=new Map();
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const safeUrl=value=>/^https:\/\//i.test(String(value||''))?String(value):'';
+function youtubeEmbedUrl(value){
+ const url=safeUrl(value);
+ const match=url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+ return match?'https://www.youtube-nocookie.com/embed/'+match[1]:'';
+}
 const isLive=m=>/مباشر|جارية|الشوط|استراحة/.test(m.status||'');
 const isFinished=m=>/انتهت|نهاية|مكتملة/.test(m.status||'');
 function cairoOffset(date){
@@ -36,7 +41,7 @@ function render(){
  const items=filtered();
  const counts={all:state.items.length,live:state.items.filter(isLive).length,finished:state.items.filter(isFinished).length,upcoming:state.items.filter(m=>!isLive(m)&&!isFinished(m)).length};
  const dateLabel=state.date?new Date(state.date+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'}):'مباريات اليوم';
- let html='<div class="matches-heading"><div><span class="matches-eyebrow">TODAY\'S FOOTBALL FIXTURES</span><h1>⚽ مباريات اليوم</h1><p>'+esc(dateLabel)+' · '+state.items.length+' مباراة · النتائج: <a href="https://www.espn.com/soccer/" target="_blank" rel="noopener noreferrer">ESPN</a> · الملخصات: <a href="https://www.youtube.com/results?search_query=football+match+highlights" target="_blank" rel="noopener noreferrer">YouTube</a></p></div><div class="matches-meta"><span>آخر تحديث: '+esc(state.updatedAt?new Date(state.updatedAt).toLocaleString('ar-EG'):'لم يتم التحديث بعد')+'</span><button type="button" class="matches-refresh" id="matchesRefresh">↻ تحديث</button></div></div>';
+ let html='<div class="matches-heading"><div><span class="matches-eyebrow">TODAY\'S FOOTBALL FIXTURES</span><h1>⚽ مباريات اليوم</h1><p>'+esc(dateLabel)+' · '+state.items.length+' مباراة · النتائج: <a href="https://www.espn.com/soccer/" target="_blank" rel="noopener noreferrer">ESPN</a> · الملخصات: <a href="https://www.youtube.com/@beINSPORTS" target="_blank" rel="noopener noreferrer">قناة beIN SPORTS الرسمية</a></p></div><div class="matches-meta"><span>آخر تحديث: '+esc(state.updatedAt?new Date(state.updatedAt).toLocaleString('ar-EG'):'لم يتم التحديث بعد')+'</span><button type="button" class="matches-refresh" id="matchesRefresh">↻ تحديث</button></div></div>';
  const filters=[['all','كل المباريات'],['live','مباشر الآن'],['upcoming','لم تبدأ'],['finished','انتهت']];
  html+='<div class="matches-filters" role="group" aria-label="تصفية المباريات">'+filters.map(([key,label])=>'<button type="button" class="matches-filter '+(state.filter===key?'active':'')+'" data-filter="'+key+'">'+label+' ('+counts[key]+')</button>').join('')+'</div>';
  if(!items.length){html+='<p class="matches-empty">'+(state.items.length?'لا توجد مباريات في هذا التصنيف.':'لا توجد مباريات معلنة اليوم حتى الآن.')+'</p>';root.innerHTML=html;bind();return;}
@@ -98,9 +103,9 @@ async function toggleMatchDetails(card,match){
   const names=(play.participants||[]).map(p=>p.athlete?.displayName||p.name).filter(Boolean).join('، ');
   return '<li><strong>'+esc(play.clock?.displayValue||'')+'</strong> · '+esc(play.team?.displayName||'')+' — '+esc(names||play.type?.text||'هدف')+'</li>';
  }).join('')+'</ul></div>':'';
- const videoUrl=safeUrl(match.video_url);
- const videoTitle=esc(match.video_title||'أهداف وملخص المباراة');
- const videoHtml=videoUrl?'<div class="match-video"><h4>ملخص المباراة</h4><p class="match-details-empty">يفتح YouTube نتائج بحث باسم الفريقين والبطولة؛ اختَر الفيديو المطابق للمباراة، ويفضل من قناة رسمية.</p><p class="match-video-fallback"><a href="'+esc(videoUrl)+'" target="_blank" rel="noopener noreferrer">ابحث عن ملخص المباراة على YouTube</a></p></div>':'<p class="match-details-empty">رابط البحث عن الملخص يظهر بعد انتهاء المباراة.</p>';
+ const videoUrl=youtubeEmbedUrl(match.video_url);
+ const videoTitle=esc(match.video_title||'ملخص المباراة');
+ const videoHtml=videoUrl?'<div class="match-video"><h4>ملخص المباراة · beIN SPORTS</h4><p class="match-details-empty">'+videoTitle+'</p><iframe src="'+esc(videoUrl)+'" title="'+videoTitle+'" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p class="match-video-fallback"><a href="'+esc(match.video_url)+'" target="_blank" rel="noopener noreferrer">مشاهدة الملخص على قناة beIN SPORTS</a></p></div>':'<p class="match-details-empty">لم نعثر حتى الآن على ملخص مؤكد لهذه المباراة من قناة beIN SPORTS الرسمية. سيظهر هنا تلقائيًا إذا نُشر الملخص وتطابقت أسماء الفريقين.</p>';
  const score=match.home_score!==null&&match.away_score!==null?esc(match.home_score)+' - '+esc(match.away_score):'';
  panel.innerHTML='<div class="match-details-heading"><strong>'+esc(match.home_team)+' '+score+' '+esc(match.away_team)+'</strong><span>'+esc(match.competition||'')+'</span></div>'+goalsHtml+videoHtml;
 }
