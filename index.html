@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="app.css">
   <link rel="stylesheet" href="assistant-bot.css">
   <link rel="stylesheet" href="home-info.css">
+  <link rel="stylesheet" href="home-services.css">
   <script>
     (function() {
       if (localStorage.getItem('theme') === 'light') {
@@ -151,6 +152,46 @@
       </a>
     </section>
 
+    <!-- خدمات عامة تتحدث تلقائيًا -->
+    <section class="home-services" aria-labelledby="homeServicesTitle">
+      <div class="home-services-heading">
+        <div>
+          <span class="home-services-eyebrow">DAILY PUBLIC SERVICES</span>
+          <h2 id="homeServicesTitle">🌍 خدمات تهمك كل يوم</h2>
+          <p>معلومات عامة محدثة تلقائيًا من مصادرها</p>
+        </div>
+        <span class="home-services-refresh" id="servicesUpdated">جارٍ تحميل البيانات...</span>
+      </div>
+      <div class="home-services-grid">
+        <article class="home-service-card" aria-labelledby="goldTitle">
+          <h3 id="goldTitle">🪙 أسعار الذهب في مصر</h3>
+          <div class="home-service-main" id="gold21">عيار 21: -- جنيه</div>
+          <div class="home-service-lines" id="goldOther">عيار 24: -- | عيار 18: --</div>
+          <small id="goldUpdated">جارٍ تحميل الأسعار...</small>
+          <a href="https://getdaleelak.com/ar/metals/gold-21k/buy#via=embed" target="_blank" rel="noopener noreferrer">تفاصيل الأسعار والمصدر ↗</a>
+        </article>
+        <article class="home-service-card" aria-labelledby="currencyTitle">
+          <h3 id="currencyTitle">💱 أسعار العملات</h3>
+          <div class="home-service-lines" id="currencyRates">الدولار: --<br>اليورو: --<br>الريال السعودي: --<br>الدرهم الإماراتي: --</div>
+          <small id="currencyUpdated">جارٍ تحميل الأسعار...</small>
+          <a href="https://getdaleelak.com/ar" target="_blank" rel="noopener noreferrer">تفاصيل أسعار البنوك ↗</a>
+        </article>
+        <article class="home-service-card" aria-labelledby="prayerTitle">
+          <h3 id="prayerTitle">🕌 مواقيت الصلاة – القاهرة</h3>
+          <div class="home-service-lines" id="prayerTimes">الفجر: -- | الظهر: --<br>العصر: -- | المغرب: --<br>العشاء: --</div>
+          <small id="prayerUpdated">جارٍ تحميل المواقيت...</small>
+          <a href="https://aladhan.com/prayer-times-api" target="_blank" rel="noopener noreferrer">مصدر المواقيت ↗</a>
+        </article>
+        <article class="home-service-card home-service-traffic" aria-labelledby="trafficTitle">
+          <h3 id="trafficTitle">🚗 حركة المرور</h3>
+          <p>تابع حالة الطرق والزحام لحظيًا على الخريطة، وحدد موقعك أو وجهتك لعرض أفضل طريق.</p>
+          <small>بيانات المرور تتحدث مباشرة عند فتح خرائط Google.</small>
+          <a href="https://www.google.com/maps/search/?api=1&query=traffic+near+Obour+City+Egypt" target="_blank" rel="noopener noreferrer">افتح خريطة المرور ↗</a>
+        </article>
+      </div>
+      <p class="home-services-note">الأسعار استرشادية وقد تختلف حسب البنك أو التاجر. مواقيت الصلاة محسوبة وفق الهيئة المصرية العامة للمساحة، وقد تختلف دقائق بسيطة عن توقيت المسجد المحلي.</p>
+    </section>
+
   </main>
 
   <section class="platform-visit-counter" aria-label="إجمالي زيارات المنصة">
@@ -177,6 +218,7 @@
   <script src="daily-learning.js" defer></script>
   <script src="word-of-day.js" defer></script>
   <script src="home-info.js" defer></script>
+  <script src="home-services.js" defer></script>
   <script src="audio-feedback.js" defer></script>
   <script src="assistant-bot-data.js" defer></script>
   <script src="assistant-bot.js" defer></script>
