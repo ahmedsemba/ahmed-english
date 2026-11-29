@@ -1,8 +1,8 @@
 {
-  "source": "ESPN fixtures and scores; Btolat Egyptian fixtures; verified official-channel match highlights",
+  "source": "ESPN fixtures and scores; Btolat Egyptian fixtures",
   "source_url": "https://www.espn.com/soccer/",
   "date": "2026-11-29",
-  "updated_at": "2026-11-29T20:16:07+00:00",
+  "updated_at": "2026-11-29T20:16:22+00:00",
   "count": 17,
   "coverage": [
     "eng.1",
@@ -176,10 +176,7 @@
       "channel": "ESPN Deportes، ESPN+",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401882794/barcelona-deportivo",
-      "source": "ESPN",
-      "video_url": "https://www.youtube.com/watch?v=vs2MdiqjJkM",
-      "video_title": "RC DEPORTIVO 1 - 5 FC BARCELONA | RESUMEN LALIGA EA SPORTS",
-      "video_source": "LALIGA"
+      "source": "ESPN"
     },
     {
       "id": "401932110",
@@ -197,10 +194,7 @@
       "channel": "",
       "round": "",
       "url": "https://www.espn.com/soccer/match/_/gameId/401932110/cd-primeiro-de-agosto-al-ahly",
-      "source": "ESPN",
-      "video_url": "https://youtu.be/062zu5JHOWQ",
-      "video_title": "ملخص الأهلي × CD Primeiro de Agosto",
-      "video_source": "beIN SPORTS"
+      "source": "ESPN"
     },
     {
       "id": "401932106",
