@@ -12,7 +12,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-FEED_URL = "https://www.youm7.com/rss/SectionRss?SectionID=65"
+FEED_URL = "https://www.youm7.com/rss/rss"
 OUTPUT = Path("news-data.json")
 CAIRO = ZoneInfo("Africa/Cairo")
 
