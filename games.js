@@ -68,7 +68,7 @@ function placeTile(player,index,side){
  domino.turn=1-player;renderDomino();say(domino.turn===0?"دورك. اختار قطعة مناسبة.":"دور "+(domino.mode==="cpu"?"الكمبيوتر":"اللاعب الثاني")+".");
  if(domino.turn===1&&domino.mode==="cpu")setTimeout(cpuDomino,550);return true;
 }
-function drawTile(){if(domino.over||domino.turn!==0||!domino.stock.length)return;say("اسحبنا لك قطعة جديدة.");domino.hands[0].push(domino.stock.pop());renderDomino();}
+function drawTile(){const player=domino.mode==="local"?domino.turn:0;if(domino.over||domino.turn!==player||!domino.stock.length)return;say("اسحبنا لك قطعة جديدة.");domino.hands[player].push(domino.stock.pop());renderDomino();}
 function passTurn(player){domino.passes++;if(domino.passes>=2||(!domino.stock.length&&!domino.hands[player].some(canPlace))){finishBlocked();return;}domino.turn=1-player;renderDomino();say("لا توجد قطعة مناسبة؛ تم تمرير الدور.");if(domino.turn===1&&domino.mode==="cpu")setTimeout(cpuDomino,450);}
 function cpuDomino(){
  if(domino.over||domino.turn!==1)return;const hand=domino.hands[1];let choices=hand.map((t,i)=>({t,i})).filter(x=>canPlace(x.t));
@@ -77,16 +77,19 @@ function cpuDomino(){
  else passTurn(1);
 }
 function renderDomino(){
- const human=$("#dominoHand");human.innerHTML="";domino.hands[0].forEach((t,i)=>{const wrap=document.createElement("button");wrap.type="button";wrap.className="hand-choice";wrap.innerHTML=tileHTML(t);wrap.disabled=domino.over||domino.turn!==0||!canPlace(t);wrap.addEventListener("click",()=>{const e=ends();if(!e)placeTile(0,i,"right");else{const side=t.includes(e[0])?"left":"right";placeTile(0,i,side);}});human.appendChild(wrap);});
+ const human=$("#dominoHand");human.innerHTML="";
+ const activePlayer=domino.mode==="local"?domino.turn:0;
+ const hand=domino.hands[activePlayer];
+ hand.forEach((t,i)=>{const wrap=document.createElement("button");wrap.type="button";wrap.className="hand-choice";wrap.innerHTML=tileHTML(t);wrap.disabled=domino.over||domino.turn!==activePlayer||!canPlace(t);wrap.addEventListener("click",()=>{const e=ends();if(!e)placeTile(activePlayer,i,"right");else{const side=t.includes(e[0])?"left":"right";placeTile(activePlayer,i,side);}});human.appendChild(wrap);});
  $("#dominoLine").innerHTML=domino.line.length?domino.line.map(t=>tileHTML(t)).join(""):'<span class="empty-line">ابدأ بوضع أول قطعة هنا</span>';
  $("#dominoStock").textContent="قطع السحب: "+domino.stock.length;
- $("#dominoOpponent").textContent="قطع "+(domino.mode==="cpu"?"الكمبيوتر":"اللاعب الثاني")+": "+domino.hands[1].length;
- $("#dominoTurn").textContent=domino.over?"انتهت اللعبة":domino.turn===0?"دورك":"دور "+(domino.mode==="cpu"?"الكمبيوتر":"اللاعب الثاني");
- $("#drawDomino").disabled=domino.over||domino.turn!==0||!domino.stock.length||domino.hands[0].some(canPlace);
- $("#passDomino").disabled=domino.over||domino.turn!==0||domino.hands[0].some(canPlace)||domino.stock.length>0;
+ $("#dominoOpponent").textContent="قطع "+(domino.mode==="cpu"?"الكمبيوتر":"اللاعب الآخر")+": "+domino.hands[1-activePlayer].length;
+ $("#dominoTurn").textContent=domino.over?"انتهت اللعبة":domino.turn===0?"دور اللاعب الأول":"دور "+(domino.mode==="cpu"?"الكمبيوتر":"اللاعب الثاني");
+ $("#drawDomino").disabled=domino.over||domino.turn!==activePlayer||!domino.stock.length||hand.some(canPlace);
+ $("#passDomino").disabled=domino.over||domino.turn!==activePlayer||hand.some(canPlace)||domino.stock.length>0;
 }
 $("#drawDomino").addEventListener("click",drawTile);
-$("#passDomino").addEventListener("click",()=>{if(domino.turn===0&&!domino.hands[0].some(canPlace)&&!domino.stock.length)passTurn(0);});
+$("#passDomino").addEventListener("click",()=>{const player=domino.mode==="local"?domino.turn:0;if(domino.turn===player&&!domino.hands[player].some(canPlace)&&!domino.stock.length)passTurn(player);});
 function finishDomino(winner){domino.over=true;const pts=domino.hands[1-winner].flat().reduce((a,b)=>a+b,0);domino.score[winner]+=pts;renderDomino();say((winner===0?"مبروك! أنت فزت 🎉":"الكمبيوتر فاز هذه المرة.")+" النقاط: "+pts);}
 function finishBlocked(){domino.over=true;const totals=domino.hands.map(h=>h.flat().reduce((a,b)=>a+b,0));const winner=totals[0]===totals[1]?-1:totals[0]<totals[1]?0:1;renderDomino();say(winner<0?"اللعبة انتهت بالتعادل.":(winner===0?"أنت فزت!":"الخصم فاز.")+" مجموع نقاط القطع المتبقية: "+totals.join(" مقابل "));}
 $("#chessMode").value="cpu";$("#dominoMode").value="cpu";showGame("chess");
