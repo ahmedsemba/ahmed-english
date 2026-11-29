@@ -1,17 +1,19 @@
 name: Update YallaKora live matches
-
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: "*/5 * * * *"
   workflow_dispatch:
-
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/update-matches.yml"
+      - "scripts/update_matches.py"
+      - "matches.js"
 permissions:
   contents: write
-
 concurrency:
   group: update-live-matches
   cancel-in-progress: true
-
 jobs:
   update-matches:
     runs-on: ubuntu-latest
@@ -22,7 +24,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
       - name: Install scraper dependencies
         run: python -m pip install requests beautifulsoup4
       - name: Fetch today's fixtures and live scores
