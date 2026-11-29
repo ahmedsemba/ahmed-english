@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch selected football fixtures from ESPN and attach matching Btolat goal videos."""
+"""Fetch selected football fixtures, kickoff times, and scores."""
 from __future__ import annotations
 
 import json
@@ -488,10 +488,9 @@ def main():
     matches.extend(egypt_fixtures)
     unique = {match["id"]: match for match in matches}
     matches = sorted(unique.values(), key=lambda item: item["time"])
-    attach_verified_highlights(session, matches)
 
     payload = {
-        "source": "ESPN fixtures and scores; Btolat Egyptian fixtures; verified official-channel match highlights",
+        "source": "ESPN fixtures and scores; Btolat Egyptian fixtures",
         "source_url": "https://www.espn.com/soccer/",
         "date": now.strftime("%Y-%m-%d"),
         "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -500,8 +499,7 @@ def main():
         "matches": matches,
     }
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    video_count = sum(1 for match in matches if match.get("video_url"))
-    print(f"Saved {len(matches)} selected matches; attached {video_count} verified official-channel match summaries.")
+    print(f"Saved {len(matches)} selected matches with kickoff times, statuses, and scores.")
     if failures:
         print("Unavailable competitions: " + "; ".join(failures))
 
