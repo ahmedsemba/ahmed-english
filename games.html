@@ -1,23 +1,36 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>الألعاب | منصة مستر أحمد السيد</title><link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png"><meta name="theme-color" content="#102a43"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="games.css"><script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light');})();</script></head>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الألعاب | منصة مستر أحمد السيد</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png">
+<meta name="theme-color" content="#102a43">
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="games.css">
+<script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light');})();</script>
+</head>
 <body data-page="games">
 <div class="site-top-bar"><a href="index.html" class="top-back-btn">← العودة للرئيسية</a><span class="top-page-badge">🎮 الألعاب</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
 <main class="container games-container">
-<header class="games-hero"><span class="games-kicker">PLAY • THINK • HAVE FUN</span><h1>وقت التحدّي والمرح! 🎯</h1><p>اختار لعبتك واستمتع بوقت لطيف بعد المذاكرة.</p></header>
-<div class="game-switch"><button id="chooseChess" class="active" type="button">♟️ الشطرنج</button><button id="chooseDomino" type="button">🁣 الدومينو</button></div>
-<h2 id="gameTitle" class="active-game-title">♟️ الشطرنج</h2><div id="gameNotice" class="game-notice" role="status" aria-live="polite">جارٍ تجهيز اللعبة...</div>
-<section id="chessPanel" class="play-panel">
-<div class="game-toolbar"><label>طريقة اللعب<select id="chessMode"><option value="cpu">ضد الكمبيوتر</option><option value="local">لاعبان على نفس الجهاز</option></select></label><div><button id="newChess" class="action-btn" type="button">لعبة جديدة</button><button id="flipChess" class="action-btn secondary" type="button">تدوير اللوحة</button></div></div>
-<div class="chess-layout"><div id="chessBoard" class="chess-board" aria-label="لوحة الشطرنج"></div><aside class="game-info"><strong id="chessTurn">دور الأبيض</strong><p id="chessStatus">الأبيض يبدأ.</p><small>اضغط على القطعة ثم المربع المطلوب. الترقية تتم تلقائيًا إلى وزير.</small></aside></div>
+<header class="games-hero"><span class="games-kicker">PLAY • THINK • HAVE FUN</span><h1>وقت التحدّي والمرح! 🎯</h1><p>اختار لعبتك وتحدى أصحابك على نفس الجهاز.</p></header>
+<nav class="game-switch" aria-label="اختيار اللعبة">
+<button id="chooseXO" class="active" type="button" aria-pressed="true">⭕ إكس أو</button>
+<button id="chooseConnect" type="button" aria-pressed="false">🔴 كونيكت 4</button>
+</nav>
+<h2 id="gameTitle" class="active-game-title">⭕ لعبة إكس أو</h2>
+<div id="gameNotice" class="game-notice" role="status" aria-live="polite">اللاعب X يبدأ. بالتوفيق!</div>
+<section id="xoPanel" class="play-panel">
+<div class="game-toolbar"><span class="game-mode-label">لاعبان على نفس الجهاز</span><button id="newXO" class="action-btn" type="button">لعبة جديدة ↻</button></div>
+<div class="score-strip"><span>لاعب X: <b id="xScore">0</b></span><span>تعادل: <b id="xoDraws">0</b></span><span>لاعب O: <b id="oScore">0</b></span></div>
+<div id="xoBoard" class="xo-board" role="group" aria-label="لوحة إكس أو"></div>
+<p class="game-hint">اضغط على مربع فارغ لوضع علامتك. أول لاعب يكمل 3 علامات متصلة يفوز.</p>
 </section>
-<section id="dominoPanel" class="play-panel" hidden>
-<div class="game-toolbar"><label>طريقة اللعب<select id="dominoMode"><option value="cpu">ضد الكمبيوتر</option><option value="local">لاعبان على نفس الجهاز</option></select></label><button id="newDomino" class="action-btn" type="button">لعبة جديدة</button></div>
-<div class="game-info domino-info"><strong id="dominoTurn">دورك</strong><span id="dominoOpponent">قطع الخصم: 7</span><span id="dominoStock">قطع السحب: 14</span></div>
-<div class="domino-table"><div class="domino-line" id="dominoLine"><span class="empty-line">ابدأ بوضع أول قطعة هنا</span></div></div>
-<h3 class="hand-title">قطعك</h3><div id="dominoHand" class="domino-hand"></div>
-<div class="domino-actions"><button id="drawDomino" class="action-btn" type="button">اسحب قطعة</button><button id="passDomino" class="action-btn secondary" type="button">تمرير الدور</button></div>
-<p class="game-hint">في وضع لاعبين على نفس الجهاز، سلّم الجهاز للاعب التالي بعد كل نقلة. اضغط القطعة لوضعها على أحد طرفي السلسلة.</p>
+<section id="connectPanel" class="play-panel" hidden>
+<div class="game-toolbar"><span class="game-mode-label">لاعبان على نفس الجهاز</span><button id="newConnect" class="action-btn" type="button">لعبة جديدة ↻</button></div>
+<div class="score-strip"><span>الأحمر: <b id="redScore">0</b></span><span>تعادل: <b id="connectDraws">0</b></span><span>الأصفر: <b id="yellowScore">0</b></span></div>
+<div class="connect-wrap"><div id="connectBoard" class="connect-board" role="group" aria-label="لوحة كونيكت 4"></div></div>
+<p class="game-hint">اختار عمودًا لإسقاط القرص. أول لاعب يوصل 4 أقراص متصلة أفقيًا أو رأسيًا أو قطريًا يفوز.</p>
 </section>
 <p class="games-note">الألعاب للترفيه وتنشيط التفكير، ولا تؤثر على درجات الطالب أو متابعته الدراسية.</p>
-</main><script type="module" src="platform.js"></script><script type="module" src="games.js"></script></body></html>
+</main>
+<script type="module" src="platform.js"></script><script src="games.js" defer></script>
+</body></html>
