@@ -54,8 +54,13 @@ TEAM_ALIASES = {
     "athletic club": ["اتلتيك بلباو", "أتلتيك بلباو"],
     "real sociedad": ["ريال سوسيداد"], "sevilla": ["اشبيلية", "إشبيلية"],
     "valencia": ["فالنسيا"], "villarreal": ["فياريال"],
+    "aj auxerre": ["auxerre", "اكسير", "أوكسير"],
     "osasuna": ["اوساسونا", "أوساسونا"], "girona": ["جيرونا"],
     "al ahly": ["الاهلي", "الأهلي"], "zamalek": ["الزمالك"],
+    "cd primeiro de agosto": ["primeiro de agosto", "1 agosto", "اول اغسطس"],
+    "associacao black bulls": ["black bulls", "بلاك بولز"],
+    "as maniema union": ["maniema union", "مانيما يونيون"],
+    "club sportiv sfaxien": ["club sportif sfaxien", "sfaxien", "الصفاقسي"],
     "pyramids": ["بيراميدز"], "ceramica cleopatra": ["سيراميكا كليوباترا"],
     "ismaily": ["الاسماعيلي", "الإسماعيلي"], "maniema union": ["مانيما"],
     "singida black stars": ["سينجيدا بلاك ستارز", "سينجيدا"],
@@ -131,41 +136,76 @@ class VideoLinkParser(HTMLParser):
             self._text = []
 
 def attach_bein_highlights(session, matches):
-    """Attach only confirmed match-highlight videos from beIN SPORTS' official MENA YouTube channel."""
-    feed_url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCJUCcJUeh0Cz2xyKwkw5Q1w"
-    try:
-        response = session.get(feed_url, timeout=20)
-        response.raise_for_status()
-        root = ET.fromstring(response.content)
-    except Exception as exc:
-        logging.warning("beIN SPORTS YouTube feed unavailable: %s", exc)
-        return
-
+    """Find match highlights through YouTube feeds, but attach only videos from the official beIN channel."""
+    channel_id = "UCJUCcJUeh0Cz2xyKwkw5Q1w"
+    base_feed = "https://www.youtube.com/feeds/videos.xml"
     ns = {
         "atom": "http://www.w3.org/2005/Atom",
         "yt": "http://www.youtube.com/xml/schemas/2015",
     }
-    entries = []
-    for entry in root.findall("atom:entry", ns):
-        title = (entry.findtext("atom:title", default="", namespaces=ns) or "").strip()
-        video_id = (entry.findtext("yt:videoId", default="", namespaces=ns) or "").strip()
-        published = (entry.findtext("atom:published", default="", namespaces=ns) or "").strip()
-        if not video_id or not title:
-            continue
-        normalized_title = normalize(title)
-        # Strictly accept Arabic match-summary titles, not commentary or analysis.
-        if "ملخص مباراه" not in normalized_title:
-            continue
-        if re.search(r"تحليل|تصريحات|ماذا|لماذا|كيف|مؤتمر|كواليس|توقعات|قبل المباراة|بعد المباراة", normalized_title):
-            continue
-        try:
-            published_at = datetime.fromisoformat(published.replace("Z", "+00:00"))
-            if published_at < datetime.now(timezone.utc) - timedelta(days=4):
-                continue
-        except ValueError:
-            pass
-        entries.append({"title": title, "url": "https://www.youtube.com/watch?v=" + video_id})
+    excluded = re.compile(
+        r"تحليل|تصريحات|ماذا|لماذا|كيف|مؤتمر|كواليس|توقعات|قبل المباراة|بعد المباراة|"
+        r"analysis|reaction|preview|press conference|interview|prediction|"
+        r"tactical|review|post.?match|pre.?match",
+        re.IGNORECASE,
+    )
+    highlight_words = (
+        "ملخص", "اهداف", "أهداف", "هدف", "highlights", "match highlights",
+        "goals", "goal", "extended highlights",
+    )
 
+    def read_feed(params):
+        try:
+            response = session.get(base_feed, params=params, timeout=20)
+            response.raise_for_status()
+            root = ET.fromstring(response.content)
+        except Exception as exc:
+            logging.info("YouTube feed unavailable for %s: %s", params, exc)
+            return []
+        found = []
+        for entry in root.findall("atom:entry", ns):
+            title = (entry.findtext("atom:title", default="", namespaces=ns) or "").strip()
+            video_id = (entry.findtext("yt:videoId", default="", namespaces=ns) or "").strip()
+            author_uri = ""
+            author = entry.find("atom:author", ns)
+            if author is not None:
+                author_uri = author.findtext("atom:uri", default="", namespaces=ns) or ""
+            entry_channel = (entry.findtext("yt:channelId", default="", namespaces=ns) or "").strip()
+            if not video_id or not title:
+                continue
+            # Search feeds can contain videos from any uploader: exact channel verification is mandatory.
+            if entry_channel != channel_id and channel_id not in author_uri:
+                continue
+            normalized_title = normalize(title)
+            if excluded.search(normalized_title):
+                continue
+            if not any(normalize(word) in normalized_title for word in highlight_words):
+                continue
+            found.append({
+                "title": title,
+                "url": "https://www.youtube.com/watch?v=" + video_id,
+            })
+        return found
+
+    # The channel feed supplies recent uploads; per-match search feeds find older/relevant uploads
+    # that may have fallen outside the channel feed's limited recent-entry window.
+    videos_by_url = {}
+    for video in read_feed({"channel_id": channel_id}):
+        videos_by_url[video["url"]] = video
+
+    for match in matches:
+        if "انتهت" not in str(match.get("status", "")):
+            continue
+        home = str(match.get("home_team", "")).strip()
+        away = str(match.get("away_team", "")).strip()
+        if not home or not away:
+            continue
+        # Query using the fixture's original names; official-channel validation happens in read_feed.
+        query = f"{home} {away} beIN SPORTS"
+        for video in read_feed({"search_query": query}):
+            videos_by_url[video["url"]] = video
+
+    entries = list(videos_by_url.values())
     attached = 0
     for match in matches:
         if "انتهت" not in str(match.get("status", "")):
@@ -176,13 +216,16 @@ def attach_bein_highlights(session, matches):
             continue
         for video in entries:
             title = normalize(video["title"])
-            if any(term in title for term in home_terms) and any(term in title for term in away_terms):
+            padded_title = " " + title + " "
+            home_found = any((" " + term + " ") in padded_title for term in home_terms)
+            away_found = any((" " + term + " ") in padded_title for term in away_terms)
+            if home_found and away_found:
                 match["video_url"] = video["url"]
                 match["video_title"] = video["title"]
                 match["video_source"] = "beIN SPORTS"
                 attached += 1
                 break
-    print(f"Attached {attached} confirmed beIN SPORTS match highlights from {len(entries)} recent official-channel videos.")
+    print(f"Attached {attached} confirmed beIN SPORTS highlights from {len(entries)} official-channel videos.")
 
 
 class BtolatFixturesParser(HTMLParser):
