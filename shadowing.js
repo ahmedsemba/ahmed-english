@@ -10,7 +10,7 @@ function speak(item,button){
  if(!('speechSynthesis'in window)){alert('تشغيل الصوت غير مدعوم في هذا المتصفح. جرّب Chrome أو حدّث المتصفح.');return;}
  stopSpeech();const voices=window.speechSynthesis.getVoices();const voice=voices.find(v=>/^en(-|_)/i.test(v.lang)&&/Google|Microsoft|English/i.test(v.name))||voices.find(v=>/^en(-|_)/i.test(v.lang));
  activeButton=button;button.dataset.label=button.textContent;button.textContent='⏹ إيقاف المحادثة';
- item[3].forEach((line,i)=>{const u=new SpeechSynthesisUtterance(line[1]);u.lang='en-US';u.rate=item.g==='primary'?0.82:0.88;if(voice)u.voice=voice;u.onend=()=>{if(i===item[3].length-1){button.textContent=button.dataset.label;activeButton=null;}};activeUtterances.push(u);});
+ item[3].forEach((line,i)=>{const u=new SpeechSynthesisUtterance(line[1]);u.lang='en-US';u.rate=item[0]==='primary'?0.82:0.88;if(voice)u.voice=voice;u.onend=()=>{if(i===item[3].length-1){button.textContent=button.dataset.label;activeButton=null;}};activeUtterances.push(u);});
  activeUtterances.forEach(u=>window.speechSynthesis.speak(u));
 }
 function makeLine(line){const row=document.createElement('div');row.className='conversation-line';row.dir='ltr';const speaker=document.createElement('span');speaker.className='conversation-speaker';speaker.textContent=line[0];const english=document.createElement('span');english.className='conversation-english';english.lang='en';english.dir='ltr';english.textContent=line[1];row.append(speaker,english);return row;}
