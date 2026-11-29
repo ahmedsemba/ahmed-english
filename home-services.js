@@ -76,11 +76,11 @@
   }
   function renderCurrency(doc) {
     const rows = [...doc.querySelectorAll('table tr')].map(row => [...row.querySelectorAll('th,td')].map(cell => cell.textContent.trim()).filter(Boolean)).filter(cells => cells.length >= 3);
-    const wanted = ['دولار أمريكى','يورو','جنيه إسترلينى','فرنك سويسرى','ريال سعودى','دينار كويتى','درهم اماراتى','اليوان الصينى'];
-    const selected = rows.filter(cells => wanted.some(name => cells[0].replace(/\s/g,'').includes(name.replace(/\s/g,''))));
+    const wanted = ['US Dollar','Euro','Pound Sterling','Swiss Franc','Japanese Yen','Saudi Riyal','Kuwaiti Dinar','UAE Dirham','Chinese Yuan','دولار أمريكى','يورو','جنيه إسترلينى','فرنك سويسرى','ريال سعودى','دينار كويتى','درهم اماراتى','اليوان الصينى'];
+    const selected = rows.filter(cells => wanted.some(name => cells[0].replace(/\s/g,'').toLowerCase().includes(name.replace(/\s/g,'').toLowerCase())));
     if (!selected.length) throw new Error('جدول العملات غير متاح');
     content.innerHTML = '<div style="overflow-x:auto"><table class="daily-service-table"><thead><tr><th>العملة</th><th>شراء</th><th>بيع</th></tr></thead><tbody>' + selected.map(c => '<tr><td>' + esc(c[0]) + '</td><td>' + esc(c[1]) + '</td><td>' + esc(c[2]) + '</td></tr>').join('') + '</tbody></table></div>';
-    const stamp = getPageText(doc).match(/التحديث الاخير[:：\s]*([^\n]+)/i);
+    const stamp = getPageText(doc).match(/(?:التحديث الاخير|Last Updated)[:：\s]*([^\n]+)/i);
     sourceFooter('currency', stamp?.[1]?.trim() || timeNow());
   }
   function renderPrayer(doc, selectedCity) {
