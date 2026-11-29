@@ -31,7 +31,7 @@ def match_status(event):
     state = status.get("state", "")
     detail = status.get("detail") or status.get("shortDetail") or ""
     if state == "in":
-        return detail or "مباشر"
+        return "مباشر"
     if state == "post":
         return "انتهت"
     if state == "pre":
