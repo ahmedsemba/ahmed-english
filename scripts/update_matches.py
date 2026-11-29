@@ -6,8 +6,8 @@ import json
 import logging
 import re
 import hashlib
-from urllib.parse import quote_plus
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -105,23 +105,59 @@ class VideoLinkParser(HTMLParser):
             self._href = ""
             self._text = []
 
-def attach_youtube_search_links(matches):
-    """Attach a safe YouTube search link to each completed match (no API key required)."""
+def attach_bein_highlights(session, matches):
+    """Attach only confirmed match-highlight videos from beIN SPORTS' official MENA YouTube channel."""
+    feed_url = "https://www.youtube.com/feeds/videos.xml?channel_id=UCJUCcJUeh0Cz2xyKwkw5Q1w"
+    try:
+        response = session.get(feed_url, timeout=20)
+        response.raise_for_status()
+        root = ET.fromstring(response.content)
+    except Exception as exc:
+        logging.warning("beIN SPORTS YouTube feed unavailable: %s", exc)
+        return
+
+    ns = {
+        "atom": "http://www.w3.org/2005/Atom",
+        "yt": "http://www.youtube.com/xml/schemas/2015",
+    }
+    entries = []
+    for entry in root.findall("atom:entry", ns):
+        title = (entry.findtext("atom:title", default="", namespaces=ns) or "").strip()
+        video_id = (entry.findtext("yt:videoId", default="", namespaces=ns) or "").strip()
+        published = (entry.findtext("atom:published", default="", namespaces=ns) or "").strip()
+        if not video_id or not title:
+            continue
+        normalized_title = normalize(title)
+        # Strictly accept Arabic match-summary titles, not commentary or analysis.
+        if "ملخص مباراة" not in normalized_title:
+            continue
+        if re.search(r"تحليل|تصريحات|ماذا|لماذا|كيف|مؤتمر|كواليس|توقعات|قبل المباراة|بعد المباراة", normalized_title):
+            continue
+        try:
+            published_at = datetime.fromisoformat(published.replace("Z", "+00:00"))
+            if published_at < datetime.now(timezone.utc) - timedelta(days=4):
+                continue
+        except ValueError:
+            pass
+        entries.append({"title": title, "url": "https://www.youtube.com/watch?v=" + video_id})
+
     attached = 0
     for match in matches:
         if "انتهت" not in str(match.get("status", "")):
             continue
-        home = str(match.get("home_team", "")).strip()
-        away = str(match.get("away_team", "")).strip()
-        if not home or not away:
+        home_terms = [term for term in team_terms(match.get("home_team", "")) if len(term) >= 3]
+        away_terms = [term for term in team_terms(match.get("away_team", "")) if len(term) >= 3]
+        if not home_terms or not away_terms:
             continue
-        competition = str(match.get("competition", "")).strip()
-        query = " ".join(part for part in (home, away, competition, "ملخص أهداف المباراة") if part)
-        match["video_url"] = "https://www.youtube.com/results?search_query=" + quote_plus(query)
-        match["video_title"] = "ابحث عن ملخص المباراة على YouTube"
-        match["video_source"] = "YouTube"
-        attached += 1
-    print(f"Attached YouTube highlight searches to {attached} finished matches.")
+        for video in entries:
+            title = normalize(video["title"])
+            if any(term in title for term in home_terms) and any(term in title for term in away_terms):
+                match["video_url"] = video["url"]
+                match["video_title"] = video["title"]
+                match["video_source"] = "beIN SPORTS"
+                attached += 1
+                break
+    print(f"Attached {attached} confirmed beIN SPORTS match highlights from {len(entries)} recent official-channel videos.")
 
 
 class BtolatFixturesParser(HTMLParser):
@@ -326,10 +362,10 @@ def main():
     matches.extend(egypt_fixtures)
     unique = {match["id"]: match for match in matches}
     matches = sorted(unique.values(), key=lambda item: item["time"])
-    attach_youtube_search_links(matches)
+    attach_bein_highlights(session, matches)
 
     payload = {
-        "source": "ESPN fixtures and scores; Btolat Egyptian fixtures; YouTube highlight search links",
+        "source": "ESPN fixtures and scores; Btolat Egyptian fixtures; verified beIN SPORTS official-channel match highlights",
         "source_url": "https://www.espn.com/soccer/",
         "date": now.strftime("%Y-%m-%d"),
         "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -338,8 +374,8 @@ def main():
         "matches": matches,
     }
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    video_count = sum(1 for match in matches if match.get("video_url"))
-    print(f"Saved {len(matches)} selected matches; attached {video_count} YouTube search links.")
+    video_count = sum(1 for match in matches if match.get("video_source") == "beIN SPORTS")
+    print(f"Saved {len(matches)} selected matches; attached {video_count} verified beIN SPORTS highlights.")
     if failures:
         print("Unavailable competitions: " + "; ".join(failures))
 
