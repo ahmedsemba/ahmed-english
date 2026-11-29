@@ -190,28 +190,36 @@ def attach_bein_highlights(session, matches):
             })
         return found
 
-    # The channel feed supplies recent uploads; per-match search feeds find older/relevant uploads
-    # that may have fallen outside the channel feed's limited recent-entry window.
+    # The channel upload feed is the only automatic discovery source. YouTube's
+    # feeds endpoint does not support search_query as a reliable per-match search.
     videos_by_url = {}
     for video in read_feed({"channel_id": channel_id}):
         videos_by_url[video["url"]] = video
 
-    for match in matches:
-        if "انتهت" not in str(match.get("status", "")):
-            continue
-        home = str(match.get("home_team", "")).strip()
-        away = str(match.get("away_team", "")).strip()
-        if not home or not away:
-            continue
-        # Query using the fixture's original names; official-channel validation happens in read_feed.
-        query = f"{home} {away} beIN SPORTS"
-        for video in read_feed({"search_query": query}):
-            videos_by_url[video["url"]] = video
-
     entries = list(videos_by_url.values())
+
+    # Curated video supplied for this fixture by the site owner after pointing
+    # to the official beIN SPORTS MENA channel. Keep this explicit mapping so
+    # the normal daily refresh does not erase a confirmed manual association.
+    verified_overrides = {
+        "401932110": {
+            "url": "https://youtu.be/062zu5JHOWQ",
+            "title": "ملخص الأهلي × CD Primeiro de Agosto",
+        },
+    }
     attached = 0
     for match in matches:
         if "انتهت" not in str(match.get("status", "")):
+            continue
+        override = verified_overrides.get(str(match.get("id", "")))
+        if override:
+            match["video_url"] = override["url"]
+            match["video_title"] = override["title"]
+            match["video_source"] = "beIN SPORTS"
+            attached += 1
+
+    for match in matches:
+        if "انتهت" not in str(match.get("status", "")) or match.get("video_url"):
             continue
         home_terms = [term for term in team_terms(match.get("home_team", "")) if len(term) >= 3]
         away_terms = [term for term in team_terms(match.get("away_team", "")) if len(term) >= 3]
