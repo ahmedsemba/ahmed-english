@@ -20,7 +20,7 @@ async function loadNews(){
   const response=await fetch(dataUrl+'?v='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw new Error('News unavailable');
   const data=await response.json();
-  render(Array.isArray(data.items)?data.items:[],data.updated_label||'');
+  render(Array.isArray(data.items)?data.items:[],data.updated_label||data.updated_at||'');
  }catch(error){
   if(!root.querySelector('.news-card'))root.innerHTML='<div class="news-heading"><div><span class="news-eyebrow">LATEST EGYPT NEWS</span><h2>📰 أخبار اليوم</h2><p>تعذر تحميل الأخبار مؤقتًا.</p></div></div><p class="news-empty">تأكد من اتصال الإنترنت وحاول مرة أخرى.</p>';
  }
