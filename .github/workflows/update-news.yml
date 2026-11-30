@@ -1,8 +1,8 @@
 name: Refresh Youm7 breaking news
 on:
   schedule:
-    # Refresh every 3 hours; stagger away from the top of the hour.
-    - cron: "17 */3 * * *"
+    # Refresh every 30 minutes so the news feed does not remain stale for hours.
+    - cron: "*/30 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
