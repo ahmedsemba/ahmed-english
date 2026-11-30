@@ -1,0 +1,23 @@
+.radio-container{max-width:760px;padding-top:22px}
+.radio-hero{text-align:center;margin:4px auto 18px}
+.radio-hero-icon{font-size:42px;line-height:1.3}
+.radio-hero h1{font-size:clamp(21px,4vw,29px);font-weight:900;margin:7px 0;color:var(--text-main)}
+.radio-hero p{margin:0;color:var(--text-muted);font-size:13px}
+.radio-live-label{display:inline-flex;align-items:center;gap:7px;margin-top:11px;padding:5px 13px;border:1px solid rgba(16,185,129,.35);border-radius:30px;background:rgba(16,185,129,.1);color:var(--accent-green);font-size:11px;font-weight:800}
+.radio-live-label i{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.12)}
+.radio-player-card{padding:clamp(18px,4vw,30px);border:1px solid var(--border-color);border-radius:20px;background:linear-gradient(145deg,var(--bg-surface),var(--bg-surface-alt));box-shadow:var(--shadow-main);text-align:center}
+.radio-emblem{width:min(100%,300px);min-height:145px;margin:0 auto 18px;border:1px solid rgba(20,184,166,.4);border-radius:18px;background:radial-gradient(circle at center,rgba(20,184,166,.16),transparent 68%),var(--bg-body);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--accent-teal-light)}
+.radio-emblem span{font-family:serif;font-size:39px;font-weight:700}
+.radio-emblem small{font-size:13px;font-weight:800}
+.radio-status{min-height:27px;margin:8px 0 12px;color:var(--text-muted);font-size:12px;font-weight:700}
+.radio-play-btn{width:min(100%,270px);min-height:54px;margin:0 auto 22px;display:flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:13px;background:linear-gradient(135deg,#0d9488,#0f766e);color:#fff;font-size:16px;font-weight:900;box-shadow:0 7px 18px rgba(13,148,136,.24)}
+.radio-play-btn span:first-child{font-size:19px}
+.radio-play-btn:disabled{opacity:.7;cursor:wait}
+.radio-volume-wrap{max-width:420px;margin:0 auto;display:grid;grid-template-columns:auto minmax(80px,1fr) 48px;align-items:center;gap:12px;text-align:right}
+.radio-volume-wrap label{font-size:12px;font-weight:800;color:var(--text-main);white-space:nowrap}
+.radio-volume-wrap input{width:100%;margin:0;padding:0;accent-color:var(--accent-teal);cursor:pointer}
+.radio-volume-wrap output{font-size:12px;font-weight:900;color:var(--accent-teal-light);direction:ltr;text-align:left}
+.radio-note{margin:18px 0 0;color:var(--text-muted);font-size:10px;line-height:1.8}
+.radio-source{text-align:center;margin:14px 0;color:var(--text-muted);font-size:10px}
+.radio-source a{color:var(--accent-teal-light);font-weight:800;text-decoration:none}
+@media(max-width:480px){.radio-container{padding-left:10px;padding-right:10px}.radio-player-card{padding:18px 13px}.radio-volume-wrap{gap:8px;grid-template-columns:auto minmax(65px,1fr) 42px}.radio-volume-wrap label{font-size:11px}}
