@@ -26,12 +26,13 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const weatherInfo=code=>descriptions[Number(code)]||['حالة جوية متغيرة','🌤️'];
 const num=value=>Number.isFinite(Number(value))?Math.round(Number(value)):'--';
 const dayName=value=>new Date(value+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'short'});
-const timeLabel=value=>value?new Date(value).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit',timeZone:'Africa/Cairo'}):'--';
+const timeLabel=value=>value?String(value).slice(11,16):'--';
 let activeIndex=-1;
 places.forEach((p,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=p[0];select.appendChild(option);});
 async function loadWeather(index){
  const place=places[index];if(!place)return;
  activeIndex=index;
+ localStorage.setItem('weatherGovernorate',String(index));
  result.innerHTML='<div class="weather-loading">⏳ جارٍ تحميل حالة الطقس في '+esc(place[0])+'...</div>';
  try{
   const params=new URLSearchParams({
