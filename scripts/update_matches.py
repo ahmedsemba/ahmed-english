@@ -574,6 +574,9 @@ def parse_yallakora_fixtures(session, match_date):
     for competition_card in soup.select(".matchCard"):
         title_node = competition_card.select_one(".tourTitle h2, .tourTitle")
         competition = title_node.get_text(" ", strip=True) if title_node else "مباريات أخرى"
+        # This page is a football center; exclude other sports mixed into its listing.
+        if any(term in normalize(competition) for term in ("كره السله", "كره يد", "كره الطائره")):
+            continue
         for card in competition_card.select(".liItem"):
             link = card.select_one("a[href*='/match/']")
             if not link:
@@ -805,8 +808,8 @@ def main():
     matches = sorted(unique.values(), key=lambda item: item["time"])
 
     payload = {
-        "source": "ESPN fixtures and scores; Btolat Egyptian fixtures",
-        "source_url": "https://www.espn.com/soccer/",
+        "source": "YallaKora fixtures, Arabic team names and Egypt-facing channels; ESPN scores when exactly matched",
+        "source_url": "https://www.yallakora.com/matches-center",
         "date": now.strftime("%Y-%m-%d"),
         "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "count": len(matches),
