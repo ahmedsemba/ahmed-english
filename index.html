@@ -108,18 +108,13 @@
         <a class="home-link-tile" href="quran.html"><span>📖</span>القرآن الكريم<small>المصحف كاملًا وتصفح الصفحات</small></a>
         <a class="home-link-tile" href="games.html"><span>🎮</span>الألعاب<small>إكس أو وكونيكت 4</small></a>
       </nav>
-      <section class="daily-life-section" aria-label="محتوى اليوم">
+      <section class="daily-life-section" aria-label="مساحة اليوم">
         <div class="daily-life-heading"><span>🌿</span><div><h2>مساحة اليوم</h2><p>محتوى جديد يتغير يوميًا</p></div></div>
-        <div class="daily-life-tabs" role="tablist" aria-label="محتوى اليوم">
-          <button type="button" class="daily-life-tab" id="medicalTab" role="tab" aria-selected="false" aria-controls="dailyLifePanel" data-daily-tab="medical"><span>🩺</span> معلومة طبية اليوم</button>
-          <button type="button" class="daily-life-tab" id="adviceTab" role="tab" aria-selected="false" aria-controls="dailyLifePanel" data-daily-tab="advice"><span>🌱</span> نصيحة اليوم</button>
-          <button type="button" class="daily-life-tab" id="recipeTab" role="tab" aria-selected="false" aria-controls="dailyLifePanel" data-daily-tab="recipe"><span>🍲</span> طبخة مصرية اليوم</button>
-        </div>
-        <article class="daily-life-panel" id="dailyLifePanel" role="tabpanel" aria-labelledby="medicalTab" tabindex="0" aria-live="polite" hidden>
-          <h3 id="dailyLifePanelTitle"></h3>
-          <div id="dailyLifePanelContent"></div>
-        </article>
-        <div class="daily-life-date" id="dailyLifeDate"></div>
+        <nav class="home-link-grid home-service-links daily-life-links" aria-label="محتوى اليوم">
+          <a class="home-link-tile" href="daily-life.html?tab=medical"><span>🩺</span>معلومة طبية اليوم</a>
+          <a class="home-link-tile" href="daily-life.html?tab=advice"><span>🌱</span>نصيحة اليوم</a>
+          <a class="home-link-tile" href="daily-life.html?tab=recipe"><span>🍲</span>طبخة مصرية اليوم</a>
+        </nav>
       </section>
       <p class="home-services-note">تابع البيانات داخل المنصة مع ذكر المصدر ووقت آخر تحديث.</p>
     </section>
@@ -184,7 +179,7 @@
   <script src="home-info.js" defer></script>
   <script src="home-services.js" defer></script>
   <script src="daily-english-fact.js" defer></script>
-  <script src="daily-life.js?v=tabs-3" defer></script>
+  <script src="daily-life.js?v=page-1" defer></script>
   <script src="audio-feedback.js" defer></script>
   <script src="assistant-bot-data.js" defer></script>
   <script src="assistant-bot.js" defer></script>
