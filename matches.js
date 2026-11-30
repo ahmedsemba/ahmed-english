@@ -3,6 +3,8 @@
 const root=document.getElementById('dailyMatches');
 if(!root)return;
 const state={items:[],filter:'all',updatedAt:'',date:'',loading:false,loadMessage:''};
+// Set this to the workers.dev URL after deploying cloudflare/matches-refresh-worker.js.
+const MATCH_REFRESH_WORKER_URL='PASTE_WORKER_URL_HERE';
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const safeUrl=value=>/^https:\/\//i.test(String(value||''))?String(value):'';
 const isLive=m=>/مباشر|جارية|الشوط|استراحة/.test(m.status||'');
@@ -32,6 +34,7 @@ function render(){
  const counts={all:state.items.length,live:state.items.filter(isLive).length,finished:state.items.filter(isFinished).length,upcoming:state.items.filter(m=>!isLive(m)&&!isFinished(m)).length};
  const dateLabel=state.date?new Date(state.date+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'}):'مباريات اليوم';
  let html='<div class="matches-heading"><div><span class="matches-eyebrow">FOOTBALL MATCH CENTER</span><h1>⚽ مباريات اليوم</h1><p>'+esc(dateLabel)+' · '+state.items.length+' مباراة · المواعيد بتوقيت القاهرة</p></div><div class="matches-meta"><span>آخر تحديث: '+esc(state.updatedAt?new Date(state.updatedAt).toLocaleString('ar-EG'):'لم يتم التحديث بعد')+'</span><button type="button" class="matches-refresh" id="matchesRefresh">↻ تحديث</button></div></div>';
+ if(state.loadMessage)html+='<p class="matches-empty" role="status">'+esc(state.loadMessage)+'</p>';
  const filters=[['all','كل المباريات'],['live','مباشر الآن'],['upcoming','لم تبدأ'],['finished','انتهت']];
  html+='<div class="matches-filters" role="group" aria-label="تصفية المباريات">'+filters.map(([key,label])=>'<button type="button" class="matches-filter '+(state.filter===key?'active':'')+'" data-filter="'+key+'">'+label+' ('+counts[key]+')</button>').join('')+'</div>';
  if(!items.length){html+='<p class="matches-empty">'+(state.items.length?'لا توجد مباريات في هذا التصنيف.':'لا توجد مباريات معلنة في هذا التاريخ حتى الآن.')+'</p>';root.innerHTML=html;bind();return;}
@@ -63,7 +66,48 @@ function render(){
 }
 function bind(){
  root.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{state.filter=btn.dataset.filter;render();}));
- const refresh=root.querySelector('#matchesRefresh');if(refresh)refresh.addEventListener('click',load);
+ const refresh=root.querySelector('#matchesRefresh');if(refresh)refresh.addEventListener('click',requestRefresh);
+}
+async function requestRefresh(){
+ if(state.loading)return;
+ if(!MATCH_REFRESH_WORKER_URL||MATCH_REFRESH_WORKER_URL==='PASTE_WORKER_URL_HERE'){
+  state.loadMessage='زر التحديث المباشر لم يُربط بعد. يلزم نشر Cloudflare Worker ووضع رابطه هنا.';
+  render();return;
+ }
+ state.loading=true;
+ const previousUpdatedAt=state.updatedAt;
+ const button=root.querySelector('#matchesRefresh');
+ if(button){button.disabled=true;button.textContent='جارٍ طلب التحديث...';}
+ try{
+  const trigger=await fetch(MATCH_REFRESH_WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'}});
+  let result={};
+  try{result=await trigger.json();}catch(_){}
+  if(!trigger.ok||!result.ok)throw new Error(result.error||'تعذر إرسال طلب التحديث');
+  state.loadMessage='تم إرسال طلب التحديث للمصدر. ننتظر نشر النتائج الجديدة...';
+  render();
+  for(let attempt=0;attempt<23;attempt++){
+   await new Promise(resolve=>setTimeout(resolve,4000));
+   const response=await fetch('matches-data.json?refresh='+Date.now(),{cache:'no-store'});
+   if(!response.ok)continue;
+   const data=await response.json();
+   if(!data||!Array.isArray(data.matches))continue;
+   const changed=!!data.updated_at&&data.updated_at!==previousUpdatedAt;
+   if(changed){
+    state.items=data.matches;state.updatedAt=data.updated_at;state.date=data.date||'';
+    state.loadMessage='تم تحديث بيانات المباريات بنجاح.';
+    render();return;
+   }
+  }
+  state.loadMessage='طلب التحديث ما زال قيد التنفيذ أو لم تُنشر بيانات جديدة خلال 90 ثانية. المعروض حاليًا هو آخر ملف منشور.';
+  render();
+ }catch(error){
+  state.loadMessage='لم يكتمل التحديث: '+(error.message||'حدث خطأ غير معروف')+'. نحتفظ بالبيانات السابقة.';
+  render();
+ }finally{
+  state.loading=false;
+  const button=root.querySelector('#matchesRefresh');
+  if(button){button.disabled=false;button.textContent='↻ تحديث';}
+ }
 }
 async function load(){
  if(state.loading)return;
