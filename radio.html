@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إذاعة القرآن الكريم | منصة مستر أحمد السيد</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png">
+<meta name="theme-color" content="#102a43">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="radio.css">
+<script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light');})();</script>
+</head>
+<body data-page="quran-radio">
+<div class="site-top-bar">
+  <a href="index.html" class="top-back-btn">← العودة للرئيسية</a>
+  <span class="top-page-badge">📻 إذاعة القرآن الكريم</span>
+  <div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div>
+</div>
+
+<main class="container radio-container">
+  <header class="radio-hero">
+    <div class="radio-hero-icon" aria-hidden="true">📻</div>
+    <h1>إذاعة القرآن الكريم من القاهرة</h1>
+    <p>البث الإذاعي المباشر على مدار الساعة</p>
+    <span class="radio-live-label"><i></i> بث مباشر</span>
+  </header>
+
+  <section class="radio-player-card" aria-label="مشغل إذاعة القرآن الكريم">
+    <div class="radio-emblem" aria-hidden="true"><span>﷽</span><small>إذاعة القرآن الكريم</small></div>
+    <div class="radio-status" id="radioStatus" role="status" aria-live="polite">اضغط تشغيل للاستماع إلى البث المباشر</div>
+    <button type="button" class="radio-play-btn" id="radioPlayBtn">
+      <span id="radioPlayIcon" aria-hidden="true">▶</span>
+      <span id="radioPlayText">تشغيل الإذاعة</span>
+    </button>
+    <div class="radio-volume-wrap">
+      <label for="radioVolume"><span aria-hidden="true">🔉</span> مستوى الصوت</label>
+      <input type="range" id="radioVolume" min="0" max="100" value="70" step="1">
+      <output id="radioVolumeValue" for="radioVolume">70%</output>
+    </div>
+    <audio id="radioAudio" preload="none" playsinline></audio>
+    <p class="radio-note">قد يستغرق الاتصال بالبث بضع ثوانٍ. يُرجى التأكد من اتصال الإنترنت.</p>
+  </section>
+
+  <p class="radio-source">البث من الموقع الرسمي لإذاعة القرآن الكريم من القاهرة: <a href="https://misrquran.gov.eg/" target="_blank" rel="noopener noreferrer">misrquran.gov.eg</a></p>
+</main>
+
+<script type="module" src="platform.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js"></script>
+<script src="radio.js" defer></script>
+</body>
+</html>
