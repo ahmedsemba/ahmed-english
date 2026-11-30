@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>القرآن الكريم | منصة مستر أحمد السيد</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png"><meta name="theme-color" content="#102a43">
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="quran.css">
+<script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light');})();</script>
+</head>
+<body data-page="quran">
+<div class="site-top-bar"><a href="index.html" class="top-back-btn">← العودة للرئيسية</a><span class="top-page-badge">📖 القرآن الكريم</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
+<main class="container quran-container">
+<header class="quran-hero"><h1>القرآن الكريم</h1><p>مصحف المدينة المنورة · رواية حفص عن عاصم</p></header>
+<section class="quran-tools" aria-label="البحث والتنقل">
+<div class="quran-jump-row"><label for="pageInput">رقم الصفحة</label><div class="quran-page-input"><input id="pageInput" type="number" min="1" max="604" inputmode="numeric" placeholder="1"><button id="goPage" type="button">اذهب</button></div></div>
+<div class="quran-jump-row"><label for="surahSelect">السورة</label><select id="surahSelect"><option value="">جارٍ تحميل السور...</option></select></div>
+<div class="quran-jump-row"><label for="juzSelect">الجزء</label><select id="juzSelect"><option value="">اختر الجزء</option></select></div>
+</section>
+<div class="quran-reader-status" id="quranStatus" role="status" aria-live="polite">جارٍ تحميل المصحف...</div>
+<section class="quran-page-shell" id="quranSwipeArea" aria-label="صفحة المصحف">
+<div class="quran-page" id="quranPage"><div class="quran-loading">بسم الله الرحمن الرحيم</div></div>
+</section>
+<nav class="quran-pager" aria-label="التنقل بين صفحات المصحف">
+<button id="prevPage" type="button">→ الصفحة السابقة</button>
+<strong id="pageIndicator">صفحة 1 من 604</strong>
+<button id="nextPage" type="button">الصفحة التالية ←</button>
+</nav>
+<p class="quran-footnote">يتم تحميل نص الصفحة من مصدر إلكتروني موثوق؛ يلزم الاتصال بالإنترنت لفتح الصفحات لأول مرة.</p>
+</main>
+<script type="module" src="platform.js"></script><script src="quran.js" defer></script>
+</body></html>
