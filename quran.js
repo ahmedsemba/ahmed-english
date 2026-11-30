@@ -47,7 +47,7 @@ async function showPage(number,save=true){
   img.decoding='async';
   img.draggable=false;
   img.src=IMAGE_API+target+'.svg?font=uthmani&theme=light&width=1200';
-  img.onerror=()=>{pageEl.innerHTML='<div class="quran-loading">تعذر تحميل صورة الصفحة. تأكد من اتصال الإنترنت ثم حاول مرة أخرى.</div>';statusEl.textContent='تعذر تحميل صفحة المصحف';};
+  img.onerror=()=>{if(!img.isConnected)return;pageEl.innerHTML='<div class="quran-loading">تعذر تحميل صورة الصفحة. تأكد من اتصال الإنترنت ثم حاول مرة أخرى.</div>';statusEl.textContent='تعذر تحميل صفحة المصحف';};
   img.onload=()=>{statusEl.textContent='مصحف المدينة المنورة · الرسم العثماني · صفحة '+target;};
   pageEl.style.width='100%';
   pageEl.appendChild(img);
@@ -63,7 +63,7 @@ async function showPage(number,save=true){
 async function loadIndexes(){
  try{
   const surahs=await api('/surah');
-  surahSelect.innerHTML='<option value="">انتقل إلى سورة...</option>'+surahs.map(s=>'<option value="'+s.number+'">'+esc(s.name.replace(/^سُورَةُ\\s*/,''))+'</option>').join('');
+  surahSelect.innerHTML='<option value="">انتقل إلى سورة...</option>'+surahs.map(s=>'<option value="'+s.number+'">'+esc(s.name.replace(/^سُورَةُ\s*/,''))+'</option>').join('');
   juzSelect.innerHTML='<option value="">انتقل إلى جزء...</option>'+Array.from({length:30},(_,i)=>'<option value="'+(i+1)+'">الجزء '+(i+1)+'</option>').join('');
  }catch(_){statusEl.textContent='تعذر تحميل فهرس السور؛ يمكنك التنقل برقم الصفحة.';}
 }
