@@ -678,6 +678,9 @@ def refresh_yallakora_match_details(session, matches, now):
         if not url.startswith("https://www.yallakora.com/") or "/match/" not in url:
             continue
         status_now = str(match.get("status") or "")
+        # ESPN-confirmed scores/status must never be overwritten by a secondary detail page.
+        if match.get("source") == "ESPN" or match.get("score_source") == "ESPN":
+            continue
         is_u17 = "تحت 17" in str(match.get("competition") or "")
         if status_now in ("ألغيت", "تأجلت"):
             continue
@@ -748,8 +751,10 @@ def merge_espn_scores_into_yallakora(yalla_matches, espn_matches):
         if event.get("home_score") is not None and event.get("away_score") is not None:
             yalla["home_score"] = event["home_score"]
             yalla["away_score"] = event["away_score"]
+            yalla["score_source"] = "ESPN"
         if event.get("status") in ("مباشر", "انتهت"):
             yalla["status"] = event["status"]
+            yalla["score_source"] = "ESPN"
         merged += 1
     logging.info("ESPN scores safely matched to %s YallaKora fixtures.", merged)
 
@@ -920,12 +925,16 @@ def main():
     )
     if suspiciously_small:
         logging.warning(
-            "Only %s matches were fetched versus %s in the last good same-day list; "
-            "preserving the previous complete fixture list.",
+            "Only %s ESPN fixtures were fetched versus %s in the last good same-day list; "
+            "preserving fixture coverage and overlaying only exact ESPN score/status matches.",
             len(matches), len(previous_matches),
         )
+        # Retain broad fixture coverage, but update each match only when ESPN identifies
+        # the exact same teams and Cairo kickoff time. The secondary detail refresh below
+        # skips any match whose score/status has been confirmed by ESPN.
+        merge_espn_scores_into_yallakora(previous_matches, matches)
         matches = previous_matches
-        successful_sources = previous_payload.get("coverage", successful_sources)
+        successful_sources = sorted(set(previous_payload.get("coverage", [])) | set(successful_sources))
         # A retained fixture list must not retain an unverified LIVE label.
         # The detail-page refresh below can positively confirm the current state.
         for match in matches:
@@ -938,7 +947,7 @@ def main():
     refresh_yallakora_match_details(session, matches, now)
 
     payload = {
-        "source": previous_payload.get("source") if suspiciously_small else
+        "source": "YallaKora fixture coverage and Arabic names/channels; ESPN scores and match status when teams and kickoff time match exactly" if suspiciously_small else
                   "ESPN primary scores and match status; YallaKora Arabic team names and Egypt-facing channels",
         "source_url": previous_payload.get("source_url") if suspiciously_small else
                       "https://www.yallakora.com/matches-center",
