@@ -861,16 +861,36 @@ def main():
     if not successful_sources:
         raise RuntimeError("All ESPN scoreboard requests failed; previous match data was preserved. " + "; ".join(failures))
 
-    # YallaKora's live match cards are the canonical source for Arabic team names,
-    # Egypt-facing TV channels, kickoff times, and current match status.
+    # ESPN is the primary source for fixtures, live scores, and match status.
+    # YallaKora is used only to enrich exact matching fixtures with Arabic names,
+    # Egypt-facing TV channels, and team logos; it cannot overwrite ESPN scores.
     yallakora_fixtures = parse_yallakora_fixtures(session, now.date())
-    if yallakora_fixtures:
-        merge_espn_scores_into_yallakora(yallakora_fixtures, matches)
+    if matches and yallakora_fixtures:
+        enriched = 0
+        for event in matches:
+            candidates = [
+                row for row in yallakora_fixtures
+                if row.get("time") == event.get("time")
+                and same_team_name(event.get("home_team", ""), row.get("home_team", ""))
+                and same_team_name(event.get("away_team", ""), row.get("away_team", ""))
+            ]
+            if len(candidates) != 1:
+                continue
+            row = candidates[0]
+            # Keep ESPN's score, status, event ID, and kickoff time authoritative.
+            for key in ("home_team", "away_team", "home_logo", "away_logo", "channel", "round", "url"):
+                if row.get(key):
+                    event[key] = row[key]
+            if row.get("channel"):
+                event["channel_source"] = "YallaKora"
+            enriched += 1
+        logging.info("ESPN remains score/status authority; enriched %s exact fixtures with Arabic display data.", enriched)
+    elif not matches and yallakora_fixtures:
+        logging.warning("ESPN returned no fixtures; using YallaKora as a temporary fallback.")
         matches = yallakora_fixtures
-    else:
-        logging.warning("No YallaKora fixtures parsed; falling back to ESPN and Btolat.")
+    elif not matches:
+        logging.warning("ESPN and YallaKora unavailable; trying Btolat for Egyptian fixtures.")
         matches.extend(parse_btolat_egypt_fixtures(session))
-        # ESPN's regional broadcast labels are not necessarily available in Egypt.
         for match in matches:
             match["channel"] = ""
             match.pop("channel_source", None)
