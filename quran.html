@@ -10,12 +10,11 @@
 <body data-page="quran">
 <div class="site-top-bar"><a href="index.html" class="top-back-btn">← العودة للرئيسية</a><span class="top-page-badge">📖 القرآن الكريم</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
 <main class="container quran-container">
-<header class="quran-hero"><h1>القرآن الكريم</h1><p>مصحف المدينة المنورة · رواية حفص عن عاصم</p></header>
 <section class="quran-tools" aria-label="البحث والتنقل">
 <select id="surahSelect" aria-label="انتقل إلى سورة"><option value="">انتقل إلى سورة</option></select>
 <select id="juzSelect" aria-label="انتقل إلى جزء"><option value="">انتقل إلى جزء</option></select>
 </section>
-<div class="quran-reader-status" id="quranStatus" role="status" aria-live="polite">جارٍ تحميل المصحف...</div>
+<div class="quran-reader-status" id="quranStatus" role="status" aria-live="polite" hidden></div>
 <section class="quran-page-shell" id="quranSwipeArea" aria-label="صفحة المصحف">
 <div class="quran-page" id="quranPage"><div class="quran-loading">بسم الله الرحمن الرحيم</div></div>
 </section>
