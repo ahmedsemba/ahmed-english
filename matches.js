@@ -3,8 +3,6 @@
 const root=document.getElementById('dailyMatches');
 if(!root)return;
 const state={items:[],filter:'all',updatedAt:'',date:'',loading:false,loadMessage:''};
-// Set this to the workers.dev URL after deploying cloudflare/matches-refresh-worker.js.
-const MATCH_REFRESH_WORKER_URL='PASTE_WORKER_URL_HERE';
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const safeUrl=value=>/^https:\/\//i.test(String(value||''))?String(value):'';
 const isLive=m=>/مباشر|جارية|الشوط|استراحة/.test(m.status||'');
@@ -70,44 +68,9 @@ function bind(){
 }
 async function requestRefresh(){
  if(state.loading)return;
- if(!MATCH_REFRESH_WORKER_URL||MATCH_REFRESH_WORKER_URL==='PASTE_WORKER_URL_HERE'){
-  state.loadMessage='زر التحديث المباشر لم يُربط بعد. يلزم نشر Cloudflare Worker ووضع رابطه هنا.';
-  render();return;
- }
- state.loading=true;
- const previousUpdatedAt=state.updatedAt;
- const button=root.querySelector('#matchesRefresh');
- if(button){button.disabled=true;button.textContent='جارٍ طلب التحديث...';}
- try{
-  const trigger=await fetch(MATCH_REFRESH_WORKER_URL,{method:'POST',headers:{'Content-Type':'application/json'}});
-  let result={};
-  try{result=await trigger.json();}catch(_){}
-  if(!trigger.ok||!result.ok)throw new Error(result.error||'تعذر إرسال طلب التحديث');
-  state.loadMessage='تم إرسال طلب التحديث للمصدر. ننتظر نشر النتائج الجديدة...';
-  render();
-  for(let attempt=0;attempt<23;attempt++){
-   await new Promise(resolve=>setTimeout(resolve,4000));
-   const response=await fetch('matches-data.json?refresh='+Date.now(),{cache:'no-store'});
-   if(!response.ok)continue;
-   const data=await response.json();
-   if(!data||!Array.isArray(data.matches))continue;
-   const changed=!!data.updated_at&&data.updated_at!==previousUpdatedAt;
-   if(changed){
-    state.items=data.matches;state.updatedAt=data.updated_at;state.date=data.date||'';
-    state.loadMessage='تم تحديث بيانات المباريات بنجاح.';
-    render();return;
-   }
-  }
-  state.loadMessage='طلب التحديث ما زال قيد التنفيذ أو لم تُنشر بيانات جديدة خلال 90 ثانية. المعروض حاليًا هو آخر ملف منشور.';
-  render();
- }catch(error){
-  state.loadMessage='لم يكتمل التحديث: '+(error.message||'حدث خطأ غير معروف')+'. نحتفظ بالبيانات السابقة.';
-  render();
- }finally{
-  state.loading=false;
-  const button=root.querySelector('#matchesRefresh');
-  if(button){button.disabled=false;button.textContent='↻ تحديث';}
- }
+ await load();
+ if(!state.loadMessage)state.loadMessage='تم تحميل آخر نسخة منشورة. يتم تحديث ملف النتائج تلقائيًا كل خمس دقائق.';
+ render();
 }
 async function load(){
  if(state.loading)return;
