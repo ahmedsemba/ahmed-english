@@ -473,7 +473,7 @@ YALLAKORA_STATUSES = (
 )
 
 def parse_yallakora_match_link(text):
-    """Read only a channel explicitly printed on the official YallaKora match row."""
+    """Extract Arabic team labels and a broadcaster when YallaKora provides one."""
     value = re.sub(r"\s+", " ", str(text or "")).strip()
     value = value.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"))
     time_match = YALLAKORA_TIME.search(value)
@@ -491,10 +491,7 @@ def parse_yallakora_match_link(text):
 
     prefix = value[:status_position].strip()
     channel_match = YALLAKORA_CHANNEL_PREFIX.match(prefix)
-    if not channel_match:
-        return None
-
-    channel = re.sub(r"\s+", " ", channel_match.group(0)).strip()
+    channel = re.sub(r"\s+", " ", channel_match.group(0)).strip() if channel_match else ""
     body = value[status_position + len(status_value):].strip()
     time_text = time_match.group(0)
 
@@ -614,7 +611,10 @@ def attach_yallakora_channels(session, matches, match_date):
                 match["home_team"] = arabic_home
                 match["away_team"] = arabic_away
             match["channel"] = row["channel"]
-            match["channel_source"] = "YallaKora"
+            if row["channel"]:
+                match["channel_source"] = "YallaKora"
+            else:
+                match.pop("channel_source", None)
             attached += 1
 
     logging.info(
