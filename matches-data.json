@@ -1,9 +1,9 @@
 {
-  "source": "ESPN fixtures and scores; Btolat Egyptian fixtures",
-  "source_url": "https://www.espn.com/soccer/",
+  "source": "YallaKora fixtures, Arabic team names and Egypt-facing channels; ESPN scores when exactly matched",
+  "source_url": "https://www.yallakora.com/matches-center",
   "date": "2026-11-30",
-  "updated_at": "2026-11-30T10:14:15+00:00",
-  "count": 17,
+  "updated_at": "2026-11-30T10:14:45+00:00",
+  "count": 16,
   "coverage": [
     "eng.1",
     "esp.1",
@@ -185,25 +185,6 @@
       "channel_source": "YallaKora",
       "round": "الأسبوع الثالث عشر",
       "url": "https://www.yallakora.com/turkish-super-lig/3039/match/113999/%d8%ac%d9%88%d8%b2%d8%aa%d9%8a%d8%a8%d9%8a-%d8%b7%d8%b1%d8%a7%d8%a8%d8%b2%d9%88%d9%86-%d8%b3%d8%a8%d9%88%d8%b1-%d8%a7%d9%84%d8%af%d9%88%d8%b1%d9%8a-%d8%a7%d9%84%d8%aa%d8%b1%d9%83%d9%8a#MC_MatcheDetails",
-      "source": "YallaKora"
-    },
-    {
-      "id": "yallakora-115013",
-      "competition": "كرة السلة",
-      "league_code": "",
-      "competition_logo": "",
-      "home_team": "الأهلي",
-      "away_team": "الاتحاد السكندري",
-      "home_logo": "https://mediayk.gemini.media/img/yallakora/iosteams/120\\2024\\6\\7\\ahly19072024_6_7_1_12.jpg",
-      "away_logo": "https://mediayk.gemini.media/img/yallakora/iosteams/120\\2024\\5\\30\\ittihad-alex-basket2024_5_30_17_53.jpg",
-      "home_score": null,
-      "away_score": null,
-      "time": "19:00",
-      "status": "لم تبدأ",
-      "channel": "ON Sport",
-      "channel_source": "YallaKora",
-      "round": "دوري المرتبط - المباراة الفاصلة",
-      "url": "https://www.yallakora.com/basketball/2825/match/115013/%d8%a7%d9%84%d8%a3%d9%87%d9%84%d9%8a-%d8%a7%d9%84%d8%a7%d8%aa%d8%ad%d8%a7%d8%af-%d8%a7%d9%84%d8%b3%d9%83%d9%86%d8%af%d8%b1%d9%8a-%d9%83%d8%b1%d8%a9-%d8%a7%d9%84%d8%b3%d9%84%d8%a9#MC_MatcheDetails",
       "source": "YallaKora"
     },
     {
