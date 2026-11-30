@@ -2,7 +2,7 @@
 'use strict';
 const root=document.getElementById('dailyMatches');
 if(!root)return;
-const state={items:[],filter:'all',updatedAt:'',date:''};
+const state={items:[],filter:'all',updatedAt:'',date:'',loading:false,loadMessage:''};
 const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const safeUrl=value=>/^https:\/\//i.test(String(value||''))?String(value):'';
 const isLive=m=>/مباشر|جارية|الشوط|استراحة/.test(m.status||'');
@@ -51,7 +51,7 @@ function render(){
   for(const m of matches){
    const homeLogo=safeUrl(m.home_logo),awayLogo=safeUrl(m.away_logo);
    const hasScore=(isLive(m)||isFinished(m))&&m.home_score!==null&&m.away_score!==null&&m.home_score!==''&&m.away_score!=='';
-   const center=hasScore?'<div class="match-score">'+esc(m.home_score)+' - '+esc(m.away_score)+'</div>'+(m.score_detail?'<small class="match-score-detail">'+esc(m.score_detail)+'</small>':''):'<div class="match-time">'+esc(m.time||'--:--')+'</div>';
+   const center=hasScore?'<div class="match-score">'+esc(m.home_score)+' - '+esc(m.away_score)+'</div>'+(m.score_detail?'<small class="match-score-detail">'+esc(m.score_detail)+'</small>':''):(isLive(m)||isFinished(m)?'<div class="match-time">النتيجة قيد التحديث</div>':'<div class="match-time">'+esc(m.time||'--:--')+'</div>');
    const statusClass=isLive(m)?'live':isFinished(m)?'finished':'';
    const rawChannel=String(m.channel||'').trim();
    const channel=m.channel_source==='YallaKora'&&rawChannel?rawChannel:'لم تُحدد بعد';
@@ -66,14 +66,33 @@ function bind(){
  const refresh=root.querySelector('#matchesRefresh');if(refresh)refresh.addEventListener('click',load);
 }
 async function load(){
+ if(state.loading)return;
+ state.loading=true;
+ const currentButton=root.querySelector('#matchesRefresh');
+ if(currentButton){currentButton.disabled=true;currentButton.textContent='جارٍ التحديث...';}
  try{
-  const response=await fetch('matches-data.json?v='+Date.now(),{cache:'no-store'});
+  // Read the newest published full match list, bypassing browser and CDN caches.
+  const response=await fetch('matches-data.json?refresh='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw new Error('تعذر تحميل البيانات');
   const data=await response.json();
-  state.items=Array.isArray(data.matches)?data.matches:[];
-  state.updatedAt=data.updated_at||'';state.date=data.date||'';render();
- }catch(error){root.innerHTML='<p class="matches-empty">تعذر تحميل المباريات مؤقتًا. حاول مرة أخرى بعد قليل.</p>';}
+  if(!data||!Array.isArray(data.matches))throw new Error('صيغة بيانات المباريات غير صحيحة');
+  state.items=data.matches;
+  state.updatedAt=data.updated_at||'';
+  state.date=data.date||'';
+  state.loadMessage='';
+  render();
+ }catch(error){
+  state.loadMessage='تعذر جلب أحدث ملف للمباريات الآن. نحتفظ بالبيانات السابقة ونحاول مجددًا تلقائيًا.';
+  if(state.items.length)render();
+  else root.innerHTML='<p class="matches-empty">'+esc(state.loadMessage)+'</p>';
+ }finally{
+  state.loading=false;
+  const button=root.querySelector('#matchesRefresh');
+  if(button){button.disabled=false;button.textContent='↻ تحديث';}
+ }
 }
 load();
-setInterval(load,60*1000);
+// The source workflow updates every five minutes; reload its complete published file on the same cadence.
+setInterval(load,5*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
 })();
