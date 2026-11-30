@@ -14,7 +14,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: refresh-live-matches
+  group: refresh-platform-data
   cancel-in-progress: false
 jobs:
   update-matches:
