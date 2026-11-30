@@ -547,6 +547,138 @@ def same_team_name(source_name, yalla_name):
         for short, long in ((left, right), (right, left))
     )
 
+
+def parse_yallakora_fixtures(session, match_date):
+    """Read YallaKora's actual match-card DOM; its cards contain Arabic names and channels."""
+    url = YALLAKORA_MATCH_CENTER
+    date_value = match_date.strftime("%m/%d/%Y")
+    try:
+        response = session.get(
+            url,
+            params={"date": date_value},
+            headers={
+                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36",
+                "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
+                "Referer": "https://www.yallakora.com/",
+            },
+            timeout=30,
+        )
+        response.raise_for_status()
+        soup = BeautifulSoup(response.content, "html.parser")
+    except Exception as exc:
+        logging.warning("YallaKora match center unavailable for %s: %s", match_date, exc)
+        return []
+
+    fixtures = []
+    seen = set()
+    for competition_card in soup.select(".matchCard"):
+        title_node = competition_card.select_one(".tourTitle h2, .tourTitle")
+        competition = title_node.get_text(" ", strip=True) if title_node else "مباريات أخرى"
+        for card in competition_card.select(".liItem"):
+            link = card.select_one("a[href*='/match/']")
+            if not link:
+                continue
+            href = link.get("href", "")
+            id_match = re.search(r"/match/(\d+)/", href)
+            if not id_match:
+                continue
+            match_id = id_match.group(1)
+            if match_id in seen:
+                continue
+
+            home_node = card.select_one(".teamA p")
+            away_node = card.select_one(".teamB p")
+            result_node = card.select_one(".MResult")
+            time_node = card.select_one(".MResult .time")
+            status_node = card.select_one(".matchStatus")
+            if not home_node or not away_node or not result_node:
+                continue
+            home_name = home_node.get_text(" ", strip=True)
+            away_name = away_node.get_text(" ", strip=True)
+            if not home_name or not away_name:
+                continue
+
+            time_value = time_node.get_text(" ", strip=True) if time_node else "--:--"
+            time_value = time_value.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"))
+            if not re.search(r"\d{1,2}:\d{2}", time_value):
+                time_value = "--:--"
+            status_text = status_node.get_text(" ", strip=True) if status_node else ""
+            status_norm = normalize(status_text)
+            if "انتهت" in status_norm or "نهائي" in status_norm:
+                status = "انتهت"
+            elif any(word in status_norm for word in ("مباشر", "الشوط", "استراحه", "جاريه")):
+                status = "مباشر"
+            elif "تاجلت" in status_norm:
+                status = "تأجلت"
+            elif "الغيت" in status_norm:
+                status = "ألغيت"
+            else:
+                status = "لم تبدأ"
+
+            score_nodes = result_node.select("span.score")
+            score_values = [
+                node.get_text(" ", strip=True).translate(
+                    str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
+                )
+                for node in score_nodes
+            ]
+            home_score = score_values[0] if len(score_values) > 0 and score_values[0].isdigit() else None
+            away_score = score_values[-1] if len(score_values) > 1 and score_values[-1].isdigit() else None
+
+            channel_node = card.select_one(".channel")
+            channel = channel_node.get_text(" ", strip=True) if channel_node else ""
+            round_node = card.select_one(".topData .date")
+            round_name = round_node.get_text(" ", strip=True) if round_node else ""
+            home_img = card.select_one(".teamA img")
+            away_img = card.select_one(".teamB img")
+            absolute_url = href if href.startswith("http") else "https://www.yallakora.com" + href
+            fixtures.append({
+                "id": "yallakora-" + match_id,
+                "competition": competition,
+                "league_code": "",
+                "competition_logo": "",
+                "home_team": home_name,
+                "away_team": away_name,
+                "home_logo": home_img.get("src", "") if home_img else "",
+                "away_logo": away_img.get("src", "") if away_img else "",
+                "home_score": home_score,
+                "away_score": away_score,
+                "time": time_value,
+                "status": status,
+                "channel": channel,
+                "channel_source": "YallaKora" if channel else "",
+                "round": round_name,
+                "url": absolute_url,
+                "source": "YallaKora",
+            })
+            seen.add(match_id)
+
+    logging.info("YallaKora DOM parser: extracted %s fixtures for %s.", len(fixtures), match_date)
+    return fixtures
+
+
+def merge_espn_scores_into_yallakora(yalla_matches, espn_matches):
+    """Use ESPN scores only when both teams and kickoff time identify one exact fixture."""
+    merged = 0
+    for yalla in yalla_matches:
+        candidates = [
+            event for event in espn_matches
+            if event.get("time") == yalla.get("time")
+            and same_team_name(event.get("home_team", ""), yalla.get("home_team", ""))
+            and same_team_name(event.get("away_team", ""), yalla.get("away_team", ""))
+        ]
+        if len(candidates) != 1:
+            continue
+        event = candidates[0]
+        if event.get("home_score") is not None and event.get("away_score") is not None:
+            yalla["home_score"] = event["home_score"]
+            yalla["away_score"] = event["away_score"]
+        if event.get("status") in ("مباشر", "انتهت"):
+            yalla["status"] = event["status"]
+        merged += 1
+    logging.info("ESPN scores safely matched to %s YallaKora fixtures.", merged)
+
+
 def attach_yallakora_channels(session, matches, match_date):
     """Attach Egypt-facing broadcaster names from YallaKora's official match center."""
     date_value = match_date.strftime("%m/%d/%Y")
@@ -654,13 +786,21 @@ def main():
     if not successful_sources:
         raise RuntimeError("All ESPN scoreboard requests failed; previous match data was preserved. " + "; ".join(failures))
 
-    egypt_fixtures = parse_btolat_egypt_fixtures(session)
-    matches.extend(egypt_fixtures)
-    # Ignore ESPN's region-specific (often US-only) broadcast labels.
-    for match in matches:
-        match['channel'] = ''
-        match.pop('channel_source', None)
-    attach_yallakora_channels(session, matches, now.date())
+    # YallaKora's live match cards are the canonical source for Arabic team names,
+    # Egypt-facing TV channels, kickoff times, and current match status.
+    yallakora_fixtures = parse_yallakora_fixtures(session, now.date())
+    if yallakora_fixtures:
+        merge_espn_scores_into_yallakora(yallakora_fixtures, matches)
+        matches = yallakora_fixtures
+    else:
+        logging.warning("No YallaKora fixtures parsed; falling back to ESPN and Btolat.")
+        matches.extend(parse_btolat_egypt_fixtures(session))
+        # ESPN's regional broadcast labels are not necessarily available in Egypt.
+        for match in matches:
+            match["channel"] = ""
+            match.pop("channel_source", None)
+        attach_yallakora_channels(session, matches, now.date())
+
     unique = {match["id"]: match for match in matches}
     matches = sorted(unique.values(), key=lambda item: item["time"])
 
