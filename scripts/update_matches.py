@@ -660,6 +660,56 @@ def parse_yallakora_fixtures(session, match_date):
     return fixtures
 
 
+
+def refresh_yallakora_match_details(session, matches, now):
+    """Refresh already-started YallaKora fixtures directly from their official detail pages."""
+    refreshed = 0
+    for match in matches:
+        url = str(match.get("url") or "")
+        if not url.startswith("https://www.yallakora.com/") or "/match/" not in url:
+            continue
+        if str(match.get("status") or "") in ("انتهت", "ألغيت", "تأجلت"):
+            continue
+        try:
+            kickoff = datetime.strptime(str(match.get("time") or ""), "%H:%M").time()
+            kickoff_at = datetime.combine(now.date(), kickoff, tzinfo=CAIRO)
+        except ValueError:
+            continue
+        if now < kickoff_at - timedelta(minutes=5):
+            continue
+        try:
+            response = session.get(url, timeout=15)
+            response.raise_for_status()
+            soup = BeautifulSoup(response.content, "html.parser")
+            result = soup.select_one(".mtchDtlsRslt")
+            if not result:
+                continue
+            status_node = result.select_one("p.status")
+            status_norm = normalize(status_node.get_text(" ", strip=True) if status_node else "")
+            if "انتهت" in status_norm or "نهائي" in status_norm:
+                match["status"] = "انتهت"
+            elif any(word in status_norm for word in ("مباشر", "الشوط", "استراحه", "جاريه")):
+                match["status"] = "مباشر"
+            elif "تاجلت" in status_norm:
+                match["status"] = "تأجلت"
+            elif "الغيت" in status_norm:
+                match["status"] = "ألغيت"
+            score_nodes = result.select(".matchResult .result span.a, .matchResult .result span.b")
+            scores = [node.get_text(" ", strip=True).translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")) for node in score_nodes]
+            if len(scores) >= 2 and scores[0].isdigit() and scores[1].isdigit():
+                match["home_score"], match["away_score"] = scores[0], scores[1]
+            penalties = result.select_one(".penaltyRes")
+            if penalties:
+                penalty_text = penalties.get_text(" ", strip=True)
+                if penalty_text:
+                    match["score_detail"] = "ركلات الترجيح: " + penalty_text.strip("() ")
+            if match.get("status") == "انتهت":
+                refreshed += 1
+        except Exception as exc:
+            logging.info("YallaKora detail refresh skipped for %s: %s", url, exc)
+    logging.info("Refreshed %s started/finished YallaKora match detail pages.", refreshed)
+
+
 def merge_espn_scores_into_yallakora(yalla_matches, espn_matches):
     """Use ESPN scores only when both teams and kickoff time identify one exact fixture."""
     merged = 0
