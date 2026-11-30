@@ -48,13 +48,13 @@ async function showPage(value,save=true){
   if(token!==requestNo)return;
   if(!triedFallback){
    triedFallback=true;
-   img.src=CDN+page+'.svg';
+   img.src=CDN+String(page).padStart(3,'0')+'.svg';
   }else{
    pageEl.innerHTML='<div class="quran-loading">تعذر تحميل صورة صفحة المصحف. تحقق من اتصال الإنترنت.</div>';
    statusEl.textContent='';
   }
  };
- img.src=RAW+page+'.svg';
+ img.src=RAW+String(page).padStart(3,'0')+'.svg';
 }
 async function loadIndexes(){
  try{
