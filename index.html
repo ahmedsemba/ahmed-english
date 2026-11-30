@@ -111,13 +111,13 @@
       <section class="daily-life-section" aria-label="محتوى اليوم">
         <div class="daily-life-heading"><span>🌿</span><div><h2>مساحة اليوم</h2><p>محتوى جديد يتغير يوميًا</p></div></div>
         <div class="daily-life-tabs" role="tablist" aria-label="محتوى اليوم">
-          <button type="button" class="daily-life-tab" id="medicalTab" role="tab" aria-selected="true" aria-controls="dailyLifePanel" data-daily-tab="medical"><span>🩺</span> معلومة طبية اليوم</button>
+          <button type="button" class="daily-life-tab" id="medicalTab" role="tab" aria-selected="false" aria-controls="dailyLifePanel" data-daily-tab="medical"><span>🩺</span> معلومة طبية اليوم</button>
           <button type="button" class="daily-life-tab" id="adviceTab" role="tab" aria-selected="false" aria-controls="dailyLifePanel" data-daily-tab="advice"><span>🌱</span> نصيحة اليوم</button>
           <button type="button" class="daily-life-tab" id="recipeTab" role="tab" aria-selected="false" aria-controls="dailyLifePanel" data-daily-tab="recipe"><span>🍲</span> طبخة مصرية اليوم</button>
         </div>
-        <article class="daily-life-panel" id="dailyLifePanel" role="tabpanel" aria-labelledby="medicalTab" tabindex="0" aria-live="polite">
-          <h3 id="dailyLifePanelTitle">معلومة طبية اليوم</h3>
-          <div id="dailyLifePanelContent">جارٍ تحميل محتوى اليوم...</div>
+        <article class="daily-life-panel" id="dailyLifePanel" role="tabpanel" aria-labelledby="medicalTab" tabindex="0" aria-live="polite" hidden>
+          <h3 id="dailyLifePanelTitle"></h3>
+          <div id="dailyLifePanelContent"></div>
         </article>
         <div class="daily-life-date" id="dailyLifeDate"></div>
       </section>
