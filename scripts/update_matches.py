@@ -103,6 +103,13 @@ TEAM_ALIASES = {
     "stade rennais": ["رين"],
     "toulouse": ["تولوز"],
     "real bamako": ["ريال باماكو"],
+    "goztepe": ["جوزتيبي", "غوزتبه", "جوزتبه"],
+    "trabzonspor": ["طرابزون سبور", "طرابزون"],
+    "lecce": ["ليتشي"],
+    "atalanta": ["أتالانتا", "اتالانتا"],
+    "besiktas": ["بشكتاش"],
+    "galatasaray": ["جالاتا سراي", "غلطة سراي", "جلطة سراي"],
+    "cagliari": ["كالياري"],
 }
 
 def normalize(value: str) -> str:
