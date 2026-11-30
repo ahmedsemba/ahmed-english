@@ -209,6 +209,7 @@ const dailyDate=document.getElementById('dailyLifeDate');
 if(dailyDate)dailyDate.textContent='محتوى يوم '+today.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
 function renderTab(name){
  tabs.forEach(t=>{const active=t.dataset.dailyTab===name;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;});
+ panel.hidden=false;
  const idx=dayIndex;
  if(name==='medical'){
   panelTitle.textContent='🩺 معلومة طبية اليوم';
@@ -227,6 +228,5 @@ function renderTab(name){
 }
 tabs.forEach(tab=>tab.addEventListener('click',()=>renderTab(tab.dataset.dailyTab)));
 tabs.forEach(tab=>tab.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const i=tabs.indexOf(tab),next=tabs[(i+(e.key==='ArrowLeft'?1:tabs.length-1))%tabs.length];next.focus();next.click();}}));
-renderTab('medical');
 
 })();
