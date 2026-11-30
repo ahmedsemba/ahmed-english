@@ -604,7 +604,16 @@ def attach_yallakora_channels(session, matches, match_date):
             same_time = [row for row in candidates if row["time"] == str(match.get("time") or "")]
             candidates = same_time
         if len(candidates) == 1:
-            match["channel"] = candidates[0]["channel"]
+            row = candidates[0]
+            # Use YallaKora's Arabic team labels when its match row is an exact match.
+            if direct:
+                arabic_home, arabic_away = row["home_team"], row["away_team"]
+            else:
+                arabic_home, arabic_away = row["away_team"], row["home_team"]
+            if re.search(r"[\\u0600-\\u06ff]", arabic_home) and re.search(r"[\\u0600-\\u06ff]", arabic_away):
+                match["home_team"] = arabic_home
+                match["away_team"] = arabic_away
+            match["channel"] = row["channel"]
             match["channel_source"] = "YallaKora"
             attached += 1
 
