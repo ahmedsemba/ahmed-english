@@ -807,11 +807,44 @@ def main():
     unique = {match["id"]: match for match in matches}
     matches = sorted(unique.values(), key=lambda item: item["time"])
 
+    # Never replace a healthy same-day fixture list with a suspiciously tiny fallback.
+    # YallaKora can occasionally return an incomplete/empty page while ESPN still works.
+    previous_payload = {}
+    try:
+        if OUTPUT.exists():
+            previous_payload = json.loads(OUTPUT.read_text(encoding="utf-8"))
+    except Exception as exc:
+        logging.warning("Could not read previous match data: %s", exc)
+
+    same_day_previous = (
+        previous_payload.get("date") == now.strftime("%Y-%m-%d")
+        and isinstance(previous_payload.get("matches"), list)
+    )
+    previous_matches = previous_payload.get("matches", []) if same_day_previous else []
+    suspiciously_small = (
+        same_day_previous
+        and len(previous_matches) >= 4
+        and len(matches) < max(3, int(len(previous_matches) * 0.6))
+    )
+    if suspiciously_small:
+        logging.warning(
+            "Only %s matches were fetched versus %s in the last good same-day list; "
+            "preserving the previous complete fixture list.",
+            len(matches), len(previous_matches),
+        )
+        matches = previous_matches
+        successful_sources = previous_payload.get("coverage", successful_sources)
+        preserved_updated_at = previous_payload.get("updated_at")
+    else:
+        preserved_updated_at = None
+
     payload = {
-        "source": "YallaKora fixtures, Arabic team names and Egypt-facing channels; ESPN scores when exactly matched",
-        "source_url": "https://www.yallakora.com/matches-center",
+        "source": previous_payload.get("source") if suspiciously_small else
+                  "YallaKora fixtures, Arabic team names and Egypt-facing channels; ESPN scores when exactly matched",
+        "source_url": previous_payload.get("source_url") if suspiciously_small else
+                      "https://www.yallakora.com/matches-center",
         "date": now.strftime("%Y-%m-%d"),
-        "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "updated_at": preserved_updated_at or datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "count": len(matches),
         "coverage": successful_sources,
         "matches": matches,
