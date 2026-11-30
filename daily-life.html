@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مساحة اليوم | منصة مستر أحمد السيد</title>
+  <meta name="theme-color" content="#102a43">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="daily-life.css">
+  <script>
+    (function() {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('theme-light');
+    })();
+  </script>
+</head>
+<body data-page="daily-life">
+  <header class="main-header">
+    <a href="index.html" aria-label="الصفحة الرئيسية"><img src="logo.png" class="logo" alt="شعار مستر أحمد السيد"></a>
+    <h1 class="header-title">منصة مستر أحمد السيد انجليزي</h1>
+    <div class="header-sub">مساحة اليوم</div>
+  </header>
+  <main class="daily-life-page">
+    <a class="daily-life-back" href="index.html">→ العودة إلى الصفحة الرئيسية</a>
+    <article class="daily-life-panel" id="dailyLifePanel" aria-live="polite">
+      <h3 id="dailyLifePanelTitle">جارٍ تحميل محتوى اليوم...</h3>
+      <div id="dailyLifePanelContent"></div>
+    </article>
+    <div class="daily-life-date" id="dailyLifeDate"></div>
+  </main>
+  <footer style="text-align:center;padding:20px;color:var(--text-muted);font-size:12px">منصة مستر أحمد السيد انجليزي © جميع الحقوق محفوظة</footer>
+  <script src="daily-life.js?v=page-1" defer></script>
+</body>
+</html>
