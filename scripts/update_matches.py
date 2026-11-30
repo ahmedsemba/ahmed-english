@@ -607,7 +607,7 @@ def attach_yallakora_channels(session, matches, match_date):
                 arabic_home, arabic_away = row["home_team"], row["away_team"]
             else:
                 arabic_home, arabic_away = row["away_team"], row["home_team"]
-            if re.search(r"[\\u0600-\\u06ff]", arabic_home) and re.search(r"[\\u0600-\\u06ff]", arabic_away):
+            if re.search(r"[\u0600-\u06ff]", arabic_home) and re.search(r"[\u0600-\u06ff]", arabic_away):
                 match["home_team"] = arabic_home
                 match["away_team"] = arabic_away
             match["channel"] = row["channel"]
