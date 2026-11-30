@@ -939,7 +939,7 @@ def main():
 
     payload = {
         "source": previous_payload.get("source") if suspiciously_small else
-                  "YallaKora fixtures, Arabic team names and Egypt-facing channels; ESPN scores when exactly matched",
+                  "ESPN primary scores and match status; YallaKora Arabic team names and Egypt-facing channels",
         "source_url": previous_payload.get("source_url") if suspiciously_small else
                       "https://www.yallakora.com/matches-center",
         "date": now.strftime("%Y-%m-%d"),
