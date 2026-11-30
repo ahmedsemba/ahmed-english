@@ -38,4 +38,6 @@ jobs:
             exit 0
           fi
           git commit -m "Refresh Youm7 breaking news"
-          git push
+          # Another data workflow may publish to main at the same time.
+          git pull --rebase origin main
+          git push origin HEAD:main
