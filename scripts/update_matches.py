@@ -668,7 +668,9 @@ def refresh_yallakora_match_details(session, matches, now):
         url = str(match.get("url") or "")
         if not url.startswith("https://www.yallakora.com/") or "/match/" not in url:
             continue
-        if str(match.get("status") or "") in ("انتهت", "ألغيت", "تأجلت"):
+        status_now = str(match.get("status") or "")
+        is_u17 = "تحت 17" in str(match.get("competition") or "")
+        if status_now in ("ألغيت", "تأجلت") or (status_now == "انتهت" and (match.get("score_detail") or not is_u17)):
             continue
         try:
             kickoff = datetime.strptime(str(match.get("time") or ""), "%H:%M").time()
