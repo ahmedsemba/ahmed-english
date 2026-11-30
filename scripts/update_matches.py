@@ -22,7 +22,7 @@ BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
 
 # Only competitions requested for the platform.
 LEAGUES = [
-    "egy.1", "eng.1", "esp.1", "fra.1", "uefa.europa",
+    "egy.1", "eng.1", "esp.1", "fra.1", "ita.1", "tur.1", "uefa.europa",
     "caf.nations", "uefa.euro", "fifa.world", "fifa.world.u20", "caf.confed",
 ]
 LEAGUE_NAMES = {
@@ -31,6 +31,8 @@ LEAGUE_NAMES = {
     "eng.1": "الدوري الإنجليزي",
     "esp.1": "الدوري الإسباني",
     "fra.1": "الدوري الفرنسي",
+    "ita.1": "الدوري الإيطالي",
+    "tur.1": "الدوري التركي",
     "uefa.europa": "الدوري الأوروبي",
     "fifa.world.u20": "كأس العالم للشباب تحت 20 سنة",
     "caf.nations": "كأس الأمم الأفريقية",
@@ -887,9 +889,13 @@ def main():
         )
         matches = previous_matches
         successful_sources = previous_payload.get("coverage", successful_sources)
-        preserved_updated_at = previous_payload.get("updated_at")
-    else:
-        preserved_updated_at = None
+        # A retained fixture list must not retain an unverified LIVE label.
+        # The detail-page refresh below can positively confirm the current state.
+        for match in matches:
+            if match.get("status") == "مباشر":
+                match["status"] = "الحالة غير مؤكدة"
+                match["status_note"] = "تعذر تأكيد الحالة من قائمة المباريات الحالية"
+    # Always stamp the actual scrape time, including fallback runs.
 
     # Recheck started/finished YallaKora fixtures on every scheduled cycle.
     refresh_yallakora_match_details(session, matches, now)
@@ -900,7 +906,7 @@ def main():
         "source_url": previous_payload.get("source_url") if suspiciously_small else
                       "https://www.yallakora.com/matches-center",
         "date": now.strftime("%Y-%m-%d"),
-        "updated_at": preserved_updated_at or datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "count": len(matches),
         "coverage": successful_sources,
         "matches": matches,
