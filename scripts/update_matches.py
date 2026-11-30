@@ -679,7 +679,17 @@ def refresh_yallakora_match_details(session, matches, now):
             continue
         status_now = str(match.get("status") or "")
         is_u17 = "تحت 17" in str(match.get("competition") or "")
-        if status_now in ("ألغيت", "تأجلت") or (status_now == "انتهت" and (match.get("score_detail") or not is_u17)):
+        if status_now in ("ألغيت", "تأجلت"):
+            continue
+        has_valid_score = (
+            match.get("home_score") is not None
+            and match.get("away_score") is not None
+            and str(match.get("home_score")).isdigit()
+            and str(match.get("away_score")).isdigit()
+        )
+        # Revisit a finished fixture when either score is missing; keep checking
+        # U17 finishes for penalty details as before.
+        if status_now == "انتهت" and has_valid_score and (match.get("score_detail") or not is_u17):
             continue
         try:
             kickoff = datetime.strptime(str(match.get("time") or ""), "%H:%M").time()
