@@ -2,6 +2,7 @@
 'use strict';
 const API='https://api.alquran.cloud/v1';
 const IMAGE_API='https://api.islamic.app/v1/mushaf/page/';
+const FALLBACK='https://raw.githubusercontent.com/quran-ws/quran-svg/main/mushafs/hafs/kfqc/svg/';
 const pageEl=document.getElementById('quranPage');
 if(!pageEl)return;
 const pageInput=document.getElementById('pageInput');
@@ -13,10 +14,10 @@ const prev=document.getElementById('prevPage');
 const next=document.getElementById('nextPage');
 const swipeArea=document.getElementById('quranSwipeArea');
 const zoomLevel=document.getElementById('zoomLevel');
-let currentPage=1,zoom=100,loading=false;
+let currentPage=1,zoom=100,loading=false,loadToken=0;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function api(path){
- const response=await fetch(API+path,{cache:'force-cache'});
+ const response=await fetch(API+path,{cache:'no-store'});
  if(!response.ok)throw new Error('تعذر تحميل فهرس المصحف');
  const json=await response.json();
  if(json.code!==200)throw new Error(json.status||'تعذر تحميل البيانات');
@@ -35,30 +36,40 @@ function setZoom(value){
  pageEl.style.width=zoom+'%';
  zoomLevel.textContent=zoom+'%';
 }
+function pageImageUrl(page){return IMAGE_API+page+'.svg?font=uthmani&theme=light&width=1200';}
 async function showPage(number,save=true){
  const target=Math.max(1,Math.min(604,Number(number)||1));
  if(loading)return;
  loading=true;
+ const token=++loadToken;
  statusEl.textContent='جارٍ تحميل صفحة المصحف '+target+'...';
  pageEl.innerHTML='<div class="quran-loading">جارٍ تحميل الصفحة...</div>';
- try{
-  const img=document.createElement('img');
-  img.alt='صفحة المصحف الشريف رقم '+target;
-  img.decoding='async';
-  img.draggable=false;
-  img.src=IMAGE_API+target+'.svg?font=uthmani&theme=light&width=1200';
-  img.onerror=()=>{if(!img.isConnected)return;pageEl.innerHTML='<div class="quran-loading">تعذر تحميل صورة الصفحة. تأكد من اتصال الإنترنت ثم حاول مرة أخرى.</div>';statusEl.textContent='تعذر تحميل صفحة المصحف';};
-  img.onload=()=>{statusEl.textContent='مصحف المدينة المنورة · الرسم العثماني · صفحة '+target;};
-  pageEl.style.width='100%';
-  pageEl.appendChild(img);
-  currentPage=target;
-  setZoom(100);
-  updateControls();
-  if(save){try{localStorage.setItem('ahmedQuranLastPage',String(currentPage));}catch(_){}}
- }catch(error){
-  pageEl.innerHTML='<div class="quran-loading">تعذر تحميل الصفحة. تأكد من اتصال الإنترنت ثم أعد المحاولة.</div>';
-  statusEl.textContent=error.message||'حدث خطأ أثناء التحميل';
- }finally{loading=false;}
+ const img=document.createElement('img');
+ img.alt='صفحة المصحف الشريف رقم '+target;
+ img.decoding='async';
+ img.draggable=false;
+ img.onload=()=>{
+  if(token!==loadToken)return;
+  pageEl.replaceChildren(img);
+  statusEl.textContent='مصحف المدينة المنورة · الرسم العثماني · صفحة '+target;
+  loading=false;
+ };
+ img.onerror=()=>{
+  if(token!==loadToken)return;
+  if(img.dataset.fallback!=='used'){
+   img.dataset.fallback='used';
+   img.src=FALLBACK+String(target).padStart(3,'0')+'.svg';
+   return;
+  }
+  pageEl.innerHTML='<div class="quran-loading">تعذر تحميل صورة الصفحة من المصدرين. تأكد من اتصال الإنترنت ثم حاول مرة أخرى.</div>';
+  statusEl.textContent='تعذر تحميل صفحة المصحف';
+  loading=false;
+ };
+ img.src=pageImageUrl(target);
+ currentPage=target;
+ setZoom(100);
+ updateControls();
+ if(save){try{localStorage.setItem('ahmedQuranLastPage',String(currentPage));}catch(_){}}
 }
 async function loadIndexes(){
  try{
