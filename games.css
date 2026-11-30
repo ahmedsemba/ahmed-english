@@ -29,3 +29,9 @@
 .connect-cell:disabled{cursor:default;opacity:1}
 .game-hint,.games-note{text-align:center;color:var(--text-muted);font-size:12px;line-height:1.8;margin:13px 0 0}
 @media(max-width:600px){.games-container{padding:14px 10px 30px}.games-hero h1{font-size:21px}.play-panel{padding:10px}.xo-board{gap:7px;width:min(88vw,360px)}.xo-cell{border-radius:12px}.connect-board{gap:5px;padding:7px;border-width:3px}.score-strip{font-size:11px}}
+
+/* Player-vs-computer controls */
+.game-options{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.game-select{width:auto;max-width:190px;margin:0;padding:8px 10px;border:1px solid var(--border-color);border-radius:9px;background:var(--bg-surface-alt);color:var(--text-main);font:inherit;font-size:12px}
+.game-select:disabled{opacity:.45}
+@media(max-width:600px){.game-options{width:100%}.game-select{flex:1;min-width:115px}.game-toolbar>.action-btn{margin-inline-start:auto}}
