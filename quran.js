@@ -5,7 +5,6 @@ const RAW='https://raw.githubusercontent.com/quran-ws/quran-svg/main/mushafs/haf
 const CDN='https://cdn.quran.ws/svg/pages/v1.1.1/hafs-kfqc/';
 const pageEl=document.getElementById('quranPage');
 if(!pageEl)return;
-const pageInput=document.getElementById('pageInput');
 const surahSelect=document.getElementById('surahSelect');
 const juzSelect=document.getElementById('juzSelect');
 const statusEl=document.getElementById('quranStatus');
@@ -23,7 +22,6 @@ async function api(path){
  return data.data;
 }
 function controls(){
- pageInput.value=currentPage;
  indicator.textContent='صفحة '+currentPage+' من 604';
  prev.disabled=currentPage===1;
  next.disabled=currentPage===604;
@@ -76,8 +74,6 @@ async function loadIndexes(){
   statusEl.textContent='تعذر تحميل فهرس السور والأجزاء؛ يمكنك استخدام رقم الصفحة.';
  }
 }
-document.getElementById('goPage').addEventListener('click',()=>showPage(pageInput.value));
-pageInput.addEventListener('keydown',e=>{if(e.key==='Enter')showPage(pageInput.value);});
 surahSelect.addEventListener('change',async()=>{
  if(!surahSelect.value)return;
  statusEl.textContent='جارٍ الانتقال إلى السورة...';
