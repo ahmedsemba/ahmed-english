@@ -45,6 +45,15 @@
   const fmt = value => Number(value).toLocaleString('ar-EG', {
     minimumFractionDigits: 2, maximumFractionDigits: 2
   });
+  const formatPrayerTime = value => {
+    const match = String(value || '').match(/^(\\d{1,2}):(\\d{2})/);
+    if (!match) return String(value || '—');
+    const hour = Number(match[1]);
+    const minute = match[2];
+    const period = hour >= 12 ? 'م' : 'ص';
+    const hour12 = hour % 12 || 12;
+    return hour12 + ':' + minute + ' ' + period;
+  };
   const stamp = value => {
     if (!value) return new Date().toLocaleString('ar-EG');
     return new Date(value).toLocaleString('ar-EG', { dateStyle:'medium', timeStyle:'short' });
@@ -150,7 +159,7 @@
           (city[0] === selected[0] ? ' selected' : '') + '>' + esc(city[1]) + '</option>').join('') +
         '</select><div class="daily-service-grid">' +
         times.map(time => '<div class="daily-service-stat"><strong>' + time[0] +
-          '</strong><span>' + esc(String(time[1] || '').slice(0,5)) + '</span></div>').join('') +
+          '</strong><span>' + esc(formatPrayerTime(time[1])) + '</span></div>').join('') +
         '</div><p class="daily-service-source">التاريخ: ' + esc(data.date?.readable || '') +
         ' · طريقة الحساب: الهيئة المصرية العامة للمساحة.</p>';
       document.getElementById('prayerCitySelect').addEventListener('change', event => {
