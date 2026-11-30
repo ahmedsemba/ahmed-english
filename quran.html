@@ -8,13 +8,13 @@
 <script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light');})();</script>
 </head>
 <body data-page="quran">
-<div class="site-top-bar"><a href="index.html" class="top-back-btn">← العودة للرئيسية</a><span class="top-page-badge">📖 القرآن الكريم</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
+<div class="site-top-bar"><a href="index.html" class="top-back-btn">← العودة للرئيسية</a><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
 <main class="container quran-container">
 <section class="quran-tools" aria-label="البحث والتنقل">
 <select id="surahSelect" aria-label="انتقل إلى سورة"><option value="">انتقل إلى سورة</option></select>
 <select id="juzSelect" aria-label="انتقل إلى جزء"><option value="">انتقل إلى جزء</option></select>
 </section>
-<div class="quran-reader-status" id="quranStatus" role="status" aria-live="polite" hidden></div>
+
 <section class="quran-page-shell" id="quranSwipeArea" aria-label="صفحة المصحف">
 <div class="quran-page" id="quranPage"><div class="quran-loading">بسم الله الرحمن الرحيم</div></div>
 </section>
@@ -23,7 +23,7 @@
 <strong id="pageIndicator">صفحة 1 من 604</strong>
 <button id="nextPage" type="button">الصفحة التالية ←</button>
 </nav>
-<p class="quran-footnote">صفحات مصحف المدينة بالرسم العثماني والتشكيل الكامل؛ يلزم الاتصال بالإنترنت لعرض الصفحات.</p>
+
 </main>
-<script type="module" src="platform.js"></script><script src="quran.js?v=inline-svg-2" defer></script>
+<script type="module" src="platform.js"></script><script src="quran.js?v=direct-page-image-1" defer></script>
 </body></html>
