@@ -26,14 +26,6 @@ function controls(){
  prev.disabled=currentPage===1;
  next.disabled=currentPage===604;
 }
-async function getSvg(url){
- const res=await fetch(url,{cache:'force-cache',mode:'cors'});
- if(!res.ok)throw new Error('HTTP '+res.status);
- let svgText=await res.text();
- svgText=svgText.replace(/^\s*<\?xml[^?]*\?>\s*/i,'');
- if(!/<svg[\s>]/i.test(svgText))throw new Error('ملف الصفحة غير صالح');
- return svgText;
-}
 async function showPage(value,save=true){
  const page=Math.max(1,Math.min(604,parseInt(value,10)||1));
  const token=++requestNo;
