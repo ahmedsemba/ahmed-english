@@ -203,30 +203,26 @@ const recipeDetails=[
 const panelTitle=document.getElementById('dailyLifePanelTitle');
 const panelContent=document.getElementById('dailyLifePanelContent');
 const panel=document.getElementById('dailyLifePanel');
-const tabs=[...document.querySelectorAll('[data-daily-tab]')];
 const today=new Date(),yearStart=new Date(today.getFullYear(),0,0),dayIndex=(Math.floor((today-yearStart)/86400000)-1)%31;
 const dailyDate=document.getElementById('dailyLifeDate');
 if(dailyDate)dailyDate.textContent='محتوى يوم '+today.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
 function renderTab(name){
- tabs.forEach(t=>{const active=t.dataset.dailyTab===name;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;});
+ if(!panel||!panelTitle||!panelContent)return;
  panel.hidden=false;
  const idx=dayIndex;
  if(name==='medical'){
   panelTitle.textContent='🩺 معلومة طبية اليوم';
   panelContent.innerHTML='<p>'+medical[idx]+'</p><p>'+medicalDetails[idx]+'</p><p class="daily-disclaimer">تنبيه: هذه معلومات توعوية عامة وليست تشخيصًا أو بديلًا عن استشارة الطبيب. تختلف النصيحة المناسبة حسب العمر والحالة الصحية.</p>';
-  panel.setAttribute('aria-labelledby','medicalTab');
  }else if(name==='advice'){
   panelTitle.textContent='🌱 نصيحة اليوم';
   panelContent.innerHTML='<p>'+advice[idx]+'</p><p>'+adviceDetails[idx]+'</p><p class="daily-disclaimer">إذا كان الضغط النفسي مستمرًا أو يؤثر في حياتك اليومية، فالتحدث مع شخص موثوق أو مختص يمكن أن يساعد.</p>';
-  panel.setAttribute('aria-labelledby','adviceTab');
- }else{
+ }else if(name==='recipe'){
   const recipe=recipes[idx],detail=recipeDetails[idx];
   panelTitle.textContent='🍲 طبخة مصرية اليوم: '+recipe[0];
   panelContent.innerHTML='<p>'+recipe[1]+'</p><h4>المكونات</h4><ul>'+detail.ingredients.map(x=>'<li>'+x+'</li>').join('')+'</ul><h4>طريقة التحضير خطوة بخطوة</h4><ol>'+detail.steps.map(x=>'<li>'+x+'</li>').join('')+'</ol><p><strong>نصيحة للمطبخ:</strong> '+detail.tip+'</p><p class="daily-disclaimer">المقادير تقريبية ويمكن تعديلها حسب عدد الأفراد والذوق. راعِ النظافة وسلامة حفظ الطعام، وتأكد من نضج اللحوم والدواجن والأسماك جيدًا.</p>';
-  panel.setAttribute('aria-labelledby','recipeTab');
  }
 }
-tabs.forEach(tab=>tab.addEventListener('click',()=>renderTab(tab.dataset.dailyTab)));
-tabs.forEach(tab=>tab.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const i=tabs.indexOf(tab),next=tabs[(i+(e.key==='ArrowLeft'?1:tabs.length-1))%tabs.length];next.focus();next.click();}}));
+const selectedTab=new URLSearchParams(window.location.search).get('tab')||'medical';
+renderTab(['medical','advice','recipe'].includes(selectedTab)?selectedTab:'medical');
 
 })();
