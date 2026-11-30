@@ -13,7 +13,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: refresh-news-feed
+  group: refresh-platform-data
   cancel-in-progress: false
 jobs:
   refresh-news:
