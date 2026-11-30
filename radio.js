@@ -12,11 +12,36 @@
 
   audio.volume = Number(volume.value) / 100;
 
+  // Android/Chrome lock-screen media controls (where supported).
+  const mediaSession = ("mediaSession" in navigator) ? navigator.mediaSession : null;
+  if (mediaSession) {
+    try {
+      if ("MediaMetadata" in window) {
+        mediaSession.metadata = new MediaMetadata({
+          title: "إذاعة القرآن الكريم من القاهرة",
+          artist: "البث الإذاعي المباشر",
+          album: "منصة مستر أحمد السيد"
+        });
+      }
+      mediaSession.setActionHandler("play", () => {
+        if (audio.paused) startRadio();
+      });
+      mediaSession.setActionHandler("pause", () => audio.pause());
+      mediaSession.setActionHandler("stop", () => stopRadio());
+    } catch (_) { /* Some browsers expose only part of Media Session. */ }
+  }
+
+  function updateMediaPlaybackState(state) {
+    if (!mediaSession) return;
+    try { mediaSession.playbackState = state; } catch (_) {}
+  }
+
   function setStatus(message) { status.textContent = message; }
   function setPlaying(playing) {
     playIcon.textContent = playing ? "Ⅱ" : "▶";
     playText.textContent = playing ? "إيقاف الإذاعة" : "تشغيل الإذاعة";
     playBtn.setAttribute("aria-label", playing ? "إيقاف الإذاعة" : "تشغيل الإذاعة");
+    updateMediaPlaybackState(playing ? "playing" : (started ? "paused" : "none"));
   }
   function clearHls() {
     if (hls) { hls.destroy(); hls = null; }
@@ -71,6 +96,7 @@
     audio.removeAttribute("src");
     audio.load();
     started = false;
+    updateMediaPlaybackState("none");
     setPlaying(false);
     setStatus("تم إيقاف الإذاعة");
   }
@@ -85,5 +111,6 @@
   });
   audio.addEventListener("playing", () => { setPlaying(true); setStatus("إذاعة القرآن الكريم تعمل الآن"); });
   audio.addEventListener("pause", () => { if (started) setPlaying(false); });
+  audio.addEventListener("play", () => updateMediaPlaybackState("playing"));
   audio.addEventListener("error", () => { if (started) setStatus("حدثت مشكلة في استقبال البث. حاول إعادة التشغيل."); });
 })();
