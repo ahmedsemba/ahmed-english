@@ -891,6 +891,9 @@ def main():
     else:
         preserved_updated_at = None
 
+    # Recheck started/finished YallaKora fixtures on every scheduled cycle.
+    refresh_yallakora_match_details(session, matches, now)
+
     payload = {
         "source": previous_payload.get("source") if suspiciously_small else
                   "YallaKora fixtures, Arabic team names and Egypt-facing channels; ESPN scores when exactly matched",
