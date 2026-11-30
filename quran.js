@@ -39,30 +39,30 @@ async function showPage(value,save=true){
  const token=++requestNo;
  currentPage=page;
  controls();
- statusEl.textContent='جارٍ تحميل صفحة '+page+'...';
+ statusEl.textContent='';
  pageEl.innerHTML='<div class="quran-loading">جارٍ تحميل الصفحة...</div>';
- const file=String(page).padStart(3,'0')+'.svg';
- try{
-  let svgText;
-  try{svgText=await getSvg(RAW+file);}
-  catch(_){svgText=await getSvg(CDN+file);}
+ const img=document.createElement('img');
+ img.alt='صفحة المصحف الشريف رقم '+page;
+ img.decoding='async';
+ img.loading='eager';
+ let triedFallback=false;
+ img.onload=()=>{
   if(token!==requestNo)return;
-  pageEl.innerHTML=svgText;
-  const svg=pageEl.querySelector('svg');
-  if(!svg)throw new Error('لم يتم العثور على رسم الصفحة');
-  svg.removeAttribute('width');
-  svg.removeAttribute('height');
-  svg.setAttribute('preserveAspectRatio','xMidYMid meet');
-  svg.style.cssText='display:block;width:100%;height:auto;max-width:100%;';
-  const groups=svg.querySelectorAll('#content,#ayah_markers');
-  groups.forEach(g=>g.style.pointerEvents='none');
-  statusEl.textContent='مصحف المدينة · حفص عن عاصم · صفحة '+page;
+  pageEl.replaceChildren(img);
+  statusEl.textContent='';
   if(save){try{localStorage.setItem('ahmedQuranLastPage',String(page));}catch(_){}}
- }catch(err){
+ };
+ img.onerror=()=>{
   if(token!==requestNo)return;
-  pageEl.innerHTML='<div class="quran-loading">لم يتم تحميل صورة المصحف. حاول مرة أخرى.</div>';
-  statusEl.textContent='تعذر تحميل الصفحة: '+esc(err.message);
- }
+  if(!triedFallback){
+   triedFallback=true;
+   img.src=CDN+page+'.svg';
+  }else{
+   pageEl.innerHTML='<div class="quran-loading">تعذر تحميل صورة صفحة المصحف. تحقق من اتصال الإنترنت.</div>';
+   statusEl.textContent='';
+  }
+ };
+ img.src=RAW+page+'.svg';
 }
 async function loadIndexes(){
  try{
@@ -71,7 +71,7 @@ async function loadIndexes(){
   juzSelect.innerHTML='<option value="">انتقل إلى جزء</option>'+Array.from({length:30},(_,i)=>'<option value="'+(i+1)+'">الجزء '+(i+1)+'</option>').join('');
  }catch(_){
   surahSelect.innerHTML='<option value="">تعذر تحميل السور</option>';
-  statusEl.textContent='تعذر تحميل فهرس السور والأجزاء؛ يمكنك استخدام رقم الصفحة.';
+  statusEl.textContent='تعذر تحميل فهرس السور والأجزاء.';
  }
 }
 surahSelect.addEventListener('change',async()=>{
