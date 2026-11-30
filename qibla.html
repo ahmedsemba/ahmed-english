@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اتجاه القبلة | منصة مستر أحمد السيد</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png">
+<meta name="theme-color" content="#102a43">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="qibla.css">
+<script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light');})();</script>
+</head>
+<body data-page="qibla">
+<div class="site-top-bar">
+  <a href="index.html" class="top-back-btn">← العودة للرئيسية</a>
+  <span class="top-page-badge">🧭 اتجاه القبلة</span>
+  <div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div>
+</div>
+<main class="container qibla-page">
+  <section class="qibla-panel">
+    <div class="qibla-heading">
+      <span class="qibla-eyebrow">QIBLA COMPASS</span>
+      <h1>🕋 اتجاه القبلة</h1>
+      <p>اسمح بالوصول إلى موقعك وحساسات الهاتف لتحديد اتجاه القبلة بالبوصلة.</p>
+    </div>
+    <div class="qibla-compass-wrap">
+      <div class="qibla-north-indicator">▲</div>
+      <div class="qibla-compass" id="qiblaCompass" aria-label="بوصلة اتجاه القبلة">
+        <div class="qibla-cardinal qibla-n">شمال</div>
+        <div class="qibla-cardinal qibla-e">شرق</div>
+        <div class="qibla-cardinal qibla-s">جنوب</div>
+        <div class="qibla-cardinal qibla-w">غرب</div>
+        <div class="qibla-ticks"></div>
+        <div class="qibla-marker" id="qiblaMarker"><span>🕋</span></div>
+        <div class="qibla-center"><span>🧭</span></div>
+      </div>
+    </div>
+    <div class="qibla-status" id="qiblaStatus" aria-live="polite">اضغط على الزر لتحديد موقعك وتشغيل البوصلة.</div>
+    <div class="qibla-data">
+      <div><span>اتجاه القبلة من الشمال</span><strong id="qiblaBearing">--°</strong></div>
+      <div><span>اتجاه الهاتف</span><strong id="phoneHeading">--°</strong></div>
+    </div>
+    <button type="button" class="qibla-start-btn" id="startQibla">📍 تحديد موقعي وتشغيل البوصلة</button>
+    <p class="qibla-help">لأفضل دقة: أمسك الهاتف أفقيًا وبعيدًا عن المعادن والأجهزة المغناطيسية، وحرّكه ببطء على شكل رقم 8 إذا كانت القراءة غير مستقرة.</p>
+    <p class="qibla-location" id="qiblaLocation"></p>
+  </section>
+</main>
+<script type="module" src="platform.js"></script>
+<script src="qibla.js?v=1" defer></script>
+</body>
+</html>
