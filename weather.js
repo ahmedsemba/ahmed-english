@@ -59,6 +59,7 @@ async function loadWeather(index){
  }
 }
 select.addEventListener('change',()=>{const index=Number(select.value);if(select.value!=='')loadWeather(index);else result.innerHTML='<div class="weather-empty">اختر المحافظة لعرض حالة الطقس.</div>';});
+setInterval(()=>{if(activeIndex>=0)loadWeather(activeIndex);},30*60*1000);
 const saved=localStorage.getItem('weatherGovernorate');
 if(saved!==null&&places[Number(saved)]){
  select.value=saved;
