@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>السبحة الإلكترونية | منصة مستر أحمد السيد</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png"><meta name="theme-color" content="#102a43">
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="tasbeeh.css">
+<script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light');})();</script>
+</head>
+<body data-page="tasbeeh">
+<div class="site-top-bar"><a href="index.html" class="top-back-btn">← العودة للرئيسية</a><span class="top-page-badge">📿 السبحة الإلكترونية</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
+<main class="container tasbeeh-container">
+<header class="tasbeeh-hero"><div class="tasbeeh-icon">📿</div><h1>السبحة الإلكترونية</h1><p>اختر الذكر وابدأ التسبيح</p></header>
+<section class="tasbeeh-card">
+<label class="tasbeeh-label" for="dhikrSelect">اختر الذكر</label>
+<select id="dhikrSelect">
+<option value="0">سبحان الله وبحمده</option>
+<option value="1">اللهم صل وسلم وبارك على سيدنا محمد وآله وصحبه أجمعين</option>
+<option value="2">أستغفر الله</option>
+<option value="3">الحمد لله</option>
+<option value="4">سبحان الله وبحمده سبحان الله العظيم</option>
+<option value="5">لا حول ولا قوة إلا بالله</option>
+</select>
+<div class="tasbeeh-current" id="currentDhikr">سبحان الله وبحمده</div>
+<div class="tasbeeh-count-wrap"><div class="tasbeeh-count" id="tasbeehCount" aria-live="polite">0</div><div class="tasbeeh-count-caption">عدد مرات الذكر</div></div>
+<button type="button" id="countBtn" class="tasbeeh-count-btn">سَبِّحْ <span>＋</span></button>
+<div class="tasbeeh-actions"><button type="button" id="resetBtn" class="tasbeeh-reset-btn">إعادة العداد</button><span id="remainingCount" class="tasbeeh-remaining">متبقي 100,000</span></div>
+<p class="tasbeeh-note">العداد محفوظ على هذا الجهاز، ويمكنك إكماله عند العودة.</p>
+</section>
+</main>
+<script type="module" src="platform.js"></script><script src="tasbeeh.js" defer></script>
+</body></html>
