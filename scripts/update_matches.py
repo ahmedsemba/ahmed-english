@@ -938,7 +938,7 @@ def main():
         # A retained fixture list must not retain an unverified LIVE label.
         # The detail-page refresh below can positively confirm the current state.
         for match in matches:
-            if match.get("status") == "مباشر":
+            if match.get("status") == "مباشر" and match.get("score_source") != "ESPN":
                 match["status"] = "الحالة غير مؤكدة"
                 match["status_note"] = "تعذر تأكيد الحالة من قائمة المباريات الحالية"
     # Always stamp the actual scrape time, including fallback runs.
