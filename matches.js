@@ -51,7 +51,7 @@ function render(){
   for(const m of matches){
    const homeLogo=safeUrl(m.home_logo),awayLogo=safeUrl(m.away_logo);
    const hasScore=(isLive(m)||isFinished(m))&&m.home_score!==null&&m.away_score!==null&&m.home_score!==''&&m.away_score!=='';
-   const center=hasScore?'<div class="match-score">'+esc(m.home_score)+' - '+esc(m.away_score)+'</div>':'<div class="match-time">'+esc(m.time||'--:--')+'</div>';
+   const center=hasScore?'<div class="match-score">'+esc(m.home_score)+' - '+esc(m.away_score)+'</div>'+(m.score_detail?'<small class="match-score-detail">'+esc(m.score_detail)+'</small>':''):'<div class="match-time">'+esc(m.time||'--:--')+'</div>';
    const statusClass=isLive(m)?'live':isFinished(m)?'finished':'';
    const rawChannel=String(m.channel||'').trim();
    const channel=m.channel_source==='YallaKora'&&rawChannel?rawChannel:'لم تُحدد بعد';
