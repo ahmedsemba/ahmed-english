@@ -3,17 +3,15 @@
 .daily-life-heading>span{font-size:23px}
 .daily-life-heading h2{font-size:17px;margin:0;color:var(--text-main)}
 .daily-life-heading p{font-size:10px;margin:1px 0 0;color:var(--text-muted)}
-.daily-life-date{text-align:left;font-size:9px;color:var(--text-muted);margin-top:8px}
-.daily-life-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.daily-life-tab{min-width:0;min-height:54px;display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-surface-alt);color:var(--text-main);font:inherit;font-size:12px;font-weight:800;text-align:right;line-height:1.45;cursor:pointer}
-.daily-life-tab span{font-size:19px;flex:0 0 23px;text-align:center}
-.daily-life-tab:hover{border-color:var(--accent-teal);background:var(--bg-card-hover);transform:translateY(-1px)}
-.daily-life-tab[aria-selected="true"]{border-color:var(--accent-teal);background:var(--bg-card-hover);color:var(--text-main);box-shadow:inset 0 0 0 1px var(--accent-teal)}
-.daily-life-panel{margin-top:10px;padding:15px;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-surface-alt);color:var(--text-main);min-height:110px}
-.daily-life-panel[hidden]{display:none!important}
-.daily-life-panel h3{font-size:16px;color:var(--accent-teal-light);margin:0 0 9px}
-.daily-life-panel p{font-size:13px;line-height:2;margin:7px 0;white-space:pre-line}
-.daily-life-panel h4{font-size:13px;margin:12px 0 4px;color:var(--accent-teal-light)}
-.daily-life-panel ul,.daily-life-panel ol{margin:4px 0;padding-right:21px;font-size:13px;line-height:2}
-.daily-life-panel .daily-disclaimer{font-size:10px;color:var(--text-muted);border-top:1px solid var(--border-color);padding-top:8px;margin-top:12px}
-@media(max-width:600px){.daily-life-section{margin-top:14px}.daily-life-tabs{gap:7px}.daily-life-tab{font-size:11px;padding:9px 7px}.daily-life-tab span{font-size:18px}.daily-life-panel{padding:12px}.daily-life-panel p,.daily-life-panel ul,.daily-life-panel ol{font-size:12px}}
+.daily-life-links{margin-top:8px}
+.daily-life-page{max-width:850px;margin:24px auto;padding:0 14px}
+.daily-life-page .daily-life-panel{display:block;margin-top:14px;padding:18px;border:1px solid var(--border-color);border-radius:14px;background:var(--bg-surface);color:var(--text-main);min-height:140px}
+.daily-life-page .daily-life-panel[hidden]{display:none!important}
+.daily-life-page .daily-life-panel h3{font-size:19px;color:var(--accent-teal-light);margin:0 0 12px}
+.daily-life-page .daily-life-panel p{font-size:15px;line-height:2;margin:9px 0;white-space:pre-line}
+.daily-life-page .daily-life-panel h4{font-size:15px;margin:16px 0 6px;color:var(--accent-teal-light)}
+.daily-life-page .daily-life-panel ul,.daily-life-page .daily-life-panel ol{margin:5px 0;padding-right:23px;font-size:14px;line-height:2}
+.daily-life-page .daily-life-panel .daily-disclaimer{font-size:11px;color:var(--text-muted);border-top:1px solid var(--border-color);padding-top:10px;margin-top:15px}
+.daily-life-back{display:inline-flex;align-items:center;gap:7px;margin:14px 0 0;color:var(--text-main);text-decoration:none;font-weight:800}
+.daily-life-date{text-align:left;font-size:10px;color:var(--text-muted);margin-top:10px}
+@media(max-width:600px){.daily-life-page{margin:16px auto}.daily-life-page .daily-life-panel{padding:13px}.daily-life-page .daily-life-panel p,.daily-life-page .daily-life-panel ul,.daily-life-page .daily-life-panel ol{font-size:13px}}
