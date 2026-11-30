@@ -38,6 +38,13 @@ export default {
     if (request.method !== "POST") return json({ ok: false, error: "Method not allowed" }, 405, origin);
     if (!env.GITHUB_TOKEN) return json({ ok: false, error: "Worker secret GITHUB_TOKEN is missing" }, 500, origin);
 
+    // Short per-IP cooldown prevents repeated taps from queueing many Actions runs.
+    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+    const cooldownKey = new Request("https://matches-refresh-cooldown.invalid/" + encodeURIComponent(ip));
+    const cached = await caches.default.match(cooldownKey);
+    if (cached) return json({ ok: false, error: "انتظر دقيقة قبل طلب تحديث آخر." }, 429, origin);
+    await caches.default.put(cooldownKey, new Response("1", { headers: { "Cache-Control": "max-age=60" } }));
+
     try {
       const response = await fetch(
         `https://api.github.com/repos/${OWNER}/${REPO}/actions/workflows/${WORKFLOW}/dispatches`,
