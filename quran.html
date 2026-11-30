@@ -12,12 +12,11 @@
 <main class="container quran-container">
 <header class="quran-hero"><h1>القرآن الكريم</h1><p>مصحف المدينة المنورة · رواية حفص عن عاصم</p></header>
 <section class="quran-tools" aria-label="البحث والتنقل">
-<div class="quran-jump-row"><label for="pageInput">رقم الصفحة</label><div class="quran-page-input"><input id="pageInput" type="number" min="1" max="604" inputmode="numeric" placeholder="1"><button id="goPage" type="button">اذهب</button></div></div>
-<div class="quran-jump-row"><label for="surahSelect">السورة</label><select id="surahSelect"><option value="">جارٍ تحميل السور...</option></select></div>
-<div class="quran-jump-row"><label for="juzSelect">الجزء</label><select id="juzSelect"><option value="">اختر الجزء</option></select></div>
+<div class="quran-page-input"><input id="pageInput" type="number" min="1" max="604" inputmode="numeric" placeholder="رقم الصفحة" aria-label="رقم الصفحة"><button id="goPage" type="button">اذهب</button></div>
+<select id="surahSelect" aria-label="انتقل إلى سورة"><option value="">انتقل إلى سورة</option></select>
+<select id="juzSelect" aria-label="انتقل إلى جزء"><option value="">انتقل إلى جزء</option></select>
 </section>
 <div class="quran-reader-status" id="quranStatus" role="status" aria-live="polite">جارٍ تحميل المصحف...</div>
-<div class="quran-zoom-tools" aria-label="تكبير صفحة المصحف"><button id="zoomOut" type="button" aria-label="تصغير">−</button><span id="zoomLevel">100%</span><button id="zoomIn" type="button" aria-label="تكبير">+</button><button id="zoomReset" type="button">ملاءمة الشاشة</button></div>
 <section class="quran-page-shell" id="quranSwipeArea" aria-label="صفحة المصحف">
 <div class="quran-page" id="quranPage"><div class="quran-loading">بسم الله الرحمن الرحيم</div></div>
 </section>
@@ -28,5 +27,5 @@
 </nav>
 <p class="quran-footnote">صفحات مصحف المدينة بالرسم العثماني والتشكيل الكامل؛ يلزم الاتصال بالإنترنت لعرض الصفحات.</p>
 </main>
-<script type="module" src="platform.js"></script><script src="quran.js?v=929368f" defer></script>
+<script type="module" src="platform.js"></script><script src="quran.js?v=inline-svg-2" defer></script>
 </body></html>
