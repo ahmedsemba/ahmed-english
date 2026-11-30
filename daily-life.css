@@ -12,6 +12,6 @@
 .daily-life-page .daily-life-panel h4{font-size:15px;margin:16px 0 6px;color:var(--accent-teal-light)}
 .daily-life-page .daily-life-panel ul,.daily-life-page .daily-life-panel ol{margin:5px 0;padding-right:23px;font-size:14px;line-height:2}
 .daily-life-page .daily-life-panel .daily-disclaimer{font-size:11px;color:var(--text-muted);border-top:1px solid var(--border-color);padding-top:10px;margin-top:15px}
-.daily-life-back{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:14px 0 0;padding:11px 16px;border:1px solid var(--border-color);border-radius:10px;background:var(--bg-surface);color:var(--text-main);text-decoration:none;font-weight:800;box-shadow:var(--shadow-sm)}.daily-life-back:hover{border-color:var(--accent-teal-light);color:var(--accent-teal-light)}
+.daily-life-page .daily-life-back{margin:14px 0 0}
 .daily-life-date{text-align:left;font-size:10px;color:var(--text-muted);margin-top:10px}
 @media(max-width:600px){.daily-life-page{margin:16px auto}.daily-life-page .daily-life-panel{padding:13px}.daily-life-page .daily-life-panel p,.daily-life-page .daily-life-panel ul,.daily-life-page .daily-life-panel ol{font-size:13px}}
