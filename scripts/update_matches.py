@@ -708,6 +708,7 @@ def refresh_yallakora_match_details(session, matches, now):
         except Exception as exc:
             logging.info("YallaKora detail refresh skipped for %s: %s", url, exc)
     logging.info("Refreshed %s started/finished YallaKora match detail pages.", refreshed)
+    return refreshed
 
 
 def merge_espn_scores_into_yallakora(yalla_matches, espn_matches):
