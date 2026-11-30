@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حالة الطقس | منصة مستر أحمد السيد</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png">
+<meta name="theme-color" content="#102a43">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="weather.css">
+<script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light');})();</script>
+</head>
+<body data-page="weather">
+<div class="site-top-bar">
+  <a href="index.html" class="top-back-btn">← العودة للرئيسية</a>
+  <span class="top-page-badge">🌤️ حالة الطقس</span>
+  <div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div>
+</div>
+<main class="container weather-page">
+  <section class="weather-panel">
+    <div class="weather-heading">
+      <span class="weather-eyebrow">EGYPT WEATHER</span>
+      <h1>🌤️ حالة الطقس في مصر</h1>
+      <p>اختر المحافظة لمعرفة حالة الطقس الحالية والتوقعات القادمة.</p>
+    </div>
+    <label class="weather-select-label" for="governorateSelect">اختر المحافظة</label>
+    <select id="governorateSelect">
+      <option value="">-- اختر المحافظة --</option>
+    </select>
+    <div id="weatherResult" class="weather-result" aria-live="polite">
+      <div class="weather-empty">اختر المحافظة لعرض حالة الطقس.</div>
+    </div>
+    <p class="weather-attribution">بيانات الطقس من <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>.</p>
+  </section>
+</main>
+<script type="module" src="platform.js"></script>
+<script src="weather.js?v=20261130-1" defer></script>
+</body>
+</html>
