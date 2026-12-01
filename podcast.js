@@ -23,7 +23,7 @@ function setMediaSession(item){
 function showEpisode(index){
  currentIndex=(index+episodes.length)%episodes.length;
  const item=episodes[currentIndex];
- audio.src=item.enclosure.link;
+ audio.src=String(item.enclosure.link).replace(/^http:/i,'https:');
  title.textContent=item.title||'حلقة بودكاست';
  desc.textContent=cleanDescription(item.description);
  btn.disabled=false;
