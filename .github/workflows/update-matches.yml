@@ -1,4 +1,4 @@
-name: Update ESPN live matches
+name: Update beIN live matches
 on:
   schedule:
     # Run every five minutes, offset from GitHub's busiest minute marks.
@@ -29,7 +29,7 @@ jobs:
           python-version: "3.11"
       - name: Install scraper dependencies
         run: python -m pip install requests beautifulsoup4
-      - name: Fetch today's fixtures and live scores
+      - name: Fetch today's fixtures and live scores from beIN SPORTS
         run: python scripts/update_matches.py
       - name: Save updated match data
         run: |
