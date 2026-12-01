@@ -34,9 +34,13 @@
   ];
   const node=document.getElementById('dailyEnglishFactText');
   if(!node)return;
+  const arabicNode=document.getElementById('dailyEnglishFactArabic');
+  const dateNode=document.getElementById('dailyEnglishFactDate');
   const now=new Date();
   const start=new Date(now.getFullYear(),0,0);
   const day=Math.floor((now-start)/86400000);
   const fact=facts[(day-1)%facts.length];
-  node.textContent=fact.en+' '+fact.ar;
+  node.textContent=fact.en;
+  if(arabicNode)arabicNode.textContent=fact.ar;
+  if(dateNode)dateNode.textContent=now.toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 })();
