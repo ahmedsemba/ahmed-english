@@ -993,35 +993,5 @@ def main():
 
 
 
-def main():
-    now = datetime.now(CAIRO)
-    session = requests.Session()
-    session.headers.update({
-        "User-Agent": "Mozilla/5.0 (compatible; AhmedEnglishFixtures/2.0)",
-        "Accept": "text/html,application/xhtml+xml,application/json,*/*",
-        "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
-    })
-
-    # beIN is now the authority for today's fixtures, scores, and match status.
-    matches = parse_bein_matches(session, now.date())
-
-    # Keep Egypt-facing TV channel labels when YallaKora has an exact team/time match.
-    try:
-        attach_yallakora_channels(session, matches, now.date())
-    except Exception as exc:
-        logging.warning("Optional YallaKora channel enrichment failed: %s", exc)
-
-    payload = {
-        "source": "beIN SPORTS Arabic match center; YallaKora used only for optional broadcaster labels",
-        "source_url": "https://www.beinsports.com/ar-mena/نتائج-مباشرة-page_scores",
-        "date": now.strftime("%Y-%m-%d"),
-        "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "count": len(matches),
-        "coverage": ["beIN SPORTS"],
-        "matches": matches,
-    }
-    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Saved {len(matches)} fixtures from beIN with scores/status where published.")
-
 if __name__ == "__main__":
     main()
