@@ -597,7 +597,7 @@ def main():
         "coverage": ["beIN SPORTS Arabic match center"],
         "matches": matches,
     }
-    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Saved {len(matches)} fixtures from beIN SPORTS for {now.date()}.")
 
 
