@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a43">
+<title>ألعاب إضافية | منصة مستر أحمد السيد</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png">
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="game-extra.css">
+<script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light');})();</script>
+</head>
+<body data-page="games">
+<div class="site-top-bar"><a href="games.html" class="top-back-btn">← العودة للألعاب</a><span class="top-page-badge">🎮 ألعاب إضافية</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
+<main class="extra-games container">
+<header class="extra-hero"><span>PLAY • THINK • LEARN</span><h1>اختار لعبتك 🎯</h1><p>ثلاث ألعاب كلاسيكية بتصميم واضح وتحكم سهل</p></header>
+<nav class="extra-tabs" aria-label="اختيار اللعبة">
+<button type="button" data-game="minesweeper">💣 كاسحة الألغام</button>
+<button type="button" data-game="memory">🧠 الذاكرة</button>
+<button type="button" data-game="snake">🐍 الثعبان</button>
+</nav>
+<section id="minesweeper" class="extra-panel" hidden>
+<div class="panel-heading"><div><h2>💣 كاسحة الألغام</h2><p>اكشف المربعات الآمنة، وتجنب الألغام. الأرقام توضح عدد الألغام حول كل مربع.</p></div></div>
+<div class="game-controls"><label>المستوى <select id="mineLevel"><option value="easy">سهل · 8×8</option><option value="medium">متوسط · 12×12</option><option value="hard">صعب · 16×16</option></select></label><span class="game-stat">💣 <b id="mineCount">10</b></span><span class="game-stat">🚩 <b id="flagCount">0</b></span><button id="mineRestart" class="game-btn">لعبة جديدة ↻</button></div>
+<div id="mineStatus" class="game-status" role="status" aria-live="polite">ابدأ بالضغط على أي مربع. اضغط مطولًا أو استخدم زر العلم لوضع علامة.</div>
+<div id="mineBoard" class="mine-board" aria-label="لوحة كاسحة الألغام"></div>
+<p class="game-help">على الكمبيوتر: كليك يمين لوضع علم. على الموبايل: استخدم زر «وضع علم» ثم اضغط المربع.</p>
+<button id="flagMode" class="game-btn secondary">🚩 وضع العلم: مغلق</button>
+</section>
+<section id="memory" class="extra-panel" hidden>
+<div class="panel-heading"><div><h2>🧠 لعبة الذاكرة الإنجليزية</h2><p>اقلب البطاقات وابحث عن الكلمة الإنجليزية ومعناها العربي.</p></div></div>
+<div class="game-controls"><label>عدد الأزواج <select id="memoryLevel"><option value="6">6 أزواج</option><option value="8">8 أزواج</option><option value="10">10 أزواج</option></select></label><span class="game-stat">الحركات: <b id="memoryMoves">0</b></span><span class="game-stat">المتبقي: <b id="memoryLeft">6</b></span><button id="memoryRestart" class="game-btn">خلط من جديد ↻</button></div>
+<div id="memoryStatus" class="game-status" role="status" aria-live="polite">طابق كل كلمة مع معناها.</div>
+<div id="memoryBoard" class="memory-board"></div>
+</section>
+<section id="snake" class="extra-panel" hidden>
+<div class="panel-heading"><div><h2>🐍 لعبة الثعبان</h2><p>اجمع الطعام وكبّر الثعبان دون الاصطدام بالحائط أو بنفسك.</p></div></div>
+<div class="game-controls"><span class="game-stat">⭐ النقاط: <b id="snakeScore">0</b></span><span class="game-stat">🏆 أفضل نتيجة: <b id="snakeBest">0</b></span><button id="snakeStart" class="game-btn">ابدأ اللعب ▶</button><button id="snakeRestart" class="game-btn secondary">إعادة ↻</button></div>
+<div id="snakeStatus" class="game-status" role="status" aria-live="polite">اضغط ابدأ، واستخدم الأسهم أو أزرار الاتجاهات.</div>
+<div id="snakeBoard" class="snake-board" aria-label="لوحة لعبة الثعبان"></div>
+<div class="snake-controls" aria-label="أزرار التحكم">
+<button data-dir="up" aria-label="أعلى">▲</button><div><button data-dir="right" aria-label="يمين">◀</button><button data-dir="down" aria-label="أسفل">▼</button><button data-dir="left" aria-label="يسار">▶</button></div>
+</div>
+</section>
+<p class="extra-note">الألعاب للترفيه وتنشيط التفكير، ولا تؤثر على درجات الطالب أو متابعته الدراسية.</p>
+</main>
+<script type="module" src="platform.js"></script><script src="game-extra.js" defer></script>
+</body></html>
