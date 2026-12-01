@@ -1,4 +1,6 @@
 (() => {
+  'use strict';
+
   const KAABA = { lat: 21.4225, lon: 39.8262 };
   const compass = document.getElementById('qiblaCompass');
   const marker = document.getElementById('qiblaMarker');
@@ -7,8 +9,21 @@
   const headingEl = document.getElementById('phoneHeading');
   const locationEl = document.getElementById('qiblaLocation');
   const startBtn = document.getElementById('startQibla');
+
   let qiblaBearing = null;
-  let lastHeading = null;
+  let filteredHeading = null;
+  let activeOrientationEvent = null;
+  let fallbackTimer = null;
+  let noReadingTimer = null;
+  let lastReadingAt = 0;
+
+  function normalize(angle) {
+    return (angle % 360 + 360) % 360;
+  }
+
+  function angleDifference(target, current) {
+    return ((target - current + 540) % 360) - 180;
+  }
 
   function bearingToKaaba(lat, lon) {
     const rad = Math.PI / 180;
@@ -17,29 +32,61 @@
     const y = Math.sin(deltaLambda) * Math.cos(phi2);
     const x = Math.cos(phi1) * Math.sin(phi2) -
       Math.sin(phi1) * Math.cos(phi2) * Math.cos(deltaLambda);
-    return (Math.atan2(y, x) / rad + 360) % 360;
+    return normalize(Math.atan2(y, x) / rad);
   }
 
-  function updateHeading(heading) {
-    if (!Number.isFinite(heading)) return;
-    lastHeading = (heading + 360) % 360;
-    compass.style.transform = 'rotate(' + (-lastHeading) + 'deg)';
-    marker.style.transform = 'rotate(' + qiblaBearing + 'deg) translateY(-103px)';
-    headingEl.textContent = Math.round(lastHeading) + '°';
+  function renderHeading(rawHeading) {
+    if (!Number.isFinite(rawHeading)) return;
+    const target = normalize(rawHeading);
+
+    if (filteredHeading === null) {
+      filteredHeading = target;
+    } else {
+      const difference = angleDifference(target, filteredHeading);
+      // Ignore tiny sensor noise and smooth the remaining movement.
+      if (Math.abs(difference) < 0.45) return;
+      filteredHeading = normalize(filteredHeading + difference * 0.20);
+    }
+
+    compass.style.transform = 'rotate(' + (-filteredHeading).toFixed(1) + 'deg)';
+    headingEl.textContent = Math.round(filteredHeading) + '°';
+    lastReadingAt = Date.now();
     statusEl.textContent = 'البوصلة تعمل — لف الهاتف ببطء حتى تصبح علامة الكعبة أمامك.';
   }
 
   function onOrientation(event) {
     let heading = null;
+
     if (typeof event.webkitCompassHeading === 'number') {
       heading = event.webkitCompassHeading;
-    } else if (typeof event.alpha === 'number' && (event.absolute || event.alpha !== null)) {
-      heading = 360 - event.alpha;
+    } else if (typeof event.alpha === 'number' &&
+      (event.absolute === true || activeOrientationEvent === 'deviceorientation')) {
       const screenAngle = (screen.orientation && typeof screen.orientation.angle === 'number')
         ? screen.orientation.angle : (window.orientation || 0);
-      heading = (heading + screenAngle + 360) % 360;
+      heading = 360 - event.alpha + screenAngle;
     }
-    if (heading !== null) updateHeading(heading);
+
+    if (heading !== null) renderHeading(heading);
+  }
+
+  function removeOrientationListener() {
+    if (activeOrientationEvent) {
+      window.removeEventListener(activeOrientationEvent, onOrientation, true);
+      activeOrientationEvent = null;
+    }
+    if (fallbackTimer) clearTimeout(fallbackTimer);
+    if (noReadingTimer) clearTimeout(noReadingTimer);
+    fallbackTimer = null;
+    noReadingTimer = null;
+  }
+
+  function useOrientationEvent(eventName) {
+    if (activeOrientationEvent === eventName) return;
+    if (activeOrientationEvent) {
+      window.removeEventListener(activeOrientationEvent, onOrientation, true);
+    }
+    activeOrientationEvent = eventName;
+    window.addEventListener(eventName, onOrientation, { capture: true, passive: true });
   }
 
   function listenToCompass() {
@@ -47,14 +94,30 @@
       statusEl.textContent = 'هذا الهاتف أو المتصفح لا يدعم حساس البوصلة.';
       return;
     }
-    window.addEventListener('deviceorientationabsolute', onOrientation, true);
-    window.addEventListener('deviceorientation', onOrientation, true);
-    statusEl.textContent = 'جارٍ انتظار قراءة البوصلة... حرّك الهاتف ببطء.';
-    setTimeout(() => {
-      if (lastHeading === null) {
+
+    removeOrientationListener();
+    filteredHeading = null;
+    lastReadingAt = 0;
+
+    // Prefer the absolute heading stream. Use the regular stream only as a fallback,
+    // never both at the same time (mixing them can make the compass jump).
+    if ('ondeviceorientationabsolute' in window) {
+      useOrientationEvent('deviceorientationabsolute');
+      fallbackTimer = setTimeout(() => {
+        if (!lastReadingAt) {
+          useOrientationEvent('deviceorientation');
+          statusEl.textContent = 'جارٍ استخدام قراءة اتجاه الهاتف...';
+        }
+      }, 2200);
+    } else {
+      useOrientationEvent('deviceorientation');
+    }
+
+    noReadingTimer = setTimeout(() => {
+      if (!lastReadingAt) {
         statusEl.textContent = 'لم تصل قراءة من حساس البوصلة. تأكد من تفعيل مستشعرات الهاتف واستخدم المتصفح مباشرة.';
       }
-    }, 5000);
+    }, 7000);
   }
 
   function getPosition() {
@@ -68,18 +131,31 @@
 
   startBtn.addEventListener('click', async () => {
     startBtn.disabled = true;
-    statusEl.textContent = 'جارٍ طلب إذن الموقع...';
+    statusEl.textContent = 'جارٍ طلب إذن الموقع وتشغيل حساس الهاتف...';
+
+    // iOS requires the sensor permission request to begin directly inside the tap.
+    let permissionPromise = Promise.resolve('granted');
     try {
-      const position = await getPosition();
+      if (typeof DeviceOrientationEvent !== 'undefined' &&
+          typeof DeviceOrientationEvent.requestPermission === 'function') {
+        permissionPromise = DeviceOrientationEvent.requestPermission();
+      }
+    } catch (permissionError) {
+      permissionPromise = Promise.reject(permissionError);
+    }
+
+    try {
+      const [position, permission] = await Promise.all([getPosition(), permissionPromise]);
+      if (permission !== 'granted') {
+        throw new Error('لم يتم السماح باستخدام حساس اتجاه الهاتف.');
+      }
+
       const { latitude, longitude } = position.coords;
       qiblaBearing = bearingToKaaba(latitude, longitude);
       bearingEl.textContent = Math.round(qiblaBearing) + '°';
       locationEl.textContent = 'تم تحديد موقعك بنجاح. اتجاه القبلة محسوب من موقعك الحالي.';
       marker.style.transform = 'rotate(' + qiblaBearing + 'deg) translateY(-103px)';
-      if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-        const permission = await DeviceOrientationEvent.requestPermission();
-        if (permission !== 'granted') throw new Error('لم يتم السماح باستخدام حساس اتجاه الهاتف.');
-      }
+
       listenToCompass();
       startBtn.textContent = '🔄 إعادة تفعيل البوصلة';
     } catch (error) {
