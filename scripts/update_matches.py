@@ -852,11 +852,9 @@ def parse_bein_matches(session, match_date):
     seen = set()
 
     for file_list in soup.select("div.fileList"):
-        group = file_list.parent
-        heading = group.find("h1") if group else None
-        competition = heading.get_text(" ", strip=True) if heading else ""
-        if not competition:
-            continue
+        group = file_list.find_parent("div", class_="bng-rounded-md")
+        heading = group.find("h1", recursive=True) if group else None
+        competition = heading.get_text(" ", strip=True) if heading else "مباريات أخرى"
 
         for wrapper in file_list.select("div.fileInput"):
             card = wrapper.select_one('[aria-label="بطاقة المباراة"]')
@@ -873,6 +871,7 @@ def parse_bein_matches(session, match_date):
             middle_live = card.select_one(".bng-live")
             center_time = card.select_one(".bng-text-center")
             center_text = (middle_live or center_time).get_text(" ", strip=True) if (middle_live or center_time) else ""
+            center_text = center_text.translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"))
             normalized_center = normalize(center_text)
 
             minute = ""
@@ -880,13 +879,20 @@ def parse_bein_matches(session, match_date):
             if minute_match:
                 minute = minute_match.group(1)
 
+            card_text = normalize(card.get_text(" ", strip=True))
             if middle_live:
-                if re.search(r"\bFT\b|انتهت|نهاية", center_text, re.IGNORECASE):
+                if re.search(r"\bft\b|انتهت|نهاية|نهائي", normalized_center):
                     status = "انتهت"
-                elif re.search(r"\bHT\b|استراحة", center_text, re.IGNORECASE):
+                elif re.search(r"\bht\b|استراحة", normalized_center):
                     status = "استراحة"
                 else:
                     status = "مباشر"
+            elif re.search(r"انتهت|نهائي", card_text):
+                status = "انتهت"
+            elif re.search(r"تاجلت", card_text):
+                status = "تأجلت"
+            elif re.search(r"الغيت", card_text):
+                status = "ألغيت"
             else:
                 status = "لم تبدأ"
 
@@ -936,6 +942,55 @@ def parse_bein_matches(session, match_date):
     fixtures.sort(key=lambda item: item["time"] if item["time"] != "--:--" else "99:99")
     logging.info("Parsed %s fixtures from beIN Arabic match center for %s.", len(fixtures), match_date)
     return fixtures
+
+
+def main():
+    now = datetime.now(CAIRO)
+    session = requests.Session()
+    session.headers.update({
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/json,*/*",
+        "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
+        "Cache-Control": "no-cache",
+        "Pragma": "no-cache",
+    })
+
+    source_used = ""
+    matches = []
+    try:
+        matches = parse_bein_matches(session, now.date())
+        if matches:
+            source_used = "beIN SPORTS Arabic match center"
+    except Exception as exc:
+        logging.exception("Primary beIN source failed; trying YallaKora fallback: %s", exc)
+
+    # Avoid leaving the previous JSON frozen if beIN blocks automated requests.
+    if not matches:
+        matches = parse_yallakora_fixtures(session, now.date())
+        if matches:
+            source_used = "YallaKora fallback (beIN temporarily unavailable)"
+
+    if not matches:
+        raise RuntimeError("Both beIN and YallaKora returned no fixtures. Existing published JSON was left untouched.")
+
+    try:
+        attach_yallakora_channels(session, matches, now.date())
+    except Exception as exc:
+        logging.warning("Optional YallaKora channel enrichment failed: %s", exc)
+
+    payload = {
+        "source": source_used,
+        "source_url": "https://www.beinsports.com/ar-mena/نتائج-مباشرة-page_scores" if source_used.startswith("beIN") else YALLAKORA_MATCH_CENTER,
+        "date": now.strftime("%Y-%m-%d"),
+        "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "count": len(matches),
+        "coverage": [source_used],
+        "matches": matches,
+    }
+    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Saved {len(matches)} fixtures from {source_used} for {now.date()}.")
+
+
 
 
 def main():
