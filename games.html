@@ -16,6 +16,17 @@
 <button id="chooseXO" class="active" type="button" aria-pressed="true">⭕ إكس أو</button>
 <button id="chooseConnect" type="button" aria-pressed="false">🔴 كونيكت 4</button>
 </nav>
+<nav class="extra-game-links" aria-label="ألعاب إضافية">
+<a href="game-extra.html?game=minesweeper">💣 كاسحة الألغام</a>
+<a href="game-extra.html?game=memory">🧠 لعبة الذاكرة</a>
+<a href="game-extra.html?game=snake">🐍 الثعبان</a>
+</nav>
+<style>
+.extra-game-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:650px;margin:0 auto 16px}
+.extra-game-links a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 5px;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-surface);color:var(--text-main);font-size:12px;font-weight:900;text-decoration:none;text-align:center;box-shadow:var(--shadow-sm)}
+.extra-game-links a:active{transform:scale(.98)}
+@media(max-width:420px){.extra-game-links{gap:5px}.extra-game-links a{font-size:10px;min-height:44px;padding:6px 3px}}
+</style>
 <h2 id="gameTitle" class="active-game-title">⭕ لعبة إكس أو</h2>
 <div id="gameNotice" class="game-notice" role="status" aria-live="polite">اللاعب X يبدأ. بالتوفيق!</div>
 <section id="xoPanel" class="play-panel">
