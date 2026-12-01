@@ -631,24 +631,24 @@ def parse_winwin_matches(session, match_date):
 
         card_text = card.get_text(" ", strip=True)
         normalized = normalize(card_text)
-        minute_match = re.search(r"([0-9٠-٩۰-۹]{1,3})\s*['’′]", card_text)
+        minute_match = re.search(r"['’′]\s*([0-9٠-٩۰-۹]{1,3})", card_text)
         if minute_match:
             minute = minute_match.group(1).translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"))
             status = "مباشر"
         else:
             minute = ""
-            if re.search(r"انتهت|نهائي|\\bft\\b|full time", normalized, re.IGNORECASE):
+            if re.search(r"انتهت|نهائي|\bft\b|full time", normalized, re.IGNORECASE):
                 status = "انتهت"
             elif re.search(r"تاجلت|تأجلت", card_text):
                 status = "تأجلت"
             elif re.search(r"الغيت|ألغيت", card_text):
                 status = "ألغيت"
-            elif re.search(r"استراحة|\\bht\\b", normalized, re.IGNORECASE):
+            elif re.search(r"استراحة|\bht\b", normalized, re.IGNORECASE):
                 status = "استراحة"
             else:
                 status = "لم تبدأ"
 
-        time_match = re.search(r"\\b([01]?[0-9]|2[0-3]):([0-5][0-9])\\b", card_text)
+        time_match = re.search(r"\b([01]?[0-9]|2[0-3]):([0-5][0-9])\b", card_text)
         kickoff = time_match.group(0) if time_match else "--:--"
         home_score = away_score = None
         if status in ("مباشر", "استراحة", "انتهت") and len(score_nodes) == 2:
@@ -670,7 +670,7 @@ def parse_winwin_matches(session, match_date):
         while len(logos) < 2:
             logos.append("")
 
-        match_id = re.search(r"-((?:19|20)\\d{2}-\\d{2}-\\d{2})$", href)
+        match_id = re.search(r"-((?:19|20)\d{2}-\d{2}-\d{2})$", href)
         stable_id = hashlib.sha1((expected_date + "|" + href).encode("utf-8")).hexdigest()[:16]
         if stable_id in seen:
             continue
