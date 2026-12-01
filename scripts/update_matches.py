@@ -706,6 +706,8 @@ def parse_winwin_matches(session, match_date):
             "match_cards": len(soup.select("div.app-match-card")),
             "date_links": sum(1 for a in soup.select("div.app-match-card a[href]") if expected_date in (a.get("href") or "")),
             "team_name_nodes": sum(1 for p in soup.select("div.app-match-card p") if any("line-clamp" in str(cls) for cls in (p.get("class") or []))),
+            "keyword_counts": {term: response.text.count(term) for term in ("app-match-card", "مباريات اليوم", "مالي تحت 17 سنة", "لم تبدأ", "مباشر", "match-card", "ng-server-context")},
+            "body_excerpt": response.text[max(0, response.text.find("مباريات اليوم") - 250):max(0, response.text.find("مباريات اليوم") - 250) + 1800] if "مباريات اليوم" in response.text else response.text[:1800],
         }
         logging.error("Winwin parser diagnostics: %s", json.dumps(diagnostic, ensure_ascii=False))
         raise RuntimeError("Winwin returned no parseable fixtures for today; previous match data was preserved.")
