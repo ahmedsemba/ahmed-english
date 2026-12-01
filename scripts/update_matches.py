@@ -585,6 +585,135 @@ def parse_bein_matches(session, match_date):
     return fixtures
 
 
+
+def parse_winwin_matches(session, match_date):
+    """Parse server-rendered match cards from Winwin's Arabic fixtures page."""
+    url = "https://www.winwin.com/كرة-قدم/مواعيد-ونتائج-مباريات-اليوم-بث-مباشر"
+    response = session.get(url, timeout=30)
+    response.raise_for_status()
+    soup = BeautifulSoup(response.content, "html.parser")
+    fixtures = []
+    seen = set()
+    expected_date = match_date.isoformat()
+
+    for card in soup.select("div.app-match-card"):
+        link = card.select_one(":scope > a[href]")
+        if not link:
+            link = card.select_one("a[href]")
+        href = (link.get("href") or "").strip() if link else ""
+        if expected_date not in href:
+            continue
+
+        team_nodes = [
+            node for node in card.select("p")
+            if any("line-clamp-3" in str(cls) or "line-clamp-2" in str(cls) for cls in (node.get("class") or []))
+        ]
+        team_names = [node.get_text(" ", strip=True) for node in team_nodes if node.get_text(" ", strip=True)]
+        if len(team_names) < 2:
+            continue
+        home_team, away_team = team_names[0], team_names[1]
+
+        banner = card.select_one(".bg-gray-50 p")
+        banner_text = banner.get_text(" ", strip=True) if banner else ""
+        competition = banner_text.split("|", 1)[0].strip() if banner_text else ""
+        if not competition:
+            heading = card.find_previous(["h2", "h3"])
+            competition = heading.get_text(" ", strip=True) if heading else "مباريات أخرى"
+
+        score_nodes = []
+        for node in card.select("p"):
+            classes = node.get("class") or []
+            if any("text-[2rem]" in str(cls) for cls in classes):
+                value = node.get_text(" ", strip=True)
+                if re.fullmatch(r"\d{1,2}", value):
+                    score_nodes.append(value)
+        score_nodes = score_nodes[:2]
+
+        card_text = card.get_text(" ", strip=True)
+        normalized = normalize(card_text)
+        minute_match = re.search(r"([0-9٠-٩۰-۹]{1,3})\s*['’′]", card_text)
+        if minute_match:
+            minute = minute_match.group(1).translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"))
+            status = "مباشر"
+        else:
+            minute = ""
+            if re.search(r"انتهت|نهائي|\\bft\\b|full time", normalized, re.IGNORECASE):
+                status = "انتهت"
+            elif re.search(r"تاجلت|تأجلت", card_text):
+                status = "تأجلت"
+            elif re.search(r"الغيت|ألغيت", card_text):
+                status = "ألغيت"
+            elif re.search(r"استراحة|\\bht\\b", normalized, re.IGNORECASE):
+                status = "استراحة"
+            else:
+                status = "لم تبدأ"
+
+        time_match = re.search(r"\\b([01]?[0-9]|2[0-3]):([0-5][0-9])\\b", card_text)
+        kickoff = time_match.group(0) if time_match else "--:--"
+        home_score = away_score = None
+        if status in ("مباشر", "استراحة", "انتهت") and len(score_nodes) == 2:
+            home_score, away_score = score_nodes
+
+        channel_names = []
+        channel_strip = card.select_one(".bg-secondary-10")
+        if channel_strip:
+            for img in channel_strip.select("img[alt]"):
+                name = (img.get("alt") or "").strip()
+                if name and name.lower() not in ("icon", "tv", "television") and name not in channel_names:
+                    channel_names.append(name)
+
+        logos = []
+        for team_node in team_nodes[:2]:
+            container = team_node.parent
+            img = container.select_one("img") if container else None
+            logos.append((img.get("src") or img.get("data-src") or "") if img else "")
+        while len(logos) < 2:
+            logos.append("")
+
+        match_id = re.search(r"-((?:19|20)\\d{2}-\\d{2}-\\d{2})$", href)
+        stable_id = hashlib.sha1((expected_date + "|" + href).encode("utf-8")).hexdigest()[:16]
+        if stable_id in seen:
+            continue
+        seen.add(stable_id)
+
+        round_name = banner_text.split("|", 1)[1].strip() if "|" in banner_text else ""
+        fixtures.append({
+            "id": "winwin-" + stable_id,
+            "competition": competition,
+            "league_code": "",
+            "competition_logo": "",
+            "home_team": home_team,
+            "away_team": away_team,
+            "home_logo": logos[0],
+            "away_logo": logos[1],
+            "home_score": home_score,
+            "away_score": away_score,
+            "time": kickoff,
+            "status": status,
+            "minute": minute,
+            "channel": "، ".join(channel_names),
+            "round": round_name,
+            "url": href if href.startswith("http") else "https://www.winwin.com" + href,
+            "source": "Winwin",
+        })
+
+    if not fixtures:
+        diagnostic = {
+            "http_status": response.status_code,
+            "content_type": response.headers.get("Content-Type", ""),
+            "body_bytes": len(response.content),
+            "page_title": soup.title.get_text(" ", strip=True) if soup.title else "",
+            "match_cards": len(soup.select("div.app-match-card")),
+            "date_links": sum(1 for a in soup.select("div.app-match-card a[href]") if expected_date in (a.get("href") or "")),
+            "team_name_nodes": sum(1 for p in soup.select("div.app-match-card p") if any("line-clamp" in str(cls) for cls in (p.get("class") or []))),
+        }
+        logging.error("Winwin parser diagnostics: %s", json.dumps(diagnostic, ensure_ascii=False))
+        raise RuntimeError("Winwin returned no parseable fixtures for today; previous match data was preserved.")
+
+    fixtures.sort(key=lambda item: item["time"] if item["time"] != "--:--" else "99:99")
+    logging.info("Parsed %s fixtures from Winwin for %s.", len(fixtures), match_date)
+    return fixtures
+
 def main():
     now = datetime.now(CAIRO)
     session = requests.Session()
@@ -596,21 +725,20 @@ def main():
         "Pragma": "no-cache",
     })
 
-    # beIN SPORTS is the only permitted fixture, status, and score source.
-    # If it fails or its page structure changes, fail safely and preserve
-    # the last published file rather than silently switching providers.
-    matches = parse_bein_matches(session, now.date())
+    # Winwin is the fixture, score, status, and broadcast-channel source.
+    # Fail safely and preserve the last published file if parsing fails.
+    matches = parse_winwin_matches(session, now.date())
     payload = {
-        "source": "beIN SPORTS Arabic match center",
-        "source_url": "https://www.beinsports.com/ar-mena/نتائج-مباشرة-page_scores",
+        "source": "Winwin Arabic match center",
+        "source_url": "https://www.winwin.com/كرة-قدم/مواعيد-ونتائج-مباريات-اليوم-بث-مباشر",
         "date": now.strftime("%Y-%m-%d"),
         "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "count": len(matches),
-        "coverage": ["beIN SPORTS Arabic match center"],
+        "coverage": ["Winwin Arabic match center"],
         "matches": matches,
     }
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Saved {len(matches)} fixtures from beIN SPORTS for {now.date()}.")
+    print(f"Saved {len(matches)} fixtures from Winwin for {now.date()}.")
 
 
 
