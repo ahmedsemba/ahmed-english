@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معلومة إنجليزية في دقيقة | منصة مستر أحمد السيد</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png"><meta name="theme-color" content="#102a43">
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="daily-english-fact-page.css">
+<script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light')})();</script>
+</head>
+<body data-page="daily-english-fact">
+<div class="site-top-bar"><a href="index.html" class="top-back-btn">← العودة للرئيسية</a><span class="top-page-badge">💡 معلومة إنجليزية في دقيقة</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
+<main class="container daily-fact-page">
+<header class="daily-fact-hero"><div class="daily-fact-icon">💡</div><span class="daily-fact-kicker">ONE MINUTE ENGLISH</span><h1>معلومة إنجليزية في دقيقة</h1><p>معلومة قصيرة تساعدك على فهم قاعدة أو استخدام كلمة بطريقة صحيحة كل يوم.</p></header>
+<section class="card daily-fact-card" aria-live="polite"><div class="daily-fact-date" id="dailyEnglishFactDate">معلومة اليوم</div><h2>معلومة اليوم</h2><p class="daily-fact-english" id="dailyEnglishFactText">جارٍ تحميل معلومة اليوم...</p><p class="daily-fact-arabic" id="dailyEnglishFactArabic"></p><div class="daily-fact-tip">⭐ اقرأ المثال الإنجليزي بصوت مسموع، ثم حاول تكوين جملة من عندك.</div></section>
+</main>
+<script type="module" src="platform.js"></script><script src="daily-english-fact.js?v=standalone-1" defer></script>
+</body></html>
