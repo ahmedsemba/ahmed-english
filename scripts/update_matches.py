@@ -671,7 +671,7 @@ def parse_winwin_matches(session, match_date):
             channels = []
             for channel in item.get("matchChannels") or []:
                 name = (channel.get("name") or "").strip()
-                if name and re.search(r"[\u0600-\u06ff]", name) and name not in channels:
+                if name and name not in channels:
                     channels.append(name)
 
             match_link = item.get("link") or ""
