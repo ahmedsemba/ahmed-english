@@ -904,6 +904,15 @@ def main():
     unique = {match["id"]: match for match in matches}
     matches = sorted(unique.values(), key=lambda item: item["time"])
 
+    # Fail closed when all broad fixture sources are unavailable and ESPN returns
+    # only a tiny partial list. Never publish that partial list over a full schedule.
+    if len(matches) < 3 and (failures or not yallakora_fixtures):
+        raise RuntimeError(
+            f"Incomplete fixture fetch: only {len(matches)} matches; "
+            f"ESPN failures={len(failures)}, YallaKora fixtures={len(yallakora_fixtures)}. "
+            "Previous published match data was preserved."
+        )
+
     # Never replace a healthy same-day fixture list with a suspiciously tiny fallback.
     # YallaKora can occasionally return an incomplete/empty page while ESPN still works.
     previous_payload = {}
