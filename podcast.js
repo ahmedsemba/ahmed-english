@@ -1,1 +1,69 @@
-(()=>{const FEED='https://media.rss.com/alber-cultureactivities/feed.xml';const audio=document.getElementById('podcastAudio'),btn=document.getElementById('podcastToggle'),status=document.getElementById('podcastStatus'),title=document.getElementById('podcastTitle'),desc=document.getElementById('podcastDescription'),source=document.getElementById('podcastSource'),vol=document.getElementById('podcastVolume'),volOut=document.getElementById('podcastVolumeValue');const now=new Date(),day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);audio.volume=.75;function fail(){status.textContent='تعذر تحميل قائمة الحلقات الآن. حاول تحديث الصفحة لاحقًا.';title.textContent='بودكاست اليوم';}const cacheKey='ahmedPodcastFeedCache';const loadFeed=()=>{try{const cached=JSON.parse(localStorage.getItem(cacheKey)||'null');if(cached&&Date.now()-cached.savedAt<86400000)return Promise.resolve(cached.data)}catch(e){}return fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(FEED)).then(r=>{if(!r.ok)throw Error('feed');return r.json()}).then(data=>{if(data.status!=='ok')throw Error('feed status');try{localStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),data}))}catch(e){}return data})};loadFeed().then(data=>{const items=(data.items||[]).filter(x=>x.enclosure&&x.enclosure.link&&(!x.enclosure.rating||String(x.enclosure.rating.value).toLowerCase()!=='true')&&/audio|mp3|mpeg/i.test((x.enclosure.type||'')+' '+x.enclosure.link)).sort((a,b)=>new Date(b.pubDate)-new Date(a.pubDate));if(!items.length)throw Error('no audio');const item=items[((day%items.length)+items.length)%items.length];title.textContent=item.title||'حلقة اليوم';desc.textContent=(item.description||'حلقة صوتية عربية من بودكاست البر.').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,260);audio.src=item.enclosure.link;btn.disabled=false;status.textContent='حلقة اليوم جاهزة للاستماع.';source.innerHTML='المصدر: <a href="https://rss.com/podcasts/alber-cultureactivities/" target="_blank" rel="noopener noreferrer">بودكاست البر — جمعية دار البر</a>';}).catch(fail);btn.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();btn.textContent='Ⅱ إيقاف الحلقة';status.textContent='يتم تشغيل الحلقة الآن.'}catch(e){status.textContent='تعذر التشغيل. جرّب مرة أخرى.'}}else{audio.pause();btn.textContent='▶ تشغيل الحلقة';status.textContent='تم إيقاف الحلقة.'}});audio.addEventListener('ended',()=>{btn.textContent='▶ تشغيل الحلقة';status.textContent='انتهت الحلقة.'});vol.addEventListener('input',()=>{audio.volume=Number(vol.value)/100;volOut.textContent=vol.value+'%'});})();
+(()=>{
+const FEED='https://media.rss.com/alber-cultureactivities/feed.xml';
+const audio=document.getElementById('podcastAudio');
+const btn=document.getElementById('podcastToggle');
+const status=document.getElementById('podcastStatus');
+const title=document.getElementById('podcastTitle');
+const desc=document.getElementById('podcastDescription');
+const source=document.getElementById('podcastSource');
+const vol=document.getElementById('podcastVolume');
+const volOut=document.getElementById('podcastVolumeValue');
+const now=new Date();
+const day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+let episodes=[],currentIndex=0;
+audio.volume=.75;
+function cleanDescription(value){
+ const box=document.createElement('div');box.innerHTML=value||'';
+ return (box.textContent||'حلقة صوتية عربية من بودكاست البر.').replace(/\s+/g,' ').trim().slice(0,260);
+}
+function showEpisode(index){
+ currentIndex=(index+episodes.length)%episodes.length;
+ const item=episodes[currentIndex];
+ audio.src=item.enclosure.link;
+ title.textContent=item.title||'حلقة بودكاست';
+ desc.textContent=cleanDescription(item.description);
+ btn.disabled=false;
+ btn.textContent='▶ تشغيل الحلقة';
+ status.textContent='الحلقة جاهزة للاستماع.';
+}
+async function playCurrent(){
+ try{await audio.play();btn.textContent='Ⅱ إيقاف الحلقة';status.textContent='يتم تشغيل الحلقة الآن.'}
+ catch(e){btn.textContent='▶ تشغيل الحلقة';status.textContent='تعذر تشغيل الحلقة. جرّب مرة أخرى.'}
+}
+function nextEpisode(autoplay){
+ if(!episodes.length)return;
+ showEpisode(currentIndex+1);
+ if(autoplay)playCurrent();
+}
+function fail(){
+ status.textContent='تعذر تحميل قائمة الحلقات الآن. حاول تحديث الصفحة لاحقًا.';
+ title.textContent='بودكاست اليوم';
+ btn.disabled=true;
+}
+const cacheKey='ahmedPodcastFeedCache';
+async function loadFeed(){
+ try{
+  const cached=JSON.parse(localStorage.getItem(cacheKey)||'null');
+  if(cached&&Date.now()-cached.savedAt<86400000)return cached.data;
+ }catch(e){}
+ const response=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(FEED));
+ if(!response.ok)throw Error('feed');
+ const data=await response.json();
+ if(data.status!=='ok')throw Error('feed status');
+ try{localStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),data}))}catch(e){}
+ return data;
+}
+loadFeed().then(data=>{
+ episodes=(data.items||[])
+  .filter(x=>x.enclosure&&x.enclosure.link&&(!x.enclosure.rating||String(x.enclosure.rating.value).toLowerCase()!=='true')&&/audio|mp3|mpeg/i.test((x.enclosure.type||'')+' '+x.enclosure.link))
+  .sort((a,b)=>new Date(b.pubDate)-new Date(a.pubDate));
+ if(!episodes.length)throw Error('no audio');
+ currentIndex=((day%episodes.length)+episodes.length)%episodes.length;
+ showEpisode(currentIndex);
+ source.innerHTML='المصدر: <a href="https://rss.com/podcasts/alber-cultureactivities/" target="_blank" rel="noopener noreferrer">بودكاست البر — جمعية دار البر</a><br>بعد انتهاء الحلقة ستبدأ الحلقة التالية تلقائيًا.';
+}).catch(fail);
+btn.addEventListener('click',()=>{if(audio.paused)playCurrent();else{audio.pause();btn.textContent='▶ استكمال الحلقة';status.textContent='تم إيقاف الحلقة مؤقتًا.'}});
+audio.addEventListener('ended',()=>nextEpisode(true));
+audio.addEventListener('error',()=>{if(episodes.length>1){status.textContent='تعذر تشغيل هذه الحلقة، جارٍ الانتقال للتالية...';nextEpisode(true)}else{status.textContent='تعذر تشغيل الملف الصوتي.'}});
+vol.addEventListener('input',()=>{audio.volume=Number(vol.value)/100;volOut.textContent=vol.value+'%'});
+})();
