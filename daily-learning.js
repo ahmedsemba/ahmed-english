@@ -379,52 +379,107 @@
     if (!root) return;
     const item = passages[dayIndex(passages.length)];
     root.replaceChildren();
-    const meta = make('div','daily-meta','مستوى الفقرة: ' + item.level + ' • تتغير يوميًا');
+
+    const meta = make('div', 'daily-meta', 'مستوى الفقرة: ' + item.level + ' • تتغير يوميًا');
     root.appendChild(meta);
-    const passage = make('div','daily-passage-text');
-    passage.dir = 'ltr'; passage.lang = 'en'; passage.style.textAlign = 'left';
-    item.lines.forEach(line => { const p=make('p','',line); p.dir='ltr'; p.lang='en'; p.style.textAlign='left'; passage.appendChild(p); });
+
+    const passage = make('div', 'daily-passage-text');
+    passage.dir = 'ltr';
+    passage.lang = 'en';
+    passage.style.textAlign = 'left';
+    item.lines.forEach(line => {
+      const p = make('p', '', line);
+      p.dir = 'ltr';
+      p.lang = 'en';
+      p.style.textAlign = 'left';
+      passage.appendChild(p);
+    });
     root.appendChild(passage);
-    const questions = make('div','daily-questions');
-    let answered = 0, correct = 0;
-    const status = make('div','daily-result');
+
+    const questions = make('div', 'daily-questions');
+    let answered = 0;
+    let correct = 0;
+    const status = make('div', 'daily-result', 'اختر إجابة واحدة لكل سؤال.');
+
     item.questions.forEach((q, qi) => {
-      const card = make('div','daily-question');
-      const questionTitle=make('h4','', (qi + 1) + ') ' + q.q); questionTitle.dir='ltr'; questionTitle.lang='en'; questionTitle.style.textAlign='left'; card.appendChild(questionTitle);
-      const options = make('div','daily-options');
+      const card = make('div', 'daily-question');
+      card.dataset.correctIndex = String(q.a);
+
+      const questionTitle = make('h4', '', (qi + 1) + ') ' + q.q);
+      questionTitle.dir = 'ltr';
+      questionTitle.lang = 'en';
+      questionTitle.style.textAlign = 'left';
+      card.appendChild(questionTitle);
+
+      const options = make('div', 'daily-options');
       q.o.forEach((option, oi) => {
-        const btn = make('button','daily-option',option); btn.dir='ltr'; btn.lang='en'; btn.style.textAlign='left';
+        const btn = make('button', 'daily-option', option);
         btn.type = 'button';
+        btn.dir = 'ltr';
+        btn.lang = 'en';
+        btn.style.textAlign = 'left';
+        btn.dataset.optionIndex = String(oi);
         btn.setAttribute('aria-pressed', 'false');
-        btn.addEventListener('click', () => {
-          if (card.dataset.answered) return;
-          card.dataset.answered = '1';
-          answered++;
-          const isCorrect = oi === q.a;
-          btn.setAttribute('aria-pressed', 'true');
-          try { if (window.PlatformSounds && typeof window.PlatformSounds.playAnswer === 'function') window.PlatformSounds.playAnswer(isCorrect); } catch (soundError) { console.warn('Answer sound unavailable:', soundError); }
-          if (isCorrect) correct++;
-          Array.from(options.children).forEach((b, bi) => {
-            b.disabled = true;
-            if (bi === q.a) b.classList.add('is-correct');
-            else if (bi === oi && !isCorrect) b.classList.add('is-wrong');
-          });
-          if (answered === item.questions.length) {
-            status.className = 'daily-result ' + (correct === 3 ? 'is-perfect' : 'is-complete');
-            status.textContent = correct === 3
-              ? '🏆 ممتاز! أجبت عن الأسئلة الثلاثة بشكل صحيح. استمر، أنت تتقدم كل يوم!'
-              : 'أحسنت المحاولة! حصلت على ' + correct + ' من 3. راجع الفقرة وحاول مرة أخرى غدًا.';
-          } else {
-            status.textContent = isCorrect ? 'إجابة صحيحة! أكمل باقي الأسئلة.' : 'ليست الإجابة الصحيحة. أكمل وحاول الاستفادة من التصحيح.';
-          }
-        });
+        btn.setAttribute('aria-label', 'اختيار ' + (oi + 1) + ': ' + option);
         options.appendChild(btn);
       });
       card.appendChild(options);
       questions.appendChild(card);
     });
+
     root.appendChild(questions);
     root.appendChild(status);
+
+    // One delegated capture listener handles mouse, touch and keyboard-generated clicks.
+    // Capture phase avoids unrelated bubbling handlers swallowing the answer click.
+    if (root.dataset.answerHandlerAttached !== 'true') {
+      root.addEventListener('click', function(event) {
+        const btn = event.target && event.target.closest
+          ? event.target.closest('button.daily-option')
+          : null;
+        if (!btn || !root.contains(btn)) return;
+
+        const card = btn.closest('.daily-question');
+        if (!card || card.dataset.answered === '1') return;
+
+        card.dataset.answered = '1';
+        answered++;
+
+        const selectedIndex = Number(btn.dataset.optionIndex);
+        const correctIndex = Number(card.dataset.correctIndex);
+        const isCorrect = selectedIndex === correctIndex;
+        if (isCorrect) correct++;
+
+        const options = card.querySelectorAll('button.daily-option');
+        options.forEach((optionButton, index) => {
+          optionButton.disabled = true;
+          optionButton.setAttribute('aria-pressed', optionButton === btn ? 'true' : 'false');
+          if (index === correctIndex) optionButton.classList.add('is-correct');
+          else if (optionButton === btn) optionButton.classList.add('is-wrong');
+        });
+
+        try {
+          if (window.PlatformSounds && typeof window.PlatformSounds.playAnswer === 'function') {
+            window.PlatformSounds.playAnswer(isCorrect);
+          }
+        } catch (soundError) {
+          console.warn('Answer sound unavailable:', soundError);
+        }
+
+        if (answered === item.questions.length) {
+          status.className = 'daily-result ' + (correct === item.questions.length ? 'is-perfect' : 'is-complete');
+          status.textContent = correct === item.questions.length
+            ? '🏆 ممتاز! أجبت عن الأسئلة الثلاثة بشكل صحيح. استمر، أنت تتقدم كل يوم!'
+            : 'أحسنت المحاولة! حصلت على ' + correct + ' من ' + item.questions.length + '. راجع الفقرة وحاول مرة أخرى غدًا.';
+        } else {
+          status.className = 'daily-result';
+          status.textContent = isCorrect
+            ? 'إجابة صحيحة! أكمل باقي الأسئلة.'
+            : 'ليست الإجابة الصحيحة. الإجابة الصحيحة موضحة باللون الأخضر. أكمل باقي الأسئلة.';
+        }
+      }, true);
+      root.dataset.answerHandlerAttached = 'true';
+    }
   }
 
   function renderGrammar() {
