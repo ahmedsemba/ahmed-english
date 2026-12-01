@@ -57,10 +57,10 @@
       return;
     }
 
-    filteredHeading = normalize(filteredHeading + difference * 0.12);
+    filteredHeading = normalize(filteredHeading + difference * 0.28);
     const visibleDifference = angleDifference(filteredHeading, displayedHeading);
     // Update the graphic only after a meaningful change to prevent screen shimmer.
-    if (Math.abs(visibleDifference) >= 1.0) {
+    if (Math.abs(visibleDifference) >= 0.7) {
       displayedHeading = filteredHeading;
       compass.style.transform = 'rotate(' + (-displayedHeading).toFixed(1) + 'deg)';
       headingEl.textContent = Math.round(displayedHeading) + '°';
@@ -73,13 +73,38 @@
   function onOrientation(event) {
     let heading = null;
 
-    if (typeof event.webkitCompassHeading === 'number') {
+    // Some browsers expose a direct magnetic heading (notably WebKit).
+    if (typeof event.webkitCompassHeading === 'number' &&
+        Number.isFinite(event.webkitCompassHeading)) {
       heading = event.webkitCompassHeading;
-    } else if (typeof event.alpha === 'number' &&
-      (event.absolute === true || activeOrientationEvent === 'deviceorientation')) {
-      const screenAngle = (screen.orientation && typeof screen.orientation.angle === 'number')
-        ? screen.orientation.angle : (window.orientation || 0);
-      heading = 360 - event.alpha + screenAngle;
+    } else {
+      // A relative alpha value is NOT north. Accept only absolute readings.
+      const isAbsolute = event.absolute === true ||
+        activeOrientationEvent === 'deviceorientationabsolute';
+      if (!isAbsolute || !Number.isFinite(event.alpha) ||
+          !Number.isFinite(event.beta) || !Number.isFinite(event.gamma)) {
+        return;
+      }
+
+      // W3C device-orientation heading calculation. Using beta/gamma as well
+      // as alpha compensates for the phone being tilted while it is rotated.
+      const rad = Math.PI / 180;
+      const alpha = event.alpha * rad;
+      const beta = event.beta * rad;
+      const gamma = event.gamma * rad;
+
+      const vx = -Math.cos(alpha) * Math.sin(gamma) -
+        Math.sin(alpha) * Math.sin(beta) * Math.cos(gamma);
+      const vy = -Math.sin(alpha) * Math.sin(gamma) +
+        Math.cos(alpha) * Math.sin(beta) * Math.cos(gamma);
+
+      // When the phone is almost perfectly flat, use the standard alpha
+      // fallback because the projected vector approaches zero.
+      if (Math.hypot(vx, vy) < 0.0001) {
+        heading = normalize(360 - event.alpha);
+      } else {
+        heading = normalize(Math.atan2(vx, vy) / rad);
+      }
     }
 
     if (heading !== null) renderHeading(heading);
@@ -113,16 +138,17 @@
 
     removeOrientationListener();
     filteredHeading = null;
+    displayedHeading = null;
     lastReadingAt = 0;
 
-    // Prefer the absolute heading stream. Use the regular stream only as a fallback,
-    // never both at the same time (mixing them can make the compass jump).
+    // Prefer the absolute event. If it is unavailable or silent, try the
+    // regular event, but onOrientation will reject non-absolute readings.
     if ('ondeviceorientationabsolute' in window) {
       useOrientationEvent('deviceorientationabsolute');
       fallbackTimer = setTimeout(() => {
         if (!lastReadingAt) {
           useOrientationEvent('deviceorientation');
-          statusEl.textContent = 'جارٍ استخدام قراءة اتجاه الهاتف...';
+          statusEl.textContent = 'جارٍ البحث عن قراءة بوصلة دقيقة...';
         }
       }, 2200);
     } else {
@@ -131,7 +157,7 @@
 
     noReadingTimer = setTimeout(() => {
       if (!lastReadingAt) {
-        statusEl.textContent = 'لم تصل قراءة من حساس البوصلة. تأكد من تفعيل مستشعرات الهاتف واستخدم المتصفح مباشرة.';
+        statusEl.textContent = 'المتصفح لم يرسل اتجاهًا جغرافيًا دقيقًا. جرّب فتح الصفحة في Chrome وتأكد من تفعيل خدمات الموقع وحساسات الهاتف.';
       }
     }, 7000);
   }
