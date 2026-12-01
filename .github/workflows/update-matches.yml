@@ -1,8 +1,8 @@
-name: Update Winwin live matches
+name: Update daily match schedule
 on:
   schedule:
-    # Run every five minutes, offset by two minutes from the hour.
-    - cron: "2-59/5 * * * *"
+    # Run once daily at 02:15 Cairo time (00:15 UTC).
+    - cron: "15 0 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -14,7 +14,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: update-live-matches
+  group: update-daily-match-schedule
   cancel-in-progress: false
 jobs:
   update-matches:
@@ -29,7 +29,7 @@ jobs:
           python-version: "3.11"
       - name: Install scraper dependencies
         run: python -m pip install requests beautifulsoup4
-      - name: Fetch today's fixtures, scores, and channels from Winwin
+      - name: Fetch today's fixtures and broadcast channels from Winwin
         run: python scripts/update_matches.py
       - name: Save updated match data
         run: |
@@ -39,7 +39,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No match-data changes."
           else
-            git commit -m "Update live match scores"
+            git commit -m "Update daily match schedule and channels"
             # The source files may be updated while this scheduled job is running.
             # Rebase the generated data commit onto the latest main before pushing.
             if ! git pull --rebase origin main; then
