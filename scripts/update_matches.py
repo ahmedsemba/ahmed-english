@@ -567,7 +567,19 @@ def parse_bein_matches(session, match_date):
             })
 
     if not fixtures:
-        raise RuntimeError("beIN page loaded but no match cards could be parsed; previous match data was preserved.")
+        diagnostic = {
+            "http_status": response.status_code,
+            "content_type": response.headers.get("Content-Type", ""),
+            "body_bytes": len(response.content),
+            "page_title": soup.title.get_text(" ", strip=True) if soup.title else "",
+            "fileList": len(soup.select("div.fileList")),
+            "fileInput": len(soup.select("div.fileInput")),
+            "match_cards": len(soup.select('[aria-label="بطاقة المباراة"]')),
+            "team_names": len(soup.select(".bng-teamName")),
+            "scores": len(soup.select(".bng-score")),
+        }
+        logging.error("beIN parser diagnostics: %s", json.dumps(diagnostic, ensure_ascii=False))
+        raise RuntimeError("beIN returned no parseable match cards; see parser diagnostics above. Previous match data was preserved.")
     fixtures.sort(key=lambda item: item["time"] if item["time"] != "--:--" else "99:99")
     logging.info("Parsed %s fixtures from beIN Arabic match center for %s.", len(fixtures), match_date)
     return fixtures
