@@ -395,12 +395,14 @@
       q.o.forEach((option, oi) => {
         const btn = make('button','daily-option',option); btn.dir='ltr'; btn.lang='en'; btn.style.textAlign='left';
         btn.type = 'button';
+        btn.setAttribute('aria-pressed', 'false');
         btn.addEventListener('click', () => {
           if (card.dataset.answered) return;
           card.dataset.answered = '1';
           answered++;
           const isCorrect = oi === q.a;
-          if (window.PlatformSounds) window.PlatformSounds.playAnswer(isCorrect);
+          btn.setAttribute('aria-pressed', 'true');
+          try { if (window.PlatformSounds && typeof window.PlatformSounds.playAnswer === 'function') window.PlatformSounds.playAnswer(isCorrect); } catch (soundError) { console.warn('Answer sound unavailable:', soundError); }
           if (isCorrect) correct++;
           Array.from(options.children).forEach((b, bi) => {
             b.disabled = true;
