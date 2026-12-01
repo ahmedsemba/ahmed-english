@@ -43,7 +43,8 @@
     if (filteredHeading === null) {
       filteredHeading = target;
       displayedHeading = target;
-      compass.style.transform = 'rotate(' + (-displayedHeading).toFixed(1) + 'deg)';
+      compass.style.transform = 'none';
+      marker.style.transform = 'rotate(' + angleDifference(qiblaBearing, displayedHeading).toFixed(1) + 'deg) translateY(-103px)';
       headingEl.textContent = Math.round(displayedHeading) + '°';
       lastReadingAt = Date.now();
       statusEl.textContent = 'البوصلة تعمل — لف الهاتف ببطء حتى تصبح علامة الكعبة أمامك.';
@@ -62,7 +63,8 @@
     // Update the graphic only after a meaningful change to prevent screen shimmer.
     if (Math.abs(visibleDifference) >= 0.7) {
       displayedHeading = filteredHeading;
-      compass.style.transform = 'rotate(' + (-displayedHeading).toFixed(1) + 'deg)';
+      compass.style.transform = 'none';
+      marker.style.transform = 'rotate(' + angleDifference(qiblaBearing, displayedHeading).toFixed(1) + 'deg) translateY(-103px)';
       headingEl.textContent = Math.round(displayedHeading) + '°';
     }
 
@@ -196,7 +198,8 @@
       qiblaBearing = bearingToKaaba(latitude, longitude);
       bearingEl.textContent = Math.round(qiblaBearing) + '°';
       locationEl.textContent = 'تم تحديد موقعك بنجاح. اتجاه القبلة محسوب من موقعك الحالي.';
-      marker.style.transform = 'rotate(' + qiblaBearing + 'deg) translateY(-103px)';
+      compass.style.transform = 'none';
+      marker.style.transform = 'rotate(' + qiblaBearing.toFixed(1) + 'deg) translateY(-103px)';
 
       listenToCompass();
       startBtn.textContent = '🔄 إعادة تفعيل البوصلة';
