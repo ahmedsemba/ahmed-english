@@ -11,11 +11,11 @@
 <body data-page="games">
 <div class="site-top-bar"><a href="games.html" class="top-back-btn">← العودة للألعاب</a><span class="top-page-badge">🎮 ألعاب إضافية</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
 <main class="extra-games container">
-<header class="extra-hero"><span>PLAY • THINK • LEARN</span><h1>اختار لعبتك 🎯</h1><p>ثلاث ألعاب كلاسيكية بتصميم واضح وتحكم سهل</p></header>
-<nav class="extra-tabs" aria-label="اختيار اللعبة">
-<button type="button" data-game="minesweeper">💣 كاسحة الألغام</button>
-<button type="button" data-game="memory">🧠 الذاكرة</button>
-<button type="button" data-game="snake">🐍 الثعبان</button>
+<header class="extra-hero"><span>PLAY • THINK • LEARN</span><h1>اختار لعبتك 🎯</h1><p>اختار لعبة واستمتع بتجربة كلاسيكية</p></header>
+<nav class="game-cards" aria-label="اختيار اللعبة">
+<button type="button" class="game-card" data-game="minesweeper"><span class="game-card-icon">💣</span><strong>كاسحة الألغام</strong><small>اختبر تركيزك واكشف المربعات الآمنة</small><span class="card-open">العب الآن ←</span></button>
+<button type="button" class="game-card" data-game="memory"><span class="game-card-icon">🧠</span><strong>لعبة الذاكرة</strong><small>طابق الكلمات الإنجليزية مع معانيها</small><span class="card-open">العب الآن ←</span></button>
+<button type="button" class="game-card" data-game="solitaire"><span class="game-card-icon">🃏</span><strong>سوليتير ويندوز</strong><small>لعبة الورق الكلاسيكية المعروفة</small><span class="card-open">العب الآن ←</span></button>
 </nav>
 <section id="minesweeper" class="extra-panel" hidden>
 <div class="panel-heading"><div><h2>💣 كاسحة الألغام</h2><p>اكشف المربعات الآمنة، وتجنب الألغام. الأرقام توضح عدد الألغام حول كل مربع.</p></div></div>
@@ -31,14 +31,15 @@
 <div id="memoryStatus" class="game-status" role="status" aria-live="polite">طابق كل كلمة مع معناها.</div>
 <div id="memoryBoard" class="memory-board"></div>
 </section>
-<section id="snake" class="extra-panel" hidden>
-<div class="panel-heading"><div><h2>🐍 لعبة الثعبان</h2><p>اجمع الطعام وكبّر الثعبان دون الاصطدام بالحائط أو بنفسك.</p></div></div>
-<div class="game-controls"><span class="game-stat">⭐ النقاط: <b id="snakeScore">0</b></span><span class="game-stat">🏆 أفضل نتيجة: <b id="snakeBest">0</b></span><button id="snakeStart" class="game-btn">ابدأ اللعب ▶</button><button id="snakeRestart" class="game-btn secondary">إعادة ↻</button></div>
-<div id="snakeStatus" class="game-status" role="status" aria-live="polite">اضغط ابدأ، واستخدم الأسهم أو أزرار الاتجاهات.</div>
-<div id="snakeBoard" class="snake-board" aria-label="لوحة لعبة الثعبان"></div>
-<div class="snake-controls" aria-label="أزرار التحكم">
-<button data-dir="up" aria-label="أعلى">▲</button><div><button data-dir="right" aria-label="يمين">▶</button><button data-dir="down" aria-label="أسفل">▼</button><button data-dir="left" aria-label="يسار">◀</button></div>
+<section id="solitaire" class="extra-panel" hidden>
+<div class="panel-heading"><div><h2>🃏 سوليتير كلاسيك</h2><p>رتّب الأوراق من A إلى K حسب النوع، وانقل بين الأعمدة بالتبادل بين الأحمر والأسود.</p></div></div>
+<div class="game-controls"><span class="game-stat">الحركات: <b id="solMoves">0</b></span><span class="game-stat">المخزون: <b id="solStockCount">24</b></span><button id="solNew" class="game-btn">لعبة جديدة ↻</button><button id="solUndo" class="game-btn secondary">تراجع ↶</button></div>
+<div id="solStatus" class="game-status" role="status" aria-live="polite">اضغط على كومة الورق لسحب ورقة، ثم انقل الأوراق بين الأعمدة.</div>
+<div class="solitaire-board" dir="ltr">
+<div class="sol-top-row"><button id="solStock" class="sol-pile stock-pile" aria-label="اسحب ورقة من المخزون">🂠</button><div id="solWaste" class="sol-pile waste-pile"></div><div class="sol-spacer"></div><div class="sol-foundations"><div class="sol-foundation" data-foundation="0">A</div><div class="sol-foundation" data-foundation="1">A</div><div class="sol-foundation" data-foundation="2">A</div><div class="sol-foundation" data-foundation="3">A</div></div></div>
+<div id="solTableau" class="sol-tableau"></div>
 </div>
+<p class="game-help">اضغط على الورقة لتحديدها، ثم اضغط على المكان الذي تريد نقلها إليه. يمكنك أيضًا سحب الأوراق بالفأرة أو اللمس.</p>
 </section>
 <p class="extra-note">الألعاب للترفيه وتنشيط التفكير، ولا تؤثر على درجات الطالب أو متابعته الدراسية.</p>
 </main>
