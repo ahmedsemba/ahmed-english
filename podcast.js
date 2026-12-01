@@ -16,6 +16,10 @@ function cleanDescription(value){
  const box=document.createElement('div');box.innerHTML=value||'';
  return (box.textContent||'حلقة صوتية عربية من بودكاست البر.').replace(/\s+/g,' ').trim().slice(0,260);
 }
+function setMediaSession(item){
+ if(!('mediaSession' in navigator))return;
+ try{navigator.mediaSession.metadata=new MediaMetadata({title:item.title||'بودكاست',artist:'بودكاست البر — جمعية دار البر',album:'بودكاست اليوم'});navigator.mediaSession.setActionHandler('play',()=>audio.play().catch(()=>{}));navigator.mediaSession.setActionHandler('pause',()=>audio.pause());navigator.mediaSession.setActionHandler('stop',()=>audio.pause());navigator.mediaSession.setActionHandler('previoustrack',()=>{showEpisode(currentIndex-1);playCurrent()});navigator.mediaSession.setActionHandler('nexttrack',()=>nextEpisode(true));}catch(e){}
+}
 function showEpisode(index){
  currentIndex=(index+episodes.length)%episodes.length;
  const item=episodes[currentIndex];
@@ -25,6 +29,7 @@ function showEpisode(index){
  btn.disabled=false;
  btn.textContent='▶ تشغيل الحلقة';
  status.textContent='الحلقة جاهزة للاستماع.';
+ setMediaSession(item);
 }
 async function playCurrent(){
  try{await audio.play();btn.textContent='Ⅱ إيقاف الحلقة';status.textContent='يتم تشغيل الحلقة الآن.'}
@@ -63,6 +68,8 @@ loadFeed().then(data=>{
  source.innerHTML='المصدر: <a href="https://rss.com/podcasts/alber-cultureactivities/" target="_blank" rel="noopener noreferrer">بودكاست البر — جمعية دار البر</a><br>بعد انتهاء الحلقة ستبدأ الحلقة التالية تلقائيًا.';
 }).catch(fail);
 btn.addEventListener('click',()=>{if(audio.paused)playCurrent();else{audio.pause();btn.textContent='▶ استكمال الحلقة';status.textContent='تم إيقاف الحلقة مؤقتًا.'}});
+audio.addEventListener('play',()=>{if('mediaSession' in navigator)navigator.mediaSession.playbackState='playing'});
+audio.addEventListener('pause',()=>{if('mediaSession' in navigator)navigator.mediaSession.playbackState='paused'});
 audio.addEventListener('ended',()=>nextEpisode(true));
 audio.addEventListener('error',()=>{if(episodes.length>1){status.textContent='تعذر تشغيل هذه الحلقة، جارٍ الانتقال للتالية...';nextEpisode(true)}else{status.textContent='تعذر تشغيل الملف الصوتي.'}});
 vol.addEventListener('input',()=>{audio.volume=Number(vol.value)/100;volOut.textContent=vol.value+'%'});
