@@ -1,5 +1,5 @@
 (()=>{
-const FEED='https://media.rss.com/alber-cultureactivities/feed.xml';
+const FEED='https://podcasts.files.bbci.co.uk/p02pc9tn.rss';
 const audio=document.getElementById('podcastAudio');
 const btn=document.getElementById('podcastToggle');
 const status=document.getElementById('podcastStatus');
@@ -14,11 +14,11 @@ let episodes=[],currentIndex=0;
 audio.volume=.75;
 function cleanDescription(value){
  const box=document.createElement('div');box.innerHTML=value||'';
- return (box.textContent||'حلقة صوتية عربية من بودكاست البر.').replace(/\s+/g,' ').trim().slice(0,260);
+ return (box.textContent||'English episode from BBC 6 Minute English.').replace(/\s+/g,' ').trim().slice(0,260);
 }
 function setMediaSession(item){
  if(!('mediaSession' in navigator))return;
- try{navigator.mediaSession.metadata=new MediaMetadata({title:item.title||'بودكاست',artist:'بودكاست البر — جمعية دار البر',album:'بودكاست اليوم'});navigator.mediaSession.setActionHandler('play',()=>audio.play().catch(()=>{}));navigator.mediaSession.setActionHandler('pause',()=>audio.pause());navigator.mediaSession.setActionHandler('stop',()=>audio.pause());navigator.mediaSession.setActionHandler('previoustrack',()=>{showEpisode(currentIndex-1);playCurrent()});navigator.mediaSession.setActionHandler('nexttrack',()=>nextEpisode(true));}catch(e){}
+ try{navigator.mediaSession.metadata=new MediaMetadata({title:item.title||'بودكاست',artist:'BBC Learning English',album:'6 Minute English'});navigator.mediaSession.setActionHandler('play',()=>audio.play().catch(()=>{}));navigator.mediaSession.setActionHandler('pause',()=>audio.pause());navigator.mediaSession.setActionHandler('stop',()=>audio.pause());navigator.mediaSession.setActionHandler('previoustrack',()=>{showEpisode(currentIndex-1);playCurrent()});navigator.mediaSession.setActionHandler('nexttrack',()=>nextEpisode(true));}catch(e){}
 }
 function showEpisode(index){
  currentIndex=(index+episodes.length)%episodes.length;
@@ -28,7 +28,7 @@ function showEpisode(index){
  desc.textContent=cleanDescription(item.description);
  btn.disabled=false;
  btn.textContent='▶ تشغيل الحلقة';
- status.textContent='الحلقة جاهزة للاستماع.';
+ status.textContent='حلقة اليوم جاهزة للاستماع باللغة الإنجليزية.';
  setMediaSession(item);
 }
 async function playCurrent(){
@@ -42,7 +42,7 @@ function nextEpisode(autoplay){
 }
 function fail(){
  status.textContent='تعذر تحميل قائمة الحلقات الآن. حاول تحديث الصفحة لاحقًا.';
- title.textContent='بودكاست اليوم';
+ title.textContent='BBC 6 Minute English';
  btn.disabled=true;
 }
 const cacheKey='ahmedPodcastFeedCache';
@@ -65,7 +65,7 @@ loadFeed().then(data=>{
  if(!episodes.length)throw Error('no audio');
  currentIndex=((day%episodes.length)+episodes.length)%episodes.length;
  showEpisode(currentIndex);
- source.innerHTML='المصدر: <a href="https://rss.com/podcasts/alber-cultureactivities/" target="_blank" rel="noopener noreferrer">بودكاست البر — جمعية دار البر</a><br>بعد انتهاء الحلقة ستبدأ الحلقة التالية تلقائيًا.';
+ source.innerHTML='المصدر: <a href="https://www.bbc.co.uk/learningenglish/english/features/6-minute-english" target="_blank" rel="noopener noreferrer">BBC Learning English – 6 Minute English</a><br>يتم اختيار حلقة مختلفة تلقائيًا كل يوم.';
 }).catch(fail);
 btn.addEventListener('click',()=>{if(audio.paused)playCurrent();else{audio.pause();btn.textContent='▶ استكمال الحلقة';status.textContent='تم إيقاف الحلقة مؤقتًا.'}});
 audio.addEventListener('play',()=>{if('mediaSession' in navigator)navigator.mediaSession.playbackState='playing'});
