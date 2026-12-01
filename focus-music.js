@@ -30,7 +30,7 @@ function makeChord(frequencies,when){
  filter.frequency.setValueAtTime(620,when);
  filter.Q.value=.35;
  bus.gain.setValueAtTime(0,when);
- bus.gain.linearRampToValueAtTime(.20,when+4.5);
+ bus.gain.linearRampToValueAtTime(.75,when+4.5);
  bus.connect(filter);
  filter.connect(master);
  const voices=[];
@@ -39,7 +39,7 @@ function makeChord(frequencies,when){
   const gain=ctx.createGain();
   osc.type='sine';
   osc.frequency.setValueAtTime(hz,when);
-  gain.gain.value=[.22,.17,.13,.09][i];
+  gain.gain.value=[.42,.32,.24,.17][i];
   osc.connect(gain);
   gain.connect(bus);
   osc.start(when);
