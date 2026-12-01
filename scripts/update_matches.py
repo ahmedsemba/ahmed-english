@@ -834,156 +834,139 @@ def attach_yallakora_channels(session, matches, match_date):
         len(yalla_rows), attached,
     )
 
+def parse_bein_matches(session, match_date):
+    """Read today's Arabic fixtures, live scores, and match status from beIN's public match center."""
+    url = "https://www.beinsports.com/ar-mena/نتائج-مباشرة-page_scores"
+    response = session.get(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120.0 Safari/537.36",
+            "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
+            "Referer": "https://www.beinsports.com/ar-mena/",
+        },
+        timeout=30,
+    )
+    response.raise_for_status()
+    soup = BeautifulSoup(response.content, "html.parser")
+    fixtures = []
+    seen = set()
+
+    for file_list in soup.select("div.fileList"):
+        group = file_list.parent
+        heading = group.find("h1") if group else None
+        competition = heading.get_text(" ", strip=True) if heading else ""
+        if not competition:
+            continue
+
+        for wrapper in file_list.select("div.fileInput"):
+            card = wrapper.select_one('[aria-label="بطاقة المباراة"]')
+            if not card:
+                continue
+            teams = [node.get_text(" ", strip=True) for node in card.select(".bng-teamName")]
+            if len(teams) < 2 or not teams[0] or not teams[1]:
+                continue
+
+            score_nodes = card.select(".bng-score")
+            if len(score_nodes) < 2:
+                continue
+            score_values = [node.get_text(" ", strip=True) for node in score_nodes[:2]]
+            middle_live = card.select_one(".bng-live")
+            center_time = card.select_one(".bng-text-center")
+            center_text = (middle_live or center_time).get_text(" ", strip=True) if (middle_live or center_time) else ""
+            normalized_center = normalize(center_text)
+
+            minute = ""
+            minute_match = re.search(r"(\d{1,3})\s*['’′]", center_text)
+            if minute_match:
+                minute = minute_match.group(1)
+
+            if middle_live:
+                if re.search(r"\bFT\b|انتهت|نهاية", center_text, re.IGNORECASE):
+                    status = "انتهت"
+                elif re.search(r"\bHT\b|استراحة", center_text, re.IGNORECASE):
+                    status = "استراحة"
+                else:
+                    status = "مباشر"
+            else:
+                status = "لم تبدأ"
+
+            kickoff_match = re.search(r"\b([01]?\d|2[0-3]):([0-5]\d)\b", center_text)
+            kickoff = kickoff_match.group(0) if kickoff_match else "--:--"
+            home_score = away_score = None
+            if status in ("مباشر", "استراحة", "انتهت"):
+                if all(re.fullmatch(r"\d{1,2}", value or "") for value in score_values):
+                    home_score, away_score = score_values[0], score_values[1]
+
+            team_info = card.select(".team-info")
+            logos = []
+            for info in team_info[:2]:
+                img = info.select_one("img")
+                logos.append((img.get("src") or img.get("data-src") or "") if img else "")
+            while len(logos) < 2:
+                logos.append("")
+
+            identity = "|".join((match_date.isoformat(), competition, teams[0], teams[1]))
+            stable_id = hashlib.sha1(identity.encode("utf-8")).hexdigest()[:16]
+            if stable_id in seen:
+                continue
+            seen.add(stable_id)
+
+            fixtures.append({
+                "id": "bein-" + stable_id,
+                "competition": competition,
+                "league_code": "",
+                "competition_logo": "",
+                "home_team": teams[0],
+                "away_team": teams[1],
+                "home_logo": logos[0],
+                "away_logo": logos[1],
+                "home_score": home_score,
+                "away_score": away_score,
+                "time": kickoff,
+                "status": status,
+                "minute": minute,
+                "channel": "",
+                "round": "",
+                "url": url,
+                "source": "beIN SPORTS",
+            })
+
+    if not fixtures:
+        raise RuntimeError("beIN page loaded but no match cards could be parsed; previous match data was preserved.")
+    fixtures.sort(key=lambda item: item["time"] if item["time"] != "--:--" else "99:99")
+    logging.info("Parsed %s fixtures from beIN Arabic match center for %s.", len(fixtures), match_date)
+    return fixtures
+
+
 def main():
     now = datetime.now(CAIRO)
-    date_key = now.strftime("%Y%m%d")
     session = requests.Session()
     session.headers.update({
-        "User-Agent": "Mozilla/5.0 (compatible; AhmedEnglishFixtures/1.0)",
-        "Accept": "application/json,text/html,*/*",
+        "User-Agent": "Mozilla/5.0 (compatible; AhmedEnglishFixtures/2.0)",
+        "Accept": "text/html,application/xhtml+xml,application/json,*/*",
+        "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
     })
-    matches = []
-    successful_sources = []
-    failures = []
-    used_yallakora_fallback = False
 
-    for league in LEAGUES:
-        url = f"{BASE}/{league}/scoreboard"
-        try:
-            response = session.get(url, params={"dates": date_key}, timeout=20)
-            response.raise_for_status()
-            payload = response.json()
-            successful_sources.append(league)
-            league_items = payload.get("leagues") or []
-            league_name = (league_items[0].get("name") if league_items else "") or LEAGUE_NAMES.get(league, "")
-            for event in payload.get("events") or []:
-                parsed = parse_event(event, league_name, league)
-                if parsed and parsed["id"]:
-                    matches.append(parsed)
-        except Exception as exc:
-            failures.append(f"{league}: {exc}")
-            logging.warning("ESPN source %s failed: %s", league, exc)
+    # beIN is now the authority for today's fixtures, scores, and match status.
+    matches = parse_bein_matches(session, now.date())
 
-    if not successful_sources:
-        raise RuntimeError("All ESPN scoreboard requests failed; previous match data was preserved. " + "; ".join(failures))
-
-    # ESPN is the primary source for fixtures, live scores, and match status.
-    # YallaKora is used only to enrich exact matching fixtures with Arabic names,
-    # Egypt-facing TV channels, and team logos; it cannot overwrite ESPN scores.
-    yallakora_fixtures = parse_yallakora_fixtures(session, now.date())
-    if matches and yallakora_fixtures:
-        if len(matches) < 3 and len(yallakora_fixtures) >= 3:
-            # ESPN can return a technically successful but incomplete scoreboard.
-            # Keep the broader same-day YallaKora fixture list and overlay ESPN data
-            # only for exact team-and-kickoff matches.
-            logging.warning(
-                "ESPN returned only %s fixtures while YallaKora returned %s; "
-                "using YallaKora fixture coverage with exact ESPN score/status overlays.",
-                len(matches), len(yallakora_fixtures),
-            )
-            merge_espn_scores_into_yallakora(yallakora_fixtures, matches)
-            matches = yallakora_fixtures
-            used_yallakora_fallback = True
-        else:
-            enriched = 0
-            for event in matches:
-                candidates = [
-                    row for row in yallakora_fixtures
-                    if row.get("time") == event.get("time")
-                    and same_team_name(event.get("home_team", ""), row.get("home_team", ""))
-                    and same_team_name(event.get("away_team", ""), row.get("away_team", ""))
-                ]
-                if len(candidates) != 1:
-                    continue
-                row = candidates[0]
-                # Keep ESPN's score, status, event ID, and kickoff time authoritative.
-                for key in ("home_team", "away_team", "home_logo", "away_logo", "channel", "round", "url"):
-                    if row.get(key):
-                        event[key] = row[key]
-                if row.get("channel"):
-                    event["channel_source"] = "YallaKora"
-                enriched += 1
-            logging.info("ESPN remains score/status authority; enriched %s exact fixtures with Arabic display data.", enriched)
-    elif not matches and yallakora_fixtures:
-        logging.warning("ESPN returned no fixtures; using YallaKora as a temporary fallback.")
-        matches = yallakora_fixtures
-    elif not matches:
-        logging.warning("ESPN and YallaKora unavailable; trying Btolat for Egyptian fixtures.")
-        matches.extend(parse_btolat_egypt_fixtures(session))
-        for match in matches:
-            match["channel"] = ""
-            match.pop("channel_source", None)
-        attach_yallakora_channels(session, matches, now.date())
-
-    unique = {match["id"]: match for match in matches}
-    matches = sorted(unique.values(), key=lambda item: item["time"])
-
-    # Fail closed when all broad fixture sources are unavailable and ESPN returns
-    # only a tiny partial list. Never publish that partial list over a full schedule.
-    if len(matches) < 3 and (failures or not yallakora_fixtures):
-        raise RuntimeError(
-            f"Incomplete fixture fetch: only {len(matches)} matches; "
-            f"ESPN failures={len(failures)}, YallaKora fixtures={len(yallakora_fixtures)}. "
-            "Previous published match data was preserved."
-        )
-
-    # Never replace a healthy same-day fixture list with a suspiciously tiny fallback.
-    # YallaKora can occasionally return an incomplete/empty page while ESPN still works.
-    previous_payload = {}
+    # Keep Egypt-facing TV channel labels when YallaKora has an exact team/time match.
     try:
-        if OUTPUT.exists():
-            previous_payload = json.loads(OUTPUT.read_text(encoding="utf-8"))
+        attach_yallakora_channels(session, matches, now.date())
     except Exception as exc:
-        logging.warning("Could not read previous match data: %s", exc)
-
-    same_day_previous = (
-        previous_payload.get("date") == now.strftime("%Y-%m-%d")
-        and isinstance(previous_payload.get("matches"), list)
-    )
-    previous_matches = previous_payload.get("matches", []) if same_day_previous else []
-    suspiciously_small = (
-        same_day_previous
-        and len(previous_matches) >= 4
-        and len(matches) < max(3, int(len(previous_matches) * 0.6))
-    )
-    if suspiciously_small:
-        logging.warning(
-            "Only %s ESPN fixtures were fetched versus %s in the last good same-day list; "
-            "preserving fixture coverage and overlaying only exact ESPN score/status matches.",
-            len(matches), len(previous_matches),
-        )
-        # Retain broad fixture coverage, but update each match only when ESPN identifies
-        # the exact same teams and Cairo kickoff time. The secondary detail refresh below
-        # skips any match whose score/status has been confirmed by ESPN.
-        merge_espn_scores_into_yallakora(previous_matches, matches)
-        matches = previous_matches
-        successful_sources = sorted(set(previous_payload.get("coverage", [])) | set(successful_sources))
-        # A retained fixture list must not retain an unverified LIVE label.
-        # The detail-page refresh below can positively confirm the current state.
-        for match in matches:
-            if match.get("status") == "مباشر" and match.get("score_source") != "ESPN":
-                match["status"] = "الحالة غير مؤكدة"
-                match["status_note"] = "تعذر تأكيد الحالة من قائمة المباريات الحالية"
-    # Always stamp the actual scrape time, including fallback runs.
-
-    # Recheck started/finished YallaKora fixtures on every scheduled cycle.
-    refresh_yallakora_match_details(session, matches, now)
+        logging.warning("Optional YallaKora channel enrichment failed: %s", exc)
 
     payload = {
-        "source": "YallaKora fixture coverage; ESPN scores and match status overlaid only when teams and kickoff time match exactly" if (suspiciously_small or used_yallakora_fallback) else
-                  "ESPN primary scores and match status; YallaKora Arabic team names and Egypt-facing channels",
-        "source_url": previous_payload.get("source_url") if suspiciously_small else
-                      "https://www.yallakora.com/matches-center",
+        "source": "beIN SPORTS Arabic match center; YallaKora used only for optional broadcaster labels",
+        "source_url": "https://www.beinsports.com/ar-mena/نتائج-مباشرة-page_scores",
         "date": now.strftime("%Y-%m-%d"),
         "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "count": len(matches),
-        "coverage": successful_sources,
+        "coverage": ["beIN SPORTS"],
         "matches": matches,
     }
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Saved {len(matches)} selected matches with kickoff times, statuses, and scores.")
-    if failures:
-        print("Unavailable competitions: " + "; ".join(failures))
+    print(f"Saved {len(matches)} fixtures from beIN with scores/status where published.")
 
 if __name__ == "__main__":
     main()
