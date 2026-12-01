@@ -12,6 +12,7 @@
 
   let qiblaBearing = null;
   let filteredHeading = null;
+  let displayedHeading = null;
   let activeOrientationEvent = null;
   let fallbackTimer = null;
   let noReadingTimer = null;
@@ -41,15 +42,30 @@
 
     if (filteredHeading === null) {
       filteredHeading = target;
-    } else {
-      const difference = angleDifference(target, filteredHeading);
-      // Ignore tiny sensor noise and smooth the remaining movement.
-      if (Math.abs(difference) < 0.45) return;
-      filteredHeading = normalize(filteredHeading + difference * 0.20);
+      displayedHeading = target;
+      compass.style.transform = 'rotate(' + (-displayedHeading).toFixed(1) + 'deg)';
+      headingEl.textContent = Math.round(displayedHeading) + '°';
+      lastReadingAt = Date.now();
+      statusEl.textContent = 'البوصلة تعمل — لف الهاتف ببطء حتى تصبح علامة الكعبة أمامك.';
+      return;
     }
 
-    compass.style.transform = 'rotate(' + (-filteredHeading).toFixed(1) + 'deg)';
-    headingEl.textContent = Math.round(filteredHeading) + '°';
+    const difference = angleDifference(target, filteredHeading);
+    // Ignore small magnetic-sensor fluctuations, then apply stronger smoothing.
+    if (Math.abs(difference) < 1.6) {
+      lastReadingAt = Date.now();
+      return;
+    }
+
+    filteredHeading = normalize(filteredHeading + difference * 0.12);
+    const visibleDifference = angleDifference(filteredHeading, displayedHeading);
+    // Update the graphic only after a meaningful change to prevent screen shimmer.
+    if (Math.abs(visibleDifference) >= 1.0) {
+      displayedHeading = filteredHeading;
+      compass.style.transform = 'rotate(' + (-displayedHeading).toFixed(1) + 'deg)';
+      headingEl.textContent = Math.round(displayedHeading) + '°';
+    }
+
     lastReadingAt = Date.now();
     statusEl.textContent = 'البوصلة تعمل — لف الهاتف ببطء حتى تصبح علامة الكعبة أمامك.';
   }
