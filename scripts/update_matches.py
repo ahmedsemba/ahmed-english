@@ -587,133 +587,133 @@ def parse_bein_matches(session, match_date):
 
 
 def parse_winwin_matches(session, match_date):
-    """Parse server-rendered match cards from Winwin's Arabic fixtures page."""
-    url = "https://www.winwin.com/كرة-قدم/مواعيد-ونتائج-مباريات-اليوم-بث-مباشر"
-    response = session.get(url, timeout=30)
+    """Read fixtures and broadcast channels from Winwin's public JSON endpoint."""
+    date_text = match_date.isoformat()
+    date_compact = match_date.strftime("%Y%m%d")
+    next_day = match_date + timedelta(days=1)
+    from_value = date_text + "T05:00:00Z"
+    to_value = next_day.isoformat() + "T05:00:00Z"
+    endpoint = "https://www.winwin.com/api/component_data/match_landing_section/82053"
+    params = {
+        "path": "/matches",
+        "v": "01",
+        "date": date_compact,
+        "from": from_value,
+        "to": to_value,
+    }
+    response = session.get(endpoint, params=params, timeout=30)
     response.raise_for_status()
-    soup = BeautifulSoup(response.content, "html.parser")
+    try:
+        data = response.json()
+    except ValueError as exc:
+        raise RuntimeError("Winwin match API did not return valid JSON.") from exc
+    if not isinstance(data, list):
+        raise RuntimeError("Winwin match API returned an unexpected data shape.")
+
+    # The live-progress endpoint is updated separately and provides the freshest
+    # score/minute values for matches currently in progress.
+    live_updates = {}
+    try:
+        live_response = session.get("https://www.winwin.com/api/live-match-progress", timeout=20)
+        live_response.raise_for_status()
+        live_payload = live_response.json()
+        for item in (live_payload.get("matches") or []):
+            live_updates[str(item.get("id"))] = item
+    except Exception as exc:
+        logging.warning("Winwin live progress endpoint unavailable; using fixture API values: %s", exc)
+
     fixtures = []
     seen = set()
-    expected_date = match_date.isoformat()
+    status_map = {
+        "live": "مباشر",
+        "upcoming": "لم تبدأ",
+        "finished": "انتهت",
+        "ended": "انتهت",
+        "postponed": "تأجلت",
+        "cancelled": "ألغيت",
+        "canceled": "ألغيت",
+        "half_time": "استراحة",
+    }
 
-    for card in soup.select("div.app-match-card"):
-        link = card.select_one(":scope > a[href]")
-        if not link:
-            link = card.select_one("a[href]")
-        href = (link.get("href") or "").strip() if link else ""
-        if expected_date not in href:
-            continue
+    for group in data:
+        league = group.get("league") or {}
+        matches = group.get("matches") or []
+        for item in matches:
+            if item.get("date") and item.get("date") != date_text:
+                continue
+            match_id = str(item.get("id") or "")
+            if not match_id or match_id in seen:
+                continue
+            seen.add(match_id)
 
-        team_nodes = [
-            node for node in card.select("p")
-            if any("line-clamp-3" in str(cls) or "line-clamp-2" in str(cls) for cls in (node.get("class") or []))
-        ]
-        team_names = [node.get_text(" ", strip=True) for node in team_nodes if node.get_text(" ", strip=True)]
-        if len(team_names) < 2:
-            continue
-        home_team, away_team = team_names[0], team_names[1]
+            team1 = item.get("team1") or {}
+            team2 = item.get("team2") or {}
+            home_name = (team1.get("name") or "").strip()
+            away_name = (team2.get("name") or "").strip()
+            if not home_name or not away_name:
+                continue
 
-        banner = card.select_one(".bg-gray-50 p")
-        banner_text = banner.get_text(" ", strip=True) if banner else ""
-        competition = banner_text.split("|", 1)[0].strip() if banner_text else ""
-        if not competition:
-            heading = card.find_previous(["h2", "h3"])
-            competition = heading.get_text(" ", strip=True) if heading else "مباريات أخرى"
-
-        score_nodes = []
-        for node in card.select("p"):
-            classes = node.get("class") or []
-            if any("text-[2rem]" in str(cls) for cls in classes):
-                value = node.get_text(" ", strip=True)
-                if re.fullmatch(r"\d{1,2}", value):
-                    score_nodes.append(value)
-        score_nodes = score_nodes[:2]
-
-        card_text = card.get_text(" ", strip=True)
-        normalized = normalize(card_text)
-        minute_match = re.search(r"['’′]\s*([0-9٠-٩۰-۹]{1,3})", card_text)
-        if minute_match:
-            minute = minute_match.group(1).translate(str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789"))
-            status = "مباشر"
-        else:
-            minute = ""
-            if re.search(r"انتهت|نهائي|\bft\b|full time", normalized, re.IGNORECASE):
-                status = "انتهت"
-            elif re.search(r"تاجلت|تأجلت", card_text):
-                status = "تأجلت"
-            elif re.search(r"الغيت|ألغيت", card_text):
-                status = "ألغيت"
-            elif re.search(r"استراحة|\bht\b", normalized, re.IGNORECASE):
+            live = live_updates.get(match_id) or {}
+            raw_status = str(live.get("status") or item.get("status") or "").lower()
+            period = str(live.get("period") or item.get("period") or "").lower()
+            if period in ("half_time", "halftime", "break"):
                 status = "استراحة"
             else:
-                status = "لم تبدأ"
+                status = status_map.get(raw_status, "الحالة غير متاحة")
 
-        time_match = re.search(r"\b([01]?[0-9]|2[0-3]):([0-5][0-9])\b", card_text)
-        kickoff = time_match.group(0) if time_match else "--:--"
-        home_score = away_score = None
-        if status in ("مباشر", "استراحة", "انتهت") and len(score_nodes) == 2:
-            home_score, away_score = score_nodes
+            home_score = live.get("team1Score", item.get("team1Score"))
+            away_score = live.get("team2Score", item.get("team2Score"))
+            minute = live.get("minuteLabel") or item.get("minuteLabel") or ""
+            if not minute:
+                minute_value = live.get("minuteTotal", item.get("minuteTotal"))
+                minute = str(minute_value) if minute_value is not None else ""
 
-        channel_names = []
-        channel_strip = card.select_one(".bg-secondary-10")
-        if channel_strip:
-            for img in channel_strip.select("img[alt]"):
-                name = (img.get("alt") or "").strip()
-                if name and name.lower() not in ("icon", "tv", "television") and name not in channel_names:
-                    channel_names.append(name)
+            channels = []
+            for channel in item.get("matchChannels") or []:
+                name = (channel.get("name") or "").strip()
+                if name and re.search(r"[\u0600-\u06ff]", name) and name not in channels:
+                    channels.append(name)
 
-        logos = []
-        for team_node in team_nodes[:2]:
-            container = team_node.parent
-            img = container.select_one("img") if container else None
-            logos.append((img.get("src") or img.get("data-src") or "") if img else "")
-        while len(logos) < 2:
-            logos.append("")
-
-        match_id = re.search(r"-((?:19|20)\d{2}-\d{2}-\d{2})$", href)
-        stable_id = hashlib.sha1((expected_date + "|" + href).encode("utf-8")).hexdigest()[:16]
-        if stable_id in seen:
-            continue
-        seen.add(stable_id)
-
-        round_name = banner_text.split("|", 1)[1].strip() if "|" in banner_text else ""
-        fixtures.append({
-            "id": "winwin-" + stable_id,
-            "competition": competition,
-            "league_code": "",
-            "competition_logo": "",
-            "home_team": home_team,
-            "away_team": away_team,
-            "home_logo": logos[0],
-            "away_logo": logos[1],
-            "home_score": home_score,
-            "away_score": away_score,
-            "time": kickoff,
-            "status": status,
-            "minute": minute,
-            "channel": "، ".join(channel_names),
-            "round": round_name,
-            "url": href if href.startswith("http") else "https://www.winwin.com" + href,
-            "source": "Winwin",
-        })
+            match_link = item.get("link") or ""
+            match_url = match_link if match_link.startswith("http") else "https://www.winwin.com" + match_link if match_link.startswith("/") else endpoint
+            league_name = (league.get("name") or "").strip() or "مباريات أخرى"
+            fixtures.append({
+                "id": "winwin-" + match_id,
+                "competition": league_name,
+                "league_code": "",
+                "competition_logo": league.get("logo") or "",
+                "home_team": home_name,
+                "away_team": away_name,
+                "home_logo": team1.get("logo") or "",
+                "away_logo": team2.get("logo") or "",
+                "home_score": home_score,
+                "away_score": away_score,
+                "time": item.get("kickoffTime") or "--:--",
+                "status": status,
+                "minute": str(minute),
+                "channel": "، ".join(channels),
+                "round": item.get("leagueStage") or "",
+                "url": match_url,
+                "source": "Winwin",
+            })
 
     if not fixtures:
         diagnostic = {
             "http_status": response.status_code,
             "content_type": response.headers.get("Content-Type", ""),
             "body_bytes": len(response.content),
-            "page_title": soup.title.get_text(" ", strip=True) if soup.title else "",
-            "match_cards": len(soup.select("div.app-match-card")),
-            "date_links": sum(1 for a in soup.select("div.app-match-card a[href]") if expected_date in (a.get("href") or "")),
-            "team_name_nodes": sum(1 for p in soup.select("div.app-match-card p") if any("line-clamp" in str(cls) for cls in (p.get("class") or []))),
-            "keyword_counts": {term: response.text.count(term) for term in ("app-match-card", "مباريات اليوم", "مالي تحت 17 سنة", "لم تبدأ", "مباشر", "match-card", "ng-server-context")},
-            "body_excerpt": response.text[max(0, response.text.find("مباريات اليوم") - 250):max(0, response.text.find("مباريات اليوم") - 250) + 1800] if "مباريات اليوم" in response.text else response.text[:1800],
+            "top_level_type": type(data).__name__,
+            "league_groups": len(data),
+            "matches_in_payload": sum(len(group.get("matches") or []) for group in data if isinstance(group, dict)),
+            "live_updates": len(live_updates),
+            "date": date_text,
         }
-        logging.error("Winwin parser diagnostics: %s", json.dumps(diagnostic, ensure_ascii=False))
-        raise RuntimeError("Winwin returned no parseable fixtures for today; previous match data was preserved.")
+        logging.error("Winwin API diagnostics: %s", json.dumps(diagnostic, ensure_ascii=False))
+        raise RuntimeError("Winwin API returned no fixtures for today; previous match data was preserved.")
 
     fixtures.sort(key=lambda item: item["time"] if item["time"] != "--:--" else "99:99")
-    logging.info("Parsed %s fixtures from Winwin for %s.", len(fixtures), match_date)
+    logging.info("Parsed %s fixtures from Winwin JSON API for %s; refreshed %s live matches.",
+                 len(fixtures), match_date, len(live_updates))
     return fixtures
 
 def main():
