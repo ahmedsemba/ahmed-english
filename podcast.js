@@ -36,7 +36,7 @@ function showEpisode(index){
  if(!audioUrl){status.textContent='رابط الحلقة الصوتية غير متاح.';btn.disabled=true;return;}
  audio.pause();
  audio.removeAttribute('src');
- audio.src=audioUrl.replace(/^http:/i,'https:');
+ audio.src=audioUrl.replace(/^http:/i,'https:').replace('/proto/http/','/proto/https/');
  audio.load();
  title.textContent=item.title||'حلقة بودكاست';
  desc.textContent=cleanDescription(item.description);
@@ -84,7 +84,7 @@ loadFeed().then(data=>{
  if(!episodes.length)throw Error('no playable episodes');
  currentIndex=((day%episodes.length)+episodes.length)%episodes.length;
  showEpisode(currentIndex);
- source.innerHTML='المصدر: <a href="https://www.bbc.co.uk/learningenglish/english/features/6-minute-english" target="_blank" rel="noopener noreferrer">BBC Learning English – 6 Minute English</a><br>يتم اختيار حلقة مختلفة تلقائيًا كل يوم.';
+ source.innerHTML='المصدر: <a href="'+(episodes[currentIndex].link||'https://www.bbc.co.uk/learningenglish/english/features/6-minute-english')+'" target="_blank" rel="noopener noreferrer">افتح الحلقة على موقع BBC</a><br>يتم اختيار حلقة مختلفة تلقائيًا كل يوم.';
 }).catch(()=>{
  status.textContent='تعذر تحميل قائمة الحلقات الآن. تحقق من الإنترنت ثم أعد فتح الصفحة.';
  title.textContent='BBC 6 Minute English';
@@ -104,7 +104,7 @@ audio.addEventListener('error',()=>{
  if(changingEpisode)return;
  changingEpisode=true;
  btn.textContent='▶ إعادة المحاولة';
- status.textContent='تعذر تحميل الملف الصوتي من المصدر. جرّب إعادة المحاولة أو افتح مصدر BBC.';
+ status.textContent='تعذر تحميل الصوت (رمز الخطأ: '+(audio.error?audio.error.code:'غير معروف')+'). جرّب مرة أخرى أو افتح صفحة الحلقة في BBC.';
  changingEpisode=false;
 });
 vol.addEventListener('input',()=>{
