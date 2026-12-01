@@ -845,6 +845,7 @@ def main():
     matches = []
     successful_sources = []
     failures = []
+    used_yallakora_fallback = False
 
     for league in LEAGUES:
         url = f"{BASE}/{league}/scoreboard"
@@ -871,25 +872,38 @@ def main():
     # Egypt-facing TV channels, and team logos; it cannot overwrite ESPN scores.
     yallakora_fixtures = parse_yallakora_fixtures(session, now.date())
     if matches and yallakora_fixtures:
-        enriched = 0
-        for event in matches:
-            candidates = [
-                row for row in yallakora_fixtures
-                if row.get("time") == event.get("time")
-                and same_team_name(event.get("home_team", ""), row.get("home_team", ""))
-                and same_team_name(event.get("away_team", ""), row.get("away_team", ""))
-            ]
-            if len(candidates) != 1:
-                continue
-            row = candidates[0]
-            # Keep ESPN's score, status, event ID, and kickoff time authoritative.
-            for key in ("home_team", "away_team", "home_logo", "away_logo", "channel", "round", "url"):
-                if row.get(key):
-                    event[key] = row[key]
-            if row.get("channel"):
-                event["channel_source"] = "YallaKora"
-            enriched += 1
-        logging.info("ESPN remains score/status authority; enriched %s exact fixtures with Arabic display data.", enriched)
+        if len(matches) < 3 and len(yallakora_fixtures) >= 3:
+            # ESPN can return a technically successful but incomplete scoreboard.
+            # Keep the broader same-day YallaKora fixture list and overlay ESPN data
+            # only for exact team-and-kickoff matches.
+            logging.warning(
+                "ESPN returned only %s fixtures while YallaKora returned %s; "
+                "using YallaKora fixture coverage with exact ESPN score/status overlays.",
+                len(matches), len(yallakora_fixtures),
+            )
+            merge_espn_scores_into_yallakora(yallakora_fixtures, matches)
+            matches = yallakora_fixtures
+            used_yallakora_fallback = True
+        else:
+            enriched = 0
+            for event in matches:
+                candidates = [
+                    row for row in yallakora_fixtures
+                    if row.get("time") == event.get("time")
+                    and same_team_name(event.get("home_team", ""), row.get("home_team", ""))
+                    and same_team_name(event.get("away_team", ""), row.get("away_team", ""))
+                ]
+                if len(candidates) != 1:
+                    continue
+                row = candidates[0]
+                # Keep ESPN's score, status, event ID, and kickoff time authoritative.
+                for key in ("home_team", "away_team", "home_logo", "away_logo", "channel", "round", "url"):
+                    if row.get(key):
+                        event[key] = row[key]
+                if row.get("channel"):
+                    event["channel_source"] = "YallaKora"
+                enriched += 1
+            logging.info("ESPN remains score/status authority; enriched %s exact fixtures with Arabic display data.", enriched)
     elif not matches and yallakora_fixtures:
         logging.warning("ESPN returned no fixtures; using YallaKora as a temporary fallback.")
         matches = yallakora_fixtures
@@ -956,7 +970,7 @@ def main():
     refresh_yallakora_match_details(session, matches, now)
 
     payload = {
-        "source": "YallaKora fixture coverage and Arabic names/channels; ESPN scores and match status when teams and kickoff time match exactly" if suspiciously_small else
+        "source": "YallaKora fixture coverage; ESPN scores and match status overlaid only when teams and kickoff time match exactly" if (suspiciously_small or used_yallakora_fallback) else
                   "ESPN primary scores and match status; YallaKora Arabic team names and Egypt-facing channels",
         "source_url": previous_payload.get("source_url") if suspiciously_small else
                       "https://www.yallakora.com/matches-center",
