@@ -9,6 +9,12 @@ const audio=new Audio('https://commons.wikimedia.org/wiki/Special:Redirect/file/
 audio.preload='none';
 audio.loop=true;
 audio.volume=0.18;
+// Expose playback controls and track details on the phone lock screen where supported.
+if('mediaSession' in navigator){
+ try{navigator.mediaSession.metadata=new MediaMetadata({title:'Mozart — Andante',artist:'Wolfgang Amadeus Mozart',album:'Piano Concerto No. 21'});navigator.mediaSession.setActionHandler('play',()=>audio.play().catch(()=>{}));navigator.mediaSession.setActionHandler('pause',()=>audio.pause());navigator.mediaSession.setActionHandler('stop',()=>audio.pause());}catch(e){}
+}
+audio.addEventListener('play',()=>{if('mediaSession' in navigator)navigator.mediaSession.playbackState='playing'});
+audio.addEventListener('pause',()=>{if('mediaSession' in navigator)navigator.mediaSession.playbackState='paused'});
 mood.textContent='موزارت — Andante';
 desc.textContent='الحركة الهادئة من كونشيرتو البيانو رقم 21 لموزارت، بتسجيل كلاسيكي ناعم.';
 range.value='18';
