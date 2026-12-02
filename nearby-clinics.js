@@ -107,7 +107,7 @@
     setStatus('تم العثور على '+places.length+' منشأة صحية مسجلة ضمن نطاق 10 كم. المستشفيات تظهر أولًا، ثم باقي الأماكن، مع ترتيب كل مجموعة حسب الأقرب.');
   }
   async function searchNearby(lat,lon){
-    setStatus('تم تحديد موقعك. جارٍ البحث عن العيادات والمستشفيات في نطاق 10 كم...');
+    setStatus('تم تحديد موقعك. جارٍ البحث عن العيادات والمستشفيات القريبة...');
     try {
       const places = await fetchPlaces(lat,lon);
       renderPlaces(places,lat,lon);
