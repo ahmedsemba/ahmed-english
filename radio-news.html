@@ -15,14 +15,37 @@
 <main class="station-wrap">
 <header class="station-hero"><div class="station-icon">🌍</div><h1>الأخبار العربية</h1><p>استمع إلى نشرات إخبارية عربية متجددة على مدار اليوم.</p></header>
 <section class="station-card" aria-label="مشغل الأخبار العربية">
-<h2>إذاعة الأخبار كل 5 دقائق – العربية</h2><span class="station-live">● بث مباشر</span>
+<h2>العربية FM</h2><span class="station-live">● بث مباشر</span>
 <audio id="arabicNewsPlayer" class="station-player" controls preload="none" playsinline>
-<source src="https://replaynewsar.ice.infomaniak.ch/replaynewsar-128.mp3" type="audio/mpeg">
+<source src="https://fm.alarabiya.net/fm/myStream/playlist.m3u8" type="application/vnd.apple.mpegurl">
 متصفحك لا يدعم تشغيل الصوت.
 </audio>
 <p class="station-note">اضغط تشغيل للاستماع، ويمكنك التحكم في مستوى الصوت والإيقاف من المشغل.</p>
 </section>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
+<script>
+(() => {
+  const audio = document.getElementById("arabicNewsPlayer");
+  const streamUrl = "https://fm.alarabiya.net/fm/myStream/playlist.m3u8";
+  if (!audio) return;
+
+  // Safari يدعم HLS مباشرة، بينما نستخدم HLS.js للمتصفحات الأخرى.
+  if (audio.canPlayType("application/vnd.apple.mpegurl")) {
+    audio.src = streamUrl;
+  } else if (window.Hls && Hls.isSupported()) {
+    const hls = new Hls();
+    hls.loadSource(streamUrl);
+    hls.attachMedia(audio);
+    audio.addEventListener("play", () => {
+      if (audio.paused === false) hls.startLoad();
+    }, { once: true });
+  } else {
+    const note = document.querySelector(".station-note");
+    if (note) note.textContent = "المتصفح لا يدعم تشغيل البث المباشر. جرّب فتح الصفحة من متصفح حديث.";
+  }
+})();
+</script>
 <script type="module" src="platform.js"></script>
 
 <script>
@@ -34,7 +57,7 @@
     if ("MediaMetadata" in window) {
       session.metadata = new MediaMetadata({
         title: "الأخبار العربية",
-        artist: "إذاعة الأخبار كل 5 دقائق – العربية",
+        artist: "العربية FM",
         album: "منصة مستر أحمد السيد"
       });
     }
