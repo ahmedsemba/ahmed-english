@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اللعب | منصة مستر أحمد السيد</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png">
+<meta name="theme-color" content="#102a43">
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="games.css">
+<script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light');})();</script>
+<style>.game-switch{display:none!important}</style></head>
+<body data-page="games">
+<div class="site-top-bar"><a href="index.html" class="top-back-btn">← العودة للألعاب</a><span class="top-page-badge">🎮 اللعب</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
+<main class="container games-container">
+<header class="games-hero"><span class="games-kicker">PLAY • THINK • HAVE FUN</span><h1>وقت التحدّي والمرح! 🎯</h1><p>اختار لعبتك والعب مع صديق أو تحدّى الكمبيوتر! 🤖</p></header>
+<nav class="game-switch" aria-label="اختيار اللعبة">
+<button id="chooseXO" class="active" type="button" aria-pressed="true">⭕ إكس أو</button>
+<button id="chooseConnect" type="button" aria-pressed="false">🔴 كونيكت 4</button>
+</nav>
+
+<h2 id="gameTitle" class="active-game-title">⭕ لعبة إكس أو</h2>
+<div id="gameNotice" class="game-notice" role="status" aria-live="polite">اللاعب X يبدأ. بالتوفيق!</div>
+<section id="xoPanel" class="play-panel">
+<div class="game-toolbar"><div class="game-options"><label class="game-mode-label" for="xoMode">طريقة اللعب</label><select id="xoMode" class="game-select"><option value="local">لاعبان على نفس الجهاز</option><option value="computer">ضد الكمبيوتر</option></select><label class="game-mode-label" for="xoDifficulty">المستوى</label><select id="xoDifficulty" class="game-select"><option value="easy">سهل</option><option value="medium" selected>متوسط</option><option value="hard">صعب</option></select></div><button id="newXO" class="action-btn" type="button">لعبة جديدة ↻</button></div>
+<div class="score-strip"><span id="xPlayerLabel">اللاعب X: <b id="xScore">0</b></span><span>تعادل: <b id="xoDraws">0</b></span><span id="oPlayerLabel">اللاعب O: <b id="oScore">0</b></span></div>
+<div id="xoBoard" class="xo-board" role="group" aria-label="لوحة إكس أو"></div>
+<p class="game-hint">اضغط على مربع فارغ لوضع علامتك. أول لاعب يكمل 3 علامات متصلة يفوز.</p>
+</section>
+<section id="connectPanel" class="play-panel" hidden>
+<div class="game-toolbar"><div class="game-options"><label class="game-mode-label" for="connectMode">طريقة اللعب</label><select id="connectMode" class="game-select"><option value="local">لاعبان على نفس الجهاز</option><option value="computer">ضد الكمبيوتر</option></select><label class="game-mode-label" for="connectDifficulty">المستوى</label><select id="connectDifficulty" class="game-select"><option value="easy">سهل</option><option value="medium" selected>متوسط</option><option value="hard">صعب</option></select></div><button id="newConnect" class="action-btn" type="button">لعبة جديدة ↻</button></div>
+<div class="score-strip"><span id="redPlayerLabel">الأحمر: <b id="redScore">0</b></span><span>تعادل: <b id="connectDraws">0</b></span><span id="yellowPlayerLabel">الأصفر: <b id="yellowScore">0</b></span></div>
+<div class="connect-wrap"><div id="connectBoard" class="connect-board" role="group" aria-label="لوحة كونيكت 4"></div></div>
+<p class="game-hint">اختار عمودًا لإسقاط القرص. أول لاعب يوصل 4 أقراص متصلة أفقيًا أو رأسيًا أو قطريًا يفوز.</p>
+</section>
+<p class="games-note">الألعاب للترفيه وتنشيط التفكير، ولا تؤثر على درجات الطالب أو متابعته الدراسية.</p>
+</main>
+<script type="module" src="platform.js"></script><script src="games.js?v=separate-pages-1" defer></script>
+</body></html>
