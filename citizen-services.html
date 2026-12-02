@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>خدمات المواطن | منصة مستر أحمد السيد</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="logo.png">
+  <meta name="theme-color" content="#102a43">
+  <link rel="stylesheet" href="app.css">
+  <script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light')})();</script>
+  <style>
+    .directory-wrap{width:min(100% - 24px,900px);margin:22px auto 40px}
+    .directory-hero,.directory-section{background:var(--bg-surface);border:1px solid var(--border-color);border-radius:18px;padding:20px;box-shadow:var(--shadow-sm);margin-bottom:14px}
+    .directory-hero{text-align:center;background:linear-gradient(135deg,var(--bg-surface),var(--bg-surface-alt))}
+    .directory-icon{font-size:42px}.directory-hero h1{font-size:24px;margin:8px 0}.directory-hero p,.directory-note{color:var(--text-muted);font-size:13px;line-height:1.9;margin:6px 0}
+    .directory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+    .directory-link{display:flex;align-items:center;gap:12px;min-height:76px;padding:13px;background:var(--bg-surface-alt);border:1px solid var(--border-color);border-radius:13px;color:var(--text-main);text-decoration:none}
+    .directory-link:hover{border-color:var(--accent-teal);background:var(--bg-card-hover);transform:translateY(-1px)}
+    .directory-link-icon{font-size:25px;flex:0 0 34px;text-align:center}.directory-link strong{display:block;font-size:14px}.directory-link small{display:block;color:var(--text-muted);font-size:11px;margin-top:2px}
+    .directory-primary{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:var(--accent-teal);color:#042f2e;text-decoration:none;font-weight:900;padding:11px 20px;border-radius:11px;margin-top:12px}
+    .directory-section h2{font-size:18px;margin:0 0 6px}
+    .directory-warning{padding:12px;border-radius:12px;background:var(--bg-surface-alt);border:1px solid var(--border-color);font-size:12px;line-height:1.9;color:var(--text-sub);margin-top:14px}
+    @media(max-width:520px){.directory-hero,.directory-section{padding:15px}.directory-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body data-page="citizen-services">
+  <div class="site-top-bar">
+    <a href="index.html" class="top-back-btn">← العودة للرئيسية</a>
+    <span class="top-page-badge">🇪🇬 خدمات المواطن</span>
+    <div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div>
+  </div>
+  <main class="directory-wrap">
+    <header class="directory-hero">
+      <div class="directory-icon" aria-hidden="true">🇪🇬</div>
+      <h1>خدمات مصر الرقمية</h1>
+      <p>دليل مبسط للوصول إلى الخدمات الحكومية الإلكترونية. اختر نوع الخدمة، ثم انتقل إلى منصة مصر الرقمية الرسمية لمعرفة المتطلبات واستكمال الإجراءات.</p>
+      <a class="directory-primary" href="https://digital.gov.eg/" target="_blank" rel="noopener noreferrer">افتح منصة مصر الرقمية الرسمية ↗</a>
+    </header>
+
+    <section class="directory-section">
+      <h2>الخدمات الحكومية التي يمكنك البحث عنها</h2>
+      <p class="directory-note">اضغط على القسم لفتح المنصة الرسمية، ثم اختر الخدمة المتاحة وسجّل الدخول هناك إذا طُلب منك ذلك.</p>
+      <nav class="directory-grid" aria-label="أقسام خدمات مصر الرقمية">
+        <a class="directory-link" href="https://digital.gov.eg/" target="_blank" rel="noopener noreferrer"><span class="directory-link-icon">🪪</span><span><strong>الأحوال المدنية</strong><small>خدمات وطلبات الوثائق الشخصية</small></span></a>
+        <a class="directory-link" href="https://digital.gov.eg/" target="_blank" rel="noopener noreferrer"><span class="directory-link-icon">🚗</span><span><strong>المرور والمركبات</strong><small>خدمات متعلقة بالمركبات والمرور</small></span></a>
+        <a class="directory-link" href="https://digital.gov.eg/" target="_blank" rel="noopener noreferrer"><span class="directory-link-icon">🧾</span><span><strong>التموين</strong><small>خدمات بطاقة التموين</small></span></a>
+        <a class="directory-link" href="https://digital.gov.eg/" target="_blank" rel="noopener noreferrer"><span class="directory-link-icon">✍️</span><span><strong>التوثيق والشهر العقاري</strong><small>خدمات التوثيق والمعاملات الرسمية</small></span></a>
+        <a class="directory-link" href="https://digital.gov.eg/" target="_blank" rel="noopener noreferrer"><span class="directory-link-icon">🏠</span><span><strong>التسجيل العقاري</strong><small>خدمات مرتبطة بالعقارات والتسجيل</small></span></a>
+        <a class="directory-link" href="https://digital.gov.eg/" target="_blank" rel="noopener noreferrer"><span class="directory-link-icon">🏢</span><span><strong>السجل التجاري</strong><small>خدمات السجل التجاري للأعمال</small></span></a>
+        <a class="directory-link" href="https://digital.gov.eg/" target="_blank" rel="noopener noreferrer"><span class="directory-link-icon">🛡️</span><span><strong>التأمينات الاجتماعية</strong><small>خدمات التأمينات والاستعلامات</small></span></a>
+        <a class="directory-link" href="https://digital.gov.eg/" target="_blank" rel="noopener noreferrer"><span class="directory-link-icon">⚖️</span><span><strong>القضايا والمحاكم</strong><small>خدمات قضائية إلكترونية متاحة</small></span></a>
+        <a class="directory-link" href="https://digital.gov.eg/" target="_blank" rel="noopener noreferrer"><span class="directory-link-icon">📄</span><span><strong>النيابة العامة</strong><small>خدمات إلكترونية مرتبطة بالنيابة</small></span></a>
+      </nav>
+      <div class="directory-warning">هذه الصفحة دليل للوصول وليست جهة حكومية. لا تدخل الرقم القومي أو كلمات المرور أو بيانات الدفع هنا؛ أدخلها فقط على منصة مصر الرقمية الرسمية بعد التأكد من عنوان الموقع.</div>
+    </section>
+    <p class="directory-note" style="text-align:center">المصدر الرسمي: منصة مصر الرقمية — توافر الخدمات ومتطلباتها قد يتغير وفق تحديثات الجهة الحكومية.</p>
+  </main>
+  <script type="module" src="platform.js"></script>
+</body>
+</html>
