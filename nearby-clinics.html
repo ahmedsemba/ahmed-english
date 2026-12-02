@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>العيادات والمستشفيات القريبة | منصة مستر أحمد السيد</title>
+  <meta name="theme-color" content="#102a43">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    .nearby-wrap{width:min(100% - 24px,920px);margin:22px auto 36px}
+    .nearby-intro,.nearby-panel{background:var(--bg-surface);border:1px solid var(--border-color);border-radius:16px;padding:17px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+    .nearby-intro h1{font-size:21px;margin:0 0 7px}.nearby-intro p{font-size:13px;line-height:1.8;color:var(--text-muted);margin:0}
+    .nearby-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}
+    .nearby-btn{border:0;border-radius:999px;padding:10px 16px;background:var(--accent-teal);color:#042f2e;font-weight:800;cursor:pointer;font:inherit;font-size:13px}
+    .nearby-status{font-size:13px;line-height:1.8;color:var(--text-muted);margin:10px 0 0}
+    #nearbyMap{height:330px;border-radius:12px;overflow:hidden;background:var(--bg-surface-alt)}
+    .nearby-results{display:grid;gap:10px}
+    .nearby-place{padding:13px;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-surface-alt)}
+    .nearby-place h3{font-size:15px;margin:0 0 5px}.nearby-place p{font-size:12px;line-height:1.7;color:var(--text-muted);margin:3px 0}
+    .nearby-place a{display:inline-block;margin-top:7px;color:var(--accent-teal-light);font-weight:800;font-size:12px;text-decoration:none}
+    .nearby-distance{font-size:11px;color:var(--accent-teal-light);font-weight:800}
+    .nearby-empty{text-align:center;padding:18px;color:var(--text-muted);font-size:13px;line-height:1.8}
+    @media(max-width:600px){.nearby-wrap{margin:14px auto 25px}.nearby-intro,.nearby-panel{padding:13px}#nearbyMap{height:270px}}
+  </style>
+  <script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light')})();</script>
+</head>
+<body data-page="nearby-clinics">
+  <div class="site-top-bar">
+    <a href="index.html" class="top-back-btn">← العودة للرئيسية</a>
+    <span class="top-page-badge">🏥 العيادات والمستشفيات القريبة</span>
+    <div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div>
+  </div>
+  <main class="nearby-wrap">
+    <section class="nearby-intro">
+      <h1>اعثر على الرعاية الصحية بالقرب منك</h1>
+      <p>اسمح للمتصفح باستخدام موقعك الحالي لعرض المستشفيات والعيادات ومراكز الأطباء القريبة على الخريطة. لن يتم حفظ موقعك داخل المنصة.</p>
+      <div class="nearby-actions"><button class="nearby-btn" id="locateBtn" type="button">📍 تحديد موقعي وعرض الأماكن القريبة</button></div>
+      <p class="nearby-status" id="nearbyStatus" role="status" aria-live="polite">اضغط على الزر واسمح بالوصول إلى الموقع عند ظهور رسالة المتصفح.</p>
+    </section>
+    <section class="nearby-panel">
+      <h2 style="font-size:16px;margin:0 0 12px">الخريطة</h2>
+      <div id="nearbyMap" aria-label="خريطة العيادات والمستشفيات القريبة"></div>
+      <p style="font-size:10px;color:var(--text-muted);margin:8px 0 0">الخريطة © OpenStreetMap</p>
+    </section>
+    <section class="nearby-panel">
+      <h2 style="font-size:16px;margin:0 0 12px">الأماكن القريبة منك</h2>
+      <div class="nearby-results" id="nearbyResults"><div class="nearby-empty">لم يتم تحديد موقعك بعد.</div></div>
+    </section>
+    <p style="font-size:11px;line-height:1.8;color:var(--text-muted);text-align:center">البيانات من OpenStreetMap وقد لا تشمل كل المنشآت أو تكون محدثة بالكامل. في الحالات الطارئة، تواصل مع خدمات الطوارئ المحلية مباشرة.</p>
+  </main>
+  <script type="module" src="platform.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="nearby-clinics.js" defer></script>
+</body>
+</html>
