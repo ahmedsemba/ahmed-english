@@ -2,9 +2,9 @@
 "use strict";
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
-const gameNames={minesweeper:"minesweeper",memory:"memory",solitaire:"solitaire"};
+const gameNames={minesweeper:"minesweeper",memory:"memory"};
 function showGame(name){document.querySelectorAll(".extra-panel").forEach(p=>p.hidden=p.id!==name);document.querySelectorAll(".game-card").forEach(b=>b.classList.toggle("active",b.dataset.game===name));}
-document.querySelectorAll(".game-card").forEach(b=>b.addEventListener("click",()=>{showGame(b.dataset.game);history.replaceState(null,"","?game="+b.dataset.game);}));
+
 const initial=gameNames[params.get("game")]||"minesweeper";showGame(initial);
 
 // MINESWEEPER
@@ -25,38 +25,5 @@ function renderMemory(){const board=$("memoryBoard");board.innerHTML="";board.st
 function flipMemory(i){if(memoryLock||memoryOpen.includes(i)||memoryMatched.has(i))return;memoryOpen.push(i);renderMemory();if(memoryOpen.length===2){memoryMoves++;$("memoryMoves").textContent=memoryMoves;const [a,b]=memoryOpen;if(memoryDeck[a].pair===memoryDeck[b].pair&&memoryDeck[a].lang!==memoryDeck[b].lang){memoryMatched.add(a);memoryMatched.add(b);memoryOpen=[];$("memoryLeft").textContent=(memoryDeck.length/2-memoryMatched.size/2);if(memoryMatched.size===memoryDeck.length)$("memoryStatus").textContent="🏆 أحسنت! أكملت كل الأزواج في "+memoryMoves+" حركة.";else $("memoryStatus").textContent="رائع! تطابق صحيح.";renderMemory();}else{memoryLock=true;$("memoryStatus").textContent="حاول تفتكر مكان كل بطاقة.";setTimeout(()=>{memoryOpen=[];memoryLock=false;renderMemory();},850);}}}
 $("memoryRestart").addEventListener("click",resetMemory);$("memoryLevel").addEventListener("change",resetMemory);
 
-// CLASSIC KLONDIKE SOLITAIRE
-const suits=["♠","♥","♦","♣"],redSuit=s=>s==="♥"||s==="♦";
-let solStock=[],solWaste=[],solFound=[[],[],[],[]],solCols=[],solSelected=null,solMoves=0,solHistory=[];
-const cloneSol=()=>JSON.parse(JSON.stringify({solStock,solWaste,solFound,solCols,solSelected,solMoves}));
-function restoreSol(s){solStock=s.solStock;solWaste=s.solWaste;solFound=s.solFound;solCols=s.solCols;solSelected=s.solSelected;solMoves=s.solMoves;renderSol();}
-function saveSol(){solHistory.push(cloneSol());if(solHistory.length>80)solHistory.shift();}
-function newSol(){let deck=[];suits.forEach(s=>{for(let v=1;v<=13;v++)deck.push({s,v,up:false,id:s+v});});for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}solCols=Array.from({length:7},(_,i)=>{const col=deck.splice(0,i+1);col.forEach((c,j)=>c.up=j===i);return col;});solStock=deck;solWaste=[];solFound=[[],[],[],[]];solSelected=null;solMoves=0;solHistory=[];$("solStatus").textContent="اضغط على كومة الورق لسحب ورقة. ابنِ الأعمدة بترتيب تنازلي مع تبديل اللون.";renderSol();}
-function cardName(c){return c.v===1?"A":c.v===11?"J":c.v===12?"Q":c.v===13?"K":String(c.v);}
-function cardHTML(c,extra=""){return '<button type="button" class="sol-card '+(redSuit(c.s)?"red":"black")+(c.up?" face-up":" face-down")+(extra?" "+extra:"")+'" data-card="'+c.id+'" aria-label="'+(c.up?cardName(c)+c.s:"ورقة مقلوبة")+'">'+(c.up?'<span class="corner">'+cardName(c)+c.s+'</span><span class="card-center">'+c.s+'</span>':'<span class="card-back-pattern">✦</span>')+'</button>';}
-function renderSol(){ $("solMoves").textContent=solMoves;$("solStockCount").textContent=solStock.length;
-const stock=$("solStock");stock.innerHTML=solStock.length?'<span class="card-back-pattern">✦</span>':'↻';stock.classList.toggle("empty",!solStock.length);
-const waste=$("solWaste");waste.innerHTML="";if(solWaste.length){const c=solWaste[solWaste.length-1];waste.innerHTML=cardHTML(c,solSelected&&solSelected.type==="waste"?"chosen":"");}
-document.querySelectorAll(".sol-foundation").forEach((el,i)=>{const pile=solFound[i];el.innerHTML=pile.length?cardHTML(pile[pile.length-1]):"A";el.classList.toggle("filled",pile.length>0);el.classList.toggle("chosen",!!solSelected&&solSelected.type==="foundation"&&solSelected.index===i);});
-const table=$("solTableau");table.innerHTML="";solCols.forEach((col,i)=>{const pile=document.createElement("div");pile.className="sol-column";pile.dataset.column=i;if(!col.length)pile.innerHTML='<button type="button" class="sol-empty" data-target-col="'+i+'">K</button>';col.forEach((c,j)=>{const wrap=document.createElement("div");wrap.className="sol-tableau-card";wrap.style.top=(j*25)+"px";wrap.innerHTML=cardHTML(c,solSelected&&solSelected.type==="column"&&solSelected.index===i&&solSelected.cardIndex===j?"chosen":"");wrap.querySelector("button").dataset.col=i;wrap.querySelector("button").dataset.cardIndex=j;pile.appendChild(wrap);});table.appendChild(pile);});}
-function canPlaceColumn(card,col){if(!col.length)return card.v===13;const top=col[col.length-1];return top.up&&top.v===card.v+1&&redSuit(top.s)!==redSuit(card.s);}
-function selectedCards(){if(!solSelected)return[];if(solSelected.type==="waste")return solWaste.length?[solWaste[solWaste.length-1]]:[];if(solSelected.type==="column")return solCols[solSelected.index].slice(solSelected.cardIndex);if(solSelected.type==="foundation"){const p=solFound[solSelected.index];return p.length?[p[p.length-1]]:[];}return[];}
-function removeSelected(){if(solSelected.type==="waste")return solWaste.pop();if(solSelected.type==="column"){const c=solCols[solSelected.index].splice(solSelected.cardIndex);const moved=c[0];const rest=solCols[solSelected.index];if(rest.length&&!rest[rest.length-1].up)rest[rest.length-1].up=true;return moved;}if(solSelected.type==="foundation")return solFound[solSelected.index].pop();return null;}
-function handleSolColumn(i){const col=solCols[i];if(!solSelected){if(!col.length)return;let j=col.length-1;while(j>=0&&!col[j].up)j--;if(j>=0){solSelected={type:"column",index:i,cardIndex:j};renderSol();}return;}
-const cards=selectedCards();if(!cards.length)return;
-if(solSelected.type==="column"&&solSelected.index===i){const first=solCols[i][solSelected.cardIndex];if(first.up){solSelected=null;renderSol();return;}}
-if(canPlaceColumn(cards[0],col)){saveSol();const moved=removeSelected();let moving=solSelected&&solSelected.type==="column"?[]:[]; // remaining selected run is collected below
-if(solSelected && solSelected.type==="column"){/* run already removed by removeSelected */}
-const transfer=lastRemovedRun;col.push(...transfer);solSelected=null;solMoves++;checkSolWin();renderSol();}else{$("solStatus").textContent="لا يمكن وضع هذه الورقة هنا. يجب ترتيب الأرقام تنازليًا مع تبديل الأحمر والأسود.";}}
-let lastRemovedRun=[];
-const oldRemoveSelected=removeSelected;
-removeSelected=function(){if(solSelected.type==="column"){lastRemovedRun=solCols[solSelected.index].splice(solSelected.cardIndex);const rest=solCols[solSelected.index];if(rest.length&&!rest[rest.length-1].up)rest[rest.length-1].up=true;return lastRemovedRun[0];}lastRemovedRun=[oldRemoveSelected()];return lastRemovedRun[0];};
-function moveToFoundation(i){if(!solSelected){return;}const cards=selectedCards();if(cards.length!==1)return;const card=cards[0],pile=solFound[i];const suitIndex=suits.indexOf(card.s);if(suitIndex!==i)return;if((!pile.length&&card.v===1)||(pile.length&&card.v===pile[pile.length-1].v+1)){saveSol();removeSelected();pile.push(card);solSelected=null;solMoves++;checkSolWin();renderSol();}}
-function checkSolWin(){if(solFound.every(p=>p.length===13))$("solStatus").textContent="🏆 مبروك! فزت في السوليتير وأكملت الأوراق كلها.";}
-$("solStock").addEventListener("click",()=>{saveSol();solSelected=null;if(solStock.length){const c=solStock.pop();c.up=true;solWaste.push(c);$("solStatus").textContent="اختر الورقة الظاهرة لنقلها إلى عمود أو إلى الأساس.";}else if(solWaste.length){solStock=solWaste.reverse().map(c=>({...c,up:false}));solWaste=[];$("solStatus").textContent="تمت إعادة الأوراق إلى المخزون.";}else{solHistory.pop();return;}solMoves++;renderSol();});
-$("solWaste").addEventListener("click",e=>{const b=e.target.closest("[data-card]");if(!b||!solWaste.length)return;solSelected={type:"waste"};renderSol();});
-$("solTableau").addEventListener("click",e=>{const b=e.target.closest("[data-card]");if(b){const ci=Number(b.dataset.col),idx=Number(b.dataset.cardIndex);if(solSelected&&solSelected.type==="column"&&solSelected.index===ci&&solSelected.cardIndex===idx){solSelected=null;renderSol();return;}if(solSelected){handleSolColumn(ci);return;}if(solCols[ci][idx].up){solSelected={type:"column",index:ci,cardIndex:idx};renderSol();}else if(idx===solCols[ci].length-1){saveSol();solCols[ci][idx].up=true;solMoves++;renderSol();}return;}const empty=e.target.closest("[data-target-col]");if(empty)handleSolColumn(Number(empty.dataset.targetCol));});
-document.querySelectorAll(".sol-foundation").forEach(el=>el.addEventListener("click",()=>{const i=Number(el.dataset.foundation);if(solSelected)moveToFoundation(i);else if(solFound[i].length){solSelected={type:"foundation",index:i};renderSol();}}));
-$("solNew").addEventListener("click",newSol);$("solUndo").addEventListener("click",()=>{if(!solHistory.length)return;restoreSol(solHistory.pop());$("solStatus").textContent="تم التراجع عن آخر حركة.";});
-resetMines();resetMemory();newSol();
+resetMines();resetMemory();
 })();
