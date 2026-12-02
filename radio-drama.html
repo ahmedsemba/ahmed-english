@@ -17,7 +17,7 @@
 <section class="station-card" aria-label="مشغل الدراما الإذاعية">
 <h2>Arab Mix Drama – دراما إذاعية عربية</h2>
 <span class="station-live">● بث مباشر</span>
-<audio class="station-player" controls preload="none" playsinline>
+<audio id="radioDramaPlayer" class="station-player" controls preload="none" playsinline>
 <source src="https://stream.zeno.fm/egynebf171zuv" type="audio/mpeg">
 متصفحك لا يدعم تشغيل الصوت.
 </audio>
@@ -25,4 +25,28 @@
 </section>
 </main>
 <script type="module" src="platform.js"></script>
+
+<script>
+(() => {
+  const audio = document.getElementById("radioDramaPlayer");
+  if (!audio || !("mediaSession" in navigator)) return;
+  const session = navigator.mediaSession;
+  try {
+    if ("MediaMetadata" in window) {
+      session.metadata = new MediaMetadata({
+        title: "مسلسلات إذاعية",
+        artist: "Arab Mix Drama",
+        album: "منصة مستر أحمد السيد"
+      });
+    }
+    session.setActionHandler("play", () => audio.play().catch(() => {}));
+    session.setActionHandler("pause", () => audio.pause());
+    session.setActionHandler("stop", () => audio.pause());
+  } catch (_) {}
+  audio.addEventListener("play", () => { try { session.playbackState = "playing"; } catch (_) {} });
+  audio.addEventListener("pause", () => { try { session.playbackState = "paused"; } catch (_) {} });
+  audio.addEventListener("ended", () => { try { session.playbackState = "none"; } catch (_) {} });
+})();
+</script>
+
 </body></html>
