@@ -41,3 +41,5 @@
 .match-extra{justify-content:flex-start}
 .match-channel{display:block;overflow-wrap:anywhere;font-size:11px;line-height:1.6;color:var(--text-muted)}
 @media(max-width:560px){.matches-competition{font-size:13px;padding:9px 11px}.match-channel{font-size:10px}}
+
+.matches-stale-warning{margin:12px 0;padding:11px 13px;border:1px solid #d97706;border-radius:10px;background:#fff7ed;color:#9a3412;font-size:13px;font-weight:800;line-height:1.7;text-align:center}
