@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اسمع الأخبار | منصة مستر أحمد السيد</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png"><meta name="theme-color" content="#102a43">
+<link rel="stylesheet" href="app.css">
+<style>
+.station-wrap{width:min(100% - 24px,760px);margin:24px auto 40px}.station-hero,.station-card{background:var(--bg-surface);border:1px solid var(--border-color);border-radius:18px;padding:20px;box-shadow:var(--shadow-sm)}.station-hero{text-align:center;margin-bottom:14px}.station-icon{font-size:42px}.station-hero h1{font-size:23px;margin:8px 0}.station-hero p,.station-note{color:var(--text-muted);font-size:13px;line-height:1.9}.station-card{text-align:center}.station-card h2{margin:0 0 8px;font-size:20px}.station-live{display:inline-block;background:var(--bg-surface-alt);color:var(--accent-teal-light);padding:6px 12px;border-radius:30px;font-size:12px;font-weight:800;margin:8px 0 16px}.station-audio{display:block;width:100%;margin:12px 0}.station-note{margin:12px 0 0}.station-source{font-size:12px;margin-top:16px;text-align:center}.station-source a{color:var(--accent-teal-light)}
+</style>
+<script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light')})();</script>
+</head>
+<body data-page="radio-news">
+<div class="site-top-bar"><a href="index.html" class="top-back-btn">← العودة للرئيسية</a><span class="top-page-badge">📰 اسمع الأخبار</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
+<main class="station-wrap">
+<header class="station-hero"><div class="station-icon">🌍</div><h1>الأخبار العربية على مدار الساعة</h1><p>استمع إلى البث المباشر من إذاعة مونت كارلو الدولية.</p></header>
+<section class="station-card" aria-label="مشغل إذاعة مونت كارلو الدولية">
+<h2>مونت كارلو الدولية</h2><span class="station-live">● بث مباشر</span>
+<audio class="station-audio" controls preload="none" playsinline src="https://montecarlodoualiya128k.ice.infomaniak.ch/mc-doualiya.mp3">متصفحك لا يدعم تشغيل الصوت.</audio>
+<p class="station-note">اضغط تشغيل لبدء الاستماع. يمكنك إيقاف البث والتحكم في مستوى الصوت من المشغل.</p>
+</section>
+<p class="station-source">المصدر الرسمي: <a href="https://www.mc-doualiya.com/" target="_blank" rel="noopener noreferrer">مونت كارلو الدولية</a></p>
+</main>
+<script type="module" src="platform.js"></script>
+</body></html>
