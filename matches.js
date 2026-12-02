@@ -99,7 +99,6 @@ async function load(){
  }
 }
 load();
-// The source workflow publishes once daily; refresh the published file periodically while the page stays open.
-setInterval(load,30*60*1000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
+// The published schedule is updated once daily by GitHub Actions.
+// Load it when the page opens; the refresh button remains available for manual reload.
 })();
