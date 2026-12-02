@@ -2,60 +2,93 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>اسمع الأخبار | منصة مستر أحمد السيد</title>
+<title>الرياضة الإذاعية | منصة مستر أحمد السيد</title>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png"><meta name="theme-color" content="#102a43">
 <link rel="stylesheet" href="app.css">
 <style>
-.station-wrap{width:min(100% - 24px,760px);margin:24px auto 40px}.station-hero,.station-card{background:var(--bg-surface);border:1px solid var(--border-color);border-radius:18px;padding:20px;box-shadow:var(--shadow-sm)}.station-hero{text-align:center;margin-bottom:14px}.station-icon{font-size:42px}.station-hero h1{font-size:23px;margin:8px 0}.station-hero p,.station-note{color:var(--text-muted);font-size:13px;line-height:1.9}.station-card{text-align:center;margin-bottom:14px}.station-card h2{margin:0 0 8px;font-size:20px}.station-live{display:inline-block;background:var(--bg-surface-alt);color:var(--accent-teal-light);padding:6px 12px;border-radius:30px;font-size:12px;font-weight:800;margin:8px 0 16px}.station-player{display:block;width:100%;margin:12px 0;min-height:54px}.station-note{margin:12px 0 0}.official-station-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent-teal,#0f766e);color:#fff;text-decoration:none;padding:12px 20px;border-radius:12px;font-weight:800;margin-top:10px}.official-station-link:hover{filter:brightness(1.08)}
+.station-wrap{width:min(100% - 24px,760px);margin:24px auto 40px}.station-hero,.station-card{background:var(--bg-surface);border:1px solid var(--border-color);border-radius:18px;padding:20px;box-shadow:var(--shadow-sm)}.station-hero{text-align:center;margin-bottom:14px}.station-icon{font-size:46px}.station-hero h1{font-size:23px;margin:8px 0}.station-hero p,.station-note{color:var(--text-muted);font-size:13px;line-height:1.9}.station-card{text-align:center}.station-card h2{margin:0 0 8px;font-size:21px}.station-live{display:inline-block;background:var(--bg-surface-alt);color:var(--accent-teal-light);padding:6px 12px;border-radius:30px;font-size:12px;font-weight:800;margin:8px 0 16px}.radio-controls{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin:12px 0}.radio-play{border:0;border-radius:14px;padding:13px 28px;background:var(--accent-teal,#0f766e);color:#fff;font-size:17px;font-weight:800;cursor:pointer;min-width:145px}.radio-play:disabled{opacity:.65;cursor:wait}.volume-control{display:flex;align-items:center;gap:10px;min-width:min(100%,230px);justify-content:center}.volume-control input{width:145px;accent-color:var(--accent-teal,#0f766e)}.volume-value{font-size:13px;min-width:38px;font-variant-numeric:tabular-nums}.station-status{min-height:24px;margin:10px 0 0;color:var(--text-muted);font-size:13px}.station-note{margin:12px 0 0}
 </style>
 <script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light')})();</script>
 </head>
-<body data-page="radio-news">
-<div class="site-top-bar"><a href="index.html" class="top-back-btn">← العودة للرئيسية</a><span class="top-page-badge">📰 اسمع الأخبار</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
+<body data-page="radio-sports">
+<div class="site-top-bar"><a href="index.html" class="top-back-btn">← العودة للرئيسية</a><span class="top-page-badge">⚽ الرياضة الإذاعية</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
 <main class="station-wrap">
-<header class="station-hero"><div class="station-icon">🌍</div><h1>الأخبار العربية</h1><p>استمع إلى نشرات إخبارية عربية ومحطات إذاعية متنوعة.</p></header>
-<section class="station-card" aria-label="مشغل الأخبار العربية">
-<h2>مونت كارلو الدولية</h2><span class="station-live">● بث مباشر</span>
-<audio id="arabicNewsPlayer" class="station-player" controls preload="none" playsinline>
-<source src="https://montecarlodoualiya128k.ice.infomaniak.ch/mc-doualiya.mp3" type="audio/mpeg">
+<header class="station-hero"><div class="station-icon">⚽📻</div><h1>الرياضة الإذاعية</h1><p>تابع الأخبار الرياضية والتحليلات والبرامج الرياضية عبر أون سبورت إف إم.</p></header>
+<section class="station-card" aria-label="مشغل أون سبورت إف إم">
+<h2>ON Sport FM – أون سبورت إف إم</h2><span class="station-live">● بث إذاعي مباشر · 93.7 FM</span>
+<audio id="sportsRadioPlayer" preload="none" playsinline>
+<source src="https://carina.streamerr.co:2020/stream/OnSportFM" type="audio/mpeg">
 متصفحك لا يدعم تشغيل الصوت.
 </audio>
-<p class="station-note">اضغط تشغيل للاستماع، ويمكنك التحكم في مستوى الصوت والإيقاف من المشغل.</p>
-</section>
-<section class="station-card" aria-label="إذاعة القاهرة الكبرى">
-<h2>إذاعة القاهرة الكبرى</h2><span class="station-live">● البث الرسمي لماسبيرو</span>
-<p class="station-note">استمع إلى البث المباشر من صفحة الهيئة الوطنية للإعلام الرسمية.</p>
-<a class="official-station-link" href="https://www.maspero.eg/stream/14" target="_blank" rel="noopener noreferrer">استمع إلى القاهرة الكبرى ↗</a>
-<p class="station-note">يفتح البث الرسمي في صفحة منفصلة؛ لم يتوفر رابط صوت مباشر مستقل يمكن إضافته للمشغل الداخلي.</p>
+<div class="radio-controls">
+<button type="button" class="radio-play" id="sportsRadioToggle" aria-label="تشغيل إذاعة أون سبورت إف إم">▶ تشغيل</button>
+<label class="volume-control" for="sportsRadioVolume"><span aria-hidden="true">🔊</span><span>مستوى الصوت</span><input id="sportsRadioVolume" type="range" min="0" max="1" step="0.01" value="0.8"><output class="volume-value" id="sportsRadioVolumeValue">80%</output></label>
+</div>
+<p class="station-status" id="sportsRadioStatus" role="status" aria-live="polite">اضغط تشغيل لبدء البث المباشر.</p>
+<p class="station-note">إذا لم يبدأ الصوت، فقد يكون خادم البث متوقفًا مؤقتًا أو يمنع التشغيل من بعض المتصفحات.</p>
 </section>
 </main>
-<script>
-(() => {
-  const audio = document.getElementById("arabicNewsPlayer");
-  if (!audio) return;
-})();
-</script>
 <script type="module" src="platform.js"></script>
 <script>
 (() => {
-  const audio = document.getElementById("arabicNewsPlayer");
-  if (!audio || !("mediaSession" in navigator)) return;
-  const session = navigator.mediaSession;
-  try {
-    if ("MediaMetadata" in window) {
-      session.metadata = new MediaMetadata({
-        title: "الأخبار العربية",
-        artist: "مونت كارلو الدولية",
-        album: "منصة مستر أحمد السيد"
-      });
+  const audio = document.getElementById("sportsRadioPlayer");
+  const toggle = document.getElementById("sportsRadioToggle");
+  const volume = document.getElementById("sportsRadioVolume");
+  const volumeValue = document.getElementById("sportsRadioVolumeValue");
+  const status = document.getElementById("sportsRadioStatus");
+  if (!audio || !toggle || !volume || !status) return;
+
+  audio.volume = Number(volume.value);
+  volume.addEventListener("input", () => {
+    audio.volume = Number(volume.value);
+    volumeValue.textContent = Math.round(audio.volume * 100) + "%";
+  });
+
+  toggle.addEventListener("click", async () => {
+    if (!audio.paused) {
+      audio.pause();
+      return;
     }
-    session.setActionHandler("play", () => audio.play().catch(() => {}));
-    session.setActionHandler("pause", () => audio.pause());
-    session.setActionHandler("stop", () => audio.pause());
-  } catch (_) {}
-  audio.addEventListener("play", () => { try { session.playbackState = "playing"; } catch (_) {} });
-  audio.addEventListener("pause", () => { try { session.playbackState = "paused"; } catch (_) {} });
-  audio.addEventListener("ended", () => { try { session.playbackState = "none"; } catch (_) {} });
+    toggle.disabled = true;
+    status.textContent = "جارٍ الاتصال بالبث...";
+    try {
+      await audio.play();
+    } catch (_) {
+      status.textContent = "تعذر تشغيل البث. حاول مرة أخرى بعد قليل.";
+      toggle.disabled = false;
+    }
+  });
+
+  audio.addEventListener("playing", () => {
+    toggle.textContent = "⏸ إيقاف مؤقت";
+    toggle.setAttribute("aria-label", "إيقاف إذاعة أون سبورت إف إم مؤقتًا");
+    toggle.disabled = false;
+    status.textContent = "يتم تشغيل أون سبورت إف إم الآن.";
+  });
+  audio.addEventListener("pause", () => {
+    toggle.textContent = "▶ تشغيل";
+    toggle.setAttribute("aria-label", "تشغيل إذاعة أون سبورت إف إم");
+    toggle.disabled = false;
+    if (!audio.ended) status.textContent = "تم إيقاف البث مؤقتًا.";
+  });
+  audio.addEventListener("waiting", () => { status.textContent = "جارٍ تحميل البث..."; });
+  audio.addEventListener("error", () => {
+    status.textContent = "تعذر الوصول إلى البث حاليًا. قد يكون الخادم غير متاح.";
+    toggle.disabled = false;
+  });
+
+  if ("mediaSession" in navigator) {
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: "أون سبورت إف إم",
+        artist: "ON Sport FM · 93.7",
+        album: "الرياضة الإذاعية – منصة مستر أحمد السيد"
+      });
+      navigator.mediaSession.setActionHandler("play", () => audio.play().catch(() => {}));
+      navigator.mediaSession.setActionHandler("pause", () => audio.pause());
+      navigator.mediaSession.setActionHandler("stop", () => audio.pause());
+    } catch (_) {}
+  }
 })();
 </script>
 </body></html>
