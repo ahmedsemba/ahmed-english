@@ -5,43 +5,31 @@
 <title>الألعاب | منصة مستر أحمد السيد</title>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png">
 <meta name="theme-color" content="#102a43">
-<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="games.css">
+<link rel="stylesheet" href="app.css">
 <script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light');})();</script>
+<style>
+.games-container{max-width:850px;padding:18px 12px 40px}
+.games-hero{text-align:center;padding:22px 12px;margin:8px auto 18px;border:1px solid var(--border-color);border-radius:18px;background:linear-gradient(135deg,var(--bg-surface),var(--bg-surface-alt))}
+.games-hero .games-kicker{font-size:10px;letter-spacing:2px;font-weight:900;color:var(--accent-teal-light)}
+.games-hero h1{margin:7px 0;font-size:25px}.games-hero p{margin:0;color:var(--text-muted);font-size:12px}
+.game-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:650px;margin:auto}
+.game-menu-card{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:14px 10px;border:1px solid var(--border-color);border-radius:17px;background:var(--bg-surface);color:var(--text-main);text-decoration:none;text-align:center;box-shadow:var(--shadow-sm);transition:transform .15s}
+.game-menu-card:active{transform:scale(.98)}.game-menu-icon{font-size:42px}.game-menu-card strong{font-size:16px}.game-menu-card small{font-size:11px;color:var(--text-muted);line-height:1.6}.game-menu-open{margin-top:4px;padding:6px 14px;border-radius:20px;background:var(--bg-surface-alt);color:var(--accent-teal-light);font-size:11px;font-weight:900}
+.games-note{text-align:center;color:var(--text-muted);font-size:11px;line-height:1.8;margin-top:20px}
+@media(max-width:420px){.game-menu-grid{gap:8px}.game-menu-card{padding:9px 6px;gap:6px}.game-menu-icon{font-size:34px}.game-menu-card strong{font-size:13px}.game-menu-card small{font-size:10px}}
+</style>
 </head>
 <body data-page="games">
 <div class="site-top-bar"><a href="index.html" class="top-back-btn">← العودة للرئيسية</a><span class="top-page-badge">🎮 الألعاب</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
 <main class="container games-container">
-<header class="games-hero"><span class="games-kicker">PLAY • THINK • HAVE FUN</span><h1>وقت التحدّي والمرح! 🎯</h1><p>اختار لعبتك والعب مع صديق أو تحدّى الكمبيوتر! 🤖</p></header>
-<nav class="game-switch" aria-label="اختيار اللعبة">
-<button id="chooseXO" class="active" type="button" aria-pressed="true">⭕ إكس أو</button>
-<button id="chooseConnect" type="button" aria-pressed="false">🔴 كونيكت 4</button>
+<header class="games-hero"><span class="games-kicker">PLAY • THINK • HAVE FUN</span><h1>اختار لعبتك 🎯</h1><p>اضغط على اللعبة لفتح صفحة مستقلة والبدء في اللعب.</p></header>
+<nav class="game-menu-grid" aria-label="قائمة الألعاب">
+<a class="game-menu-card" href="classic-game.html?game=xo"><span class="game-menu-icon">⭕</span><strong>إكس أو</strong><small>العب مع صديق أو ضد الكمبيوتر</small><span class="game-menu-open">العب الآن ←</span></a>
+<a class="game-menu-card" href="classic-game.html?game=connect"><span class="game-menu-icon">🔴</span><strong>كونيكت 4</strong><small>كوّن أربعة أقراص متصلة</small><span class="game-menu-open">العب الآن ←</span></a>
+<a class="game-menu-card" href="game-extra.html?game=minesweeper"><span class="game-menu-icon">💣</span><strong>كاسحة الألغام</strong><small>اكشف المربعات الآمنة</small><span class="game-menu-open">العب الآن ←</span></a>
+<a class="game-menu-card" href="game-extra.html?game=memory"><span class="game-menu-icon">🧠</span><strong>لعبة الذاكرة</strong><small>طابق الكلمات الإنجليزية مع معانيها</small><span class="game-menu-open">العب الآن ←</span></a>
 </nav>
-<nav class="extra-game-links" aria-label="ألعاب إضافية">
-<a href="game-extra.html?game=minesweeper">💣 كاسحة الألغام</a>
-<a href="game-extra.html?game=memory">🧠 لعبة الذاكرة</a>
-<a href="game-extra.html?game=solitaire">🃏 سوليتير ويندوز</a>
-</nav>
-<style>
-.extra-game-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:650px;margin:0 auto 16px}
-.extra-game-links a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 5px;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-surface);color:var(--text-main);font-size:12px;font-weight:900;text-decoration:none;text-align:center;box-shadow:var(--shadow-sm)}
-.extra-game-links a:active{transform:scale(.98)}
-@media(max-width:420px){.extra-game-links{gap:5px}.extra-game-links a{font-size:10px;min-height:44px;padding:6px 3px}}
-</style>
-<h2 id="gameTitle" class="active-game-title">⭕ لعبة إكس أو</h2>
-<div id="gameNotice" class="game-notice" role="status" aria-live="polite">اللاعب X يبدأ. بالتوفيق!</div>
-<section id="xoPanel" class="play-panel">
-<div class="game-toolbar"><div class="game-options"><label class="game-mode-label" for="xoMode">طريقة اللعب</label><select id="xoMode" class="game-select"><option value="local">لاعبان على نفس الجهاز</option><option value="computer">ضد الكمبيوتر</option></select><label class="game-mode-label" for="xoDifficulty">المستوى</label><select id="xoDifficulty" class="game-select"><option value="easy">سهل</option><option value="medium" selected>متوسط</option><option value="hard">صعب</option></select></div><button id="newXO" class="action-btn" type="button">لعبة جديدة ↻</button></div>
-<div class="score-strip"><span id="xPlayerLabel">اللاعب X: <b id="xScore">0</b></span><span>تعادل: <b id="xoDraws">0</b></span><span id="oPlayerLabel">اللاعب O: <b id="oScore">0</b></span></div>
-<div id="xoBoard" class="xo-board" role="group" aria-label="لوحة إكس أو"></div>
-<p class="game-hint">اضغط على مربع فارغ لوضع علامتك. أول لاعب يكمل 3 علامات متصلة يفوز.</p>
-</section>
-<section id="connectPanel" class="play-panel" hidden>
-<div class="game-toolbar"><div class="game-options"><label class="game-mode-label" for="connectMode">طريقة اللعب</label><select id="connectMode" class="game-select"><option value="local">لاعبان على نفس الجهاز</option><option value="computer">ضد الكمبيوتر</option></select><label class="game-mode-label" for="connectDifficulty">المستوى</label><select id="connectDifficulty" class="game-select"><option value="easy">سهل</option><option value="medium" selected>متوسط</option><option value="hard">صعب</option></select></div><button id="newConnect" class="action-btn" type="button">لعبة جديدة ↻</button></div>
-<div class="score-strip"><span id="redPlayerLabel">الأحمر: <b id="redScore">0</b></span><span>تعادل: <b id="connectDraws">0</b></span><span id="yellowPlayerLabel">الأصفر: <b id="yellowScore">0</b></span></div>
-<div class="connect-wrap"><div id="connectBoard" class="connect-board" role="group" aria-label="لوحة كونيكت 4"></div></div>
-<p class="game-hint">اختار عمودًا لإسقاط القرص. أول لاعب يوصل 4 أقراص متصلة أفقيًا أو رأسيًا أو قطريًا يفوز.</p>
-</section>
 <p class="games-note">الألعاب للترفيه وتنشيط التفكير، ولا تؤثر على درجات الطالب أو متابعته الدراسية.</p>
 </main>
-<script type="module" src="platform.js"></script><script src="games.js" defer></script>
+<script type="module" src="platform.js"></script>
 </body></html>
