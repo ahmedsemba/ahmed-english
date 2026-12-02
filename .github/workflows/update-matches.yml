@@ -1,8 +1,8 @@
 name: Update daily match schedule
 on:
   schedule:
-    # Refresh today's fixtures and live progress every three hours (UTC).
-    - cron: "15 */3 * * *"
+    # Publish the daily fixture schedule at 05:15 Cairo time (03:15 UTC).
+    - cron: "15 3 * * *"
   workflow_dispatch:
   push:
     branches: [main]
