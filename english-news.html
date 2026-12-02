@@ -22,4 +22,28 @@
 <p class="station-source">المصدر الرسمي: <a href="https://www.bbc.com/audio/play/live/bbc_world_service" target="_blank" rel="noopener noreferrer">BBC World Service — Listen Live</a></p>
 </main>
 <script type="module" src="platform.js"></script>
+
+<script>
+(() => {
+  const audio = document.getElementById("bbcPlayer");
+  if (!audio || !("mediaSession" in navigator)) return;
+  const session = navigator.mediaSession;
+  try {
+    if ("MediaMetadata" in window) {
+      session.metadata = new MediaMetadata({
+        title: "BBC World Service",
+        artist: "English News",
+        album: "منصة مستر أحمد السيد"
+      });
+    }
+    session.setActionHandler("play", () => audio.play().catch(() => {}));
+    session.setActionHandler("pause", () => audio.pause());
+    session.setActionHandler("stop", () => audio.pause());
+  } catch (_) {}
+  audio.addEventListener("play", () => { try { session.playbackState = "playing"; } catch (_) {} });
+  audio.addEventListener("pause", () => { try { session.playbackState = "paused"; } catch (_) {} });
+  audio.addEventListener("ended", () => { try { session.playbackState = "none"; } catch (_) {} });
+})();
+</script>
+
 </body></html>
