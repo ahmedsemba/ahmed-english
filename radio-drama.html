@@ -6,20 +6,23 @@
 <link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png"><meta name="theme-color" content="#102a43">
 <link rel="stylesheet" href="app.css">
 <style>
-.station-wrap{width:min(100% - 24px,820px);margin:24px auto 40px}.station-hero,.station-card{background:var(--bg-surface);border:1px solid var(--border-color);border-radius:18px;padding:20px;box-shadow:var(--shadow-sm)}.station-hero{text-align:center;margin-bottom:14px}.station-icon{font-size:42px}.station-hero h1{font-size:23px;margin:8px 0}.station-hero p,.station-note{color:var(--text-muted);font-size:13px;line-height:1.9}.station-card h2{margin:0 0 12px;font-size:20px;text-align:center}.station-frame{width:100%;aspect-ratio:16/9;min-height:360px;border:0;border-radius:12px;background:#111}.station-note{margin:12px 0 0}.station-source{font-size:12px;margin-top:16px;text-align:center}.station-source a{color:var(--accent-teal-light)}
+.station-wrap{width:min(100% - 24px,820px);margin:24px auto 40px}.station-hero,.station-card{background:var(--bg-surface);border:1px solid var(--border-color);border-radius:18px;padding:20px;box-shadow:var(--shadow-sm)}.station-hero{text-align:center;margin-bottom:14px}.station-icon{font-size:42px}.station-hero h1{font-size:23px;margin:8px 0}.station-hero p,.station-note{color:var(--text-muted);font-size:13px;line-height:1.9}.station-card h2{margin:0 0 12px;font-size:20px;text-align:center}.station-player{display:block;width:100%;margin:12px 0;min-height:54px}.station-note{margin:12px 0 0}
 </style>
 <script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light')})();</script>
 </head>
 <body data-page="radio-drama">
 <div class="site-top-bar"><a href="index.html" class="top-back-btn">← العودة للرئيسية</a><span class="top-page-badge">🎭 مسلسلات إذاعية</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
 <main class="station-wrap">
-<header class="station-hero"><div class="station-icon">🎭</div><h1>المسلسلات والدراما الإذاعية</h1><p>استمع إلى البث الإذاعي المتاح من ماسبيرو.</p></header>
-<section class="station-card" aria-label="مشغل إذاعة البرنامج الثقافي ودراما إف إم">
-<h2>البرنامج الثقافي ودراما إف إم</h2>
-<iframe class="station-frame" src="https://geo.dailymotion.com/player/xi5eg.html?video=x8n6eci" title="بث البرنامج الثقافي ودراما إف إم من ماسبيرو" allow="autoplay; fullscreen; picture-in-picture; web-share" allowfullscreen loading="eager"></iframe>
-<p class="station-note">المشغل الرسمي المعروض عبر موقع ماسبيرو. أزرار التشغيل والتحكم في الصوت موجودة داخل المشغل.</p>
+<header class="station-hero"><div class="station-icon">🎭</div><h1>المسلسلات والدراما الإذاعية</h1><p>استمع إلى الدراما الإذاعية العربية مباشرة.</p></header>
+<section class="station-card" aria-label="مشغل الدراما الإذاعية">
+<h2>Arab Mix Drama – دراما إذاعية عربية</h2>
+<span class="station-live">● بث مباشر</span>
+<audio class="station-player" controls preload="none" playsinline>
+<source src="https://stream.zeno.fm/egynebf171zuv" type="audio/mpeg">
+متصفحك لا يدعم تشغيل الصوت.
+</audio>
+<p class="station-note">اضغط تشغيل للاستماع، ويمكنك التحكم في مستوى الصوت والإيقاف من المشغل.</p>
 </section>
-<p class="station-source">المصدر الرسمي: <a href="https://www.maspero.eg/stream/12" target="_blank" rel="noopener noreferrer">ماسبيرو — إذاعة البرنامج الثقافي ودراما إف إم</a></p>
 </main>
 <script type="module" src="platform.js"></script>
 </body></html>
