@@ -77,7 +77,8 @@
   }
   function renderPlaces(places,lat,lon){
     if (!places.length) {
-      results.innerHTML = '<div class="nearby-empty">لم نعثر على عيادات أو مستشفيات مسجلة في نطاق 5 كم. قد تكون بيانات المنطقة غير مكتملة.</div>';
+      const nearbySearch = 'https://www.google.com/maps/search/hospitals+and+clinics/@'+lat+','+lon+',14z';
+      results.innerHTML = '<div class="nearby-empty">لم نعثر على عيادات أو مستشفيات مسجلة في نطاق 5 كم. قد تكون بيانات المنطقة غير مكتملة.<br><a href="'+nearbySearch+'" target="_blank" rel="noopener noreferrer">بحث عن مستشفيات وعيادات قريبة على خرائط Google</a></div>';
       setStatus('لم تظهر نتائج مسجلة بالقرب منك. يمكنك تجربة البحث العام على خرائط Google.');
       return;
     }
@@ -95,7 +96,8 @@
       renderPlaces(places,lat,lon);
       tryShowMap(lat,lon,places);
     } catch(error) {
-      results.innerHTML = '<div class="nearby-empty">تعذر تحميل قائمة الأماكن حاليًا بسبب مشكلة في الاتصال بمصدر البيانات. أعد المحاولة بعد قليل، أو استخدم البحث العام القريب منك.</div>';
+      const nearbySearch = 'https://www.google.com/maps/search/hospitals+and+clinics/@'+lat+','+lon+',14z';
+      results.innerHTML = '<div class="nearby-empty">تعذر تحميل القائمة من مصدر البيانات حاليًا. أعد المحاولة بعد قليل، أو استخدم البحث البديل.<br><a href="'+nearbySearch+'" target="_blank" rel="noopener noreferrer">بحث عن مستشفيات وعيادات قريبة على خرائط Google</a></div>';
       setStatus('خدمة بيانات العيادات غير متاحة مؤقتًا. لم يتم تحويلك تلقائيًا إلى خرائط Google.');
       console.error(error);
     }
