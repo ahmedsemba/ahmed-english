@@ -31,7 +31,10 @@ function render(){
  const items=filtered();
  const counts={all:state.items.length,live:state.items.filter(isLive).length,finished:state.items.filter(isFinished).length,upcoming:state.items.filter(m=>!isLive(m)&&!isFinished(m)).length};
  const dateLabel=state.date?new Date(state.date+'T12:00:00').toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'}):'مباريات اليوم';
+ const todayCairo=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const staleData=!!state.date&&state.date!==todayCairo;
  let html='<div class="matches-heading"><div><span class="matches-eyebrow">FOOTBALL MATCH CENTER</span><h1>⚽ مباريات اليوم</h1><p>'+esc(dateLabel)+' · '+state.items.length+' مباراة · المواعيد بتوقيت القاهرة</p></div><div class="matches-meta"><span>آخر تحديث: '+esc(state.updatedAt?new Date(state.updatedAt).toLocaleString('ar-EG'):'لم يتم التحديث بعد')+'</span><button type="button" class="matches-refresh" id="matchesRefresh" '+(state.loading?'disabled':'')+'>'+(state.loading?'جارٍ التحديث...':'↻ إعادة تحميل الجدول')+'</button></div></div>';
+ if(staleData)html+='<p class="matches-stale-warning" role="alert">⚠️ تنبيه: البيانات المعروضة تخص '+esc(dateLabel)+' وليست جدول اليوم. جارٍ انتظار تحديث المصدر.</p>';
  if(state.loadMessage)html+='<p class="matches-empty" role="status">'+esc(state.loadMessage)+'</p>';
  html+='<p class="matches-empty">جدول مواعيد اليوم والقنوات الناقلة · لا يتم تتبع النتائج المباشرة</p>';
  if(!items.length){html+='<p class="matches-empty">'+(state.items.length?'لا توجد مباريات في هذا التصنيف.':'لا توجد مباريات معلنة في هذا التاريخ حتى الآن.')+'</p>';root.innerHTML=html;bind();return;}
