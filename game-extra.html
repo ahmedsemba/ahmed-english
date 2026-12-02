@@ -3,20 +3,16 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102a43">
-<title>ألعاب إضافية | منصة مستر أحمد السيد</title>
+<title>الألعاب | منصة مستر أحمد السيد</title>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png">
 <link rel="stylesheet" href="app.css"><link rel="stylesheet" href="game-extra.css">
 <script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light');})();</script>
 </head>
 <body data-page="games">
-<div class="site-top-bar"><a href="games.html" class="top-back-btn">← العودة للألعاب</a><span class="top-page-badge">🎮 ألعاب إضافية</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
+<div class="site-top-bar"><a href="games.html" class="top-back-btn">← العودة للألعاب</a><span class="top-page-badge">🎮 الألعاب</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
 <main class="extra-games container">
-<header class="extra-hero"><span>PLAY • THINK • LEARN</span><h1>اختار لعبتك 🎯</h1><p>اختار لعبة واستمتع بتجربة كلاسيكية</p></header>
-<nav class="game-cards" aria-label="اختيار اللعبة">
-<button type="button" class="game-card" data-game="minesweeper"><span class="game-card-icon">💣</span><strong>كاسحة الألغام</strong><small>اختبر تركيزك واكشف المربعات الآمنة</small><span class="card-open">العب الآن ←</span></button>
-<button type="button" class="game-card" data-game="memory"><span class="game-card-icon">🧠</span><strong>لعبة الذاكرة</strong><small>طابق الكلمات الإنجليزية مع معانيها</small><span class="card-open">العب الآن ←</span></button>
-<button type="button" class="game-card" data-game="solitaire"><span class="game-card-icon">🃏</span><strong>سوليتير ويندوز</strong><small>لعبة الورق الكلاسيكية المعروفة</small><span class="card-open">العب الآن ←</span></button>
-</nav>
+<header class="extra-hero"><span>PLAY • THINK • LEARN</span><h1>ابدأ اللعب 🎯</h1><p>لعبة مستقلة بواجهة واضحة وسهلة الاستخدام</p></header>
+
 <section id="minesweeper" class="extra-panel" hidden>
 <div class="panel-heading"><div><h2>💣 كاسحة الألغام</h2><p>اكشف المربعات الآمنة، وتجنب الألغام. الأرقام توضح عدد الألغام حول كل مربع.</p></div></div>
 <div class="game-controls"><label>المستوى <select id="mineLevel"><option value="easy">سهل · 8×8</option><option value="medium">متوسط · 12×12</option><option value="hard">صعب · 16×16</option></select></label><span class="game-stat">💣 <b id="mineCount">10</b></span><span class="game-stat">🚩 <b id="flagCount">0</b></span><button id="mineRestart" class="game-btn">لعبة جديدة ↻</button></div>
@@ -31,17 +27,8 @@
 <div id="memoryStatus" class="game-status" role="status" aria-live="polite">طابق كل كلمة مع معناها.</div>
 <div id="memoryBoard" class="memory-board"></div>
 </section>
-<section id="solitaire" class="extra-panel" hidden>
-<div class="panel-heading"><div><h2>🃏 سوليتير كلاسيك</h2><p>رتّب الأوراق من A إلى K حسب النوع، وانقل بين الأعمدة بالتبادل بين الأحمر والأسود.</p></div></div>
-<div class="game-controls"><span class="game-stat">الحركات: <b id="solMoves">0</b></span><span class="game-stat">المخزون: <b id="solStockCount">24</b></span><button id="solNew" class="game-btn">لعبة جديدة ↻</button><button id="solUndo" class="game-btn secondary">تراجع ↶</button></div>
-<div id="solStatus" class="game-status" role="status" aria-live="polite">اضغط على كومة الورق لسحب ورقة، ثم انقل الأوراق بين الأعمدة.</div>
-<div class="solitaire-board" dir="ltr">
-<div class="sol-top-row"><button id="solStock" class="sol-pile stock-pile" aria-label="اسحب ورقة من المخزون">🂠</button><div id="solWaste" class="sol-pile waste-pile"></div><div class="sol-spacer"></div><div class="sol-foundations"><div class="sol-foundation" data-foundation="0">A</div><div class="sol-foundation" data-foundation="1">A</div><div class="sol-foundation" data-foundation="2">A</div><div class="sol-foundation" data-foundation="3">A</div></div></div>
-<div id="solTableau" class="sol-tableau"></div>
-</div>
-<p class="game-help">اضغط على الورقة لتحديدها، ثم اضغط على المكان الذي تريد نقلها إليه. يمكنك أيضًا سحب الأوراق بالفأرة أو اللمس.</p>
-</section>
+
 <p class="extra-note">الألعاب للترفيه وتنشيط التفكير، ولا تؤثر على درجات الطالب أو متابعته الدراسية.</p>
 </main>
-<script type="module" src="platform.js"></script><script src="game-extra.js" defer></script>
+<script type="module" src="platform.js"></script><script src="game-extra.js?v=separate-pages-1" defer></script>
 </body></html>
