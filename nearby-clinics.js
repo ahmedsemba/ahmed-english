@@ -36,23 +36,21 @@
     }
   }
   function labelFor(tags){
-    const value = tags.amenity || tags.healthcare || '';
-    if (value === 'hospital') return 'مستشفى';
-    if (value === 'clinic' || value === 'health_post') return 'عيادة';
-    if (value === 'doctors' || value === 'doctor') return 'مركز أطباء';
-    if (value === 'dentist') return 'عيادة أسنان';
-    if (value === 'pharmacy') return 'صيدلية';
+    const value = tags.healthcare || tags.amenity || '';
+    if (value === 'hospital' || tags.amenity === 'hospital' || tags.building === 'hospital') return 'مستشفى';
+    if (value === 'clinic' || value === 'health_post' || value === 'health_centre') return 'عيادة';
+    if (value === 'doctors' || value === 'doctor' || tags.amenity === 'doctors') return 'مركز أطباء';
+    if (value === 'dentist' || tags.amenity === 'dentist') return 'عيادة أسنان';
+    if (value === 'pharmacy' || tags.amenity === 'pharmacy') return 'صيدلية';
+    if (value === 'laboratory') return 'معمل تحاليل';
     return 'منشأة صحية';
   }
   async function fetchPlaces(lat,lon){
-    const around = '(around:5000,'+lat+','+lon+')';
-    const query = '[out:json][timeout:25];('+
-      'node["amenity"~"hospital|clinic|doctors|dentist"]'+around+';'+
-      'way["amenity"~"hospital|clinic|doctors|dentist"]'+around+';'+
-      'relation["amenity"~"hospital|clinic|doctors|dentist"]'+around+';'+
-      'node["healthcare"~"hospital|clinic|doctor|dentist"]'+around+';'+
-      'way["healthcare"~"hospital|clinic|doctor|dentist"]'+around+';'+
-      'relation["healthcare"~"hospital|clinic|doctor|dentist"]'+around+';'+
+    const around = '(around:10000,'+lat+','+lon+')';
+    const query = '[out:json][timeout:35];('+
+      'nwr["amenity"~"hospital|clinic|doctors|dentist|health_post|pharmacy"]'+around+';'+
+      'nwr["healthcare"~"hospital|clinic|doctor|dentist|centre|health_centre|urgent_care|rehabilitation|dialysis|laboratory"]'+around+';'+
+      'nwr["building"="hospital"]'+around+';'+
       ');out center tags;';
     const endpoints = [
       'https://overpass-api.de/api/interpreter',
@@ -65,12 +63,19 @@
         const response = await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:'data='+encodeURIComponent(query)});
         if (!response.ok) throw new Error('HTTP '+response.status);
         const data = await response.json();
+        const seen = new Set();
         return (data.elements || []).map(item => {
           const pLat = item.lat ?? item.center?.lat, pLon = item.lon ?? item.center?.lon;
           if (typeof pLat !== 'number' || typeof pLon !== 'number') return null;
           const tags = item.tags || {};
-          return {lat:pLat,lon:pLon,tags,name:tags['name:ar'] || tags.name || labelFor(tags),type:labelFor(tags),distance:distanceKm(lat,lon,pLat,pLon)};
-        }).filter(Boolean).sort((a,b)=>a.distance-b.distance).slice(0,40);
+          const type = labelFor(tags);
+          const name = tags['name:ar'] || tags.name || tags.operator || type;
+          const key = String(name).trim().toLowerCase()+'|'+pLat.toFixed(4)+'|'+pLon.toFixed(4);
+          if (seen.has(key)) return null;
+          seen.add(key);
+          const priority = type === 'مستشفى' ? 0 : (type === 'عيادة' ? 1 : (type === 'مركز أطباء' ? 2 : 3));
+          return {lat:pLat,lon:pLon,tags,name,type,priority,distance:distanceKm(lat,lon,pLat,pLon)};
+        }).filter(Boolean).sort((a,b)=>a.priority-b.priority || a.distance-b.distance).slice(0,100);
       } catch (error) { lastError = error; }
     }
     throw lastError || new Error('تعذر الاتصال بخدمة البحث.');
@@ -78,19 +83,31 @@
   function renderPlaces(places,lat,lon){
     if (!places.length) {
       const nearbySearch = 'https://www.google.com/maps/search/hospitals+and+clinics/@'+lat+','+lon+',14z';
-      results.innerHTML = '<div class="nearby-empty">لم نعثر على عيادات أو مستشفيات مسجلة في نطاق 5 كم. قد تكون بيانات المنطقة غير مكتملة.<br><a href="'+nearbySearch+'" target="_blank" rel="noopener noreferrer">بحث عن مستشفيات وعيادات قريبة على خرائط Google</a></div>';
+      results.innerHTML = '<div class="nearby-empty">لم نعثر على منشآت صحية مسجلة في نطاق 10 كم. قد تكون بيانات المنطقة غير مكتملة.<br><a href="'+nearbySearch+'" target="_blank" rel="noopener noreferrer">بحث عن مستشفيات وعيادات قريبة على خرائط Google</a></div>';
       setStatus('لم تظهر نتائج مسجلة بالقرب منك. يمكنك تجربة البحث العام على خرائط Google.');
       return;
     }
-    results.innerHTML = places.map(place => {
+    const groups = ['مستشفى','عيادة','مركز أطباء','عيادة أسنان','معمل تحاليل','صيدلية','منشأة صحية'];
+    const cards = place => {
       const address = [place.tags['addr:street'],place.tags['addr:suburb'],place.tags['addr:city']].filter(Boolean).join('، ');
       const directions = 'https://www.google.com/maps/dir/?api=1&destination='+place.lat+','+place.lon;
-      return '<article class="nearby-place"><h3>'+escapeHtml(place.name)+'</h3><p>'+escapeHtml(place.type)+(address?' · '+escapeHtml(address):'')+'</p><span class="nearby-distance">على بُعد '+place.distance.toFixed(1)+' كم تقريبًا</span><br><a href="'+directions+'" target="_blank" rel="noopener noreferrer">الاتجاهات إلى هذا المكان ←</a></article>';
+      const phone = place.tags['contact:phone'] || place.tags.phone || '';
+      const website = place.tags['contact:website'] || place.tags.website || '';
+      const hours = place.tags.opening_hours || '';
+      return '<article class="nearby-place"><h3>'+escapeHtml(place.name)+'</h3><p>'+escapeHtml(place.type)+(address?' · '+escapeHtml(address):'')+'</p><span class="nearby-distance">على بُعد '+place.distance.toFixed(1)+' كم تقريبًا</span>'+
+        (phone?'<p>هاتف: '+escapeHtml(phone)+'</p>':'')+
+        (hours?'<p>مواعيد العمل المسجلة: '+escapeHtml(hours)+'</p>':'')+
+        (website?'<p><a href="'+escapeHtml(website)+'" target="_blank" rel="noopener noreferrer">الموقع الإلكتروني</a></p>':'')+
+        '<br><a href="'+directions+'" target="_blank" rel="noopener noreferrer">الاتجاهات إلى هذا المكان ←</a></article>';
+    };
+    results.innerHTML = groups.map(group => {
+      const items = places.filter(place=>place.type===group);
+      return items.length ? '<h3 style="font-size:14px;margin:12px 2px 6px">'+escapeHtml(group)+' ('+items.length+')</h3>'+items.map(cards).join('') : '';
     }).join('');
-    setStatus('تم العثور على '+places.length+' منشأة صحية مسجلة ضمن نطاق 5 كم. القائمة مرتبة من الأقرب، والعلامات تظهر على الخريطة.');
+    setStatus('تم العثور على '+places.length+' منشأة صحية مسجلة ضمن نطاق 10 كم. المستشفيات تظهر أولًا، ثم باقي الأماكن، مع ترتيب كل مجموعة حسب الأقرب.');
   }
   async function searchNearby(lat,lon){
-    setStatus('تم تحديد موقعك. جارٍ البحث عن العيادات والمستشفيات في نطاق 5 كم...');
+    setStatus('تم تحديد موقعك. جارٍ البحث عن العيادات والمستشفيات في نطاق 10 كم...');
     try {
       const places = await fetchPlaces(lat,lon);
       renderPlaces(places,lat,lon);
