@@ -13,10 +13,10 @@ function showGame(game) {
   activeGame = game;
   $("xoPanel").hidden = game !== "xo";
   $("connectPanel").hidden = game !== "connect";
-  $("chooseXO").classList.toggle("active", game === "xo");
-  $("chooseConnect").classList.toggle("active", game === "connect");
-  $("chooseXO").setAttribute("aria-pressed", String(game === "xo"));
-  $("chooseConnect").setAttribute("aria-pressed", String(game === "connect"));
+  if ($("chooseXO")) $("chooseXO").classList.toggle("active", game === "xo");
+  if ($("chooseConnect")) $("chooseConnect").classList.toggle("active", game === "connect");
+  if ($("chooseXO")) $("chooseXO").setAttribute("aria-pressed", String(game === "xo"));
+  if ($("chooseConnect")) $("chooseConnect").setAttribute("aria-pressed", String(game === "connect"));
   $("gameTitle").textContent = game === "xo" ? "⭕ لعبة إكس أو" : "🔴 لعبة كونيكت 4";
   announce(game === "xo" ? "اللاعب X يبدأ. بالتوفيق!" : "دور اللاعب الأحمر. اختار عمودًا!");
 }
@@ -200,4 +200,6 @@ $("connectMode").addEventListener("change",e=>{modes.connect=e.target.value;rese
 $("connectDifficulty").addEventListener("change",e=>{levels.connect=e.target.value;resetConnect();});
 $("connectDifficulty").disabled=true;$("xoDifficulty").disabled=true;
 resetXO();resetConnect();
+const requestedGame = new URLSearchParams(location.search).get("game");
+showGame(requestedGame === "connect" ? "connect" : "xo");
 })();
