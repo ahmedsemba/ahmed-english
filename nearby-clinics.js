@@ -119,17 +119,70 @@
       console.error(error);
     }
   }
-  function locate(){
-    if (!navigator.geolocation) { setStatus('متصفحك لا يدعم تحديد الموقع.'); return; }
-    button.disabled = true; button.textContent = 'جارٍ تحديد الموقع...';
+  let locating = false;
+  function resetLocateButton(label='📍 إعادة محاولة تحديد موقعي'){
+    locating = false;
+    button.disabled = false;
+    button.textContent = label;
+  }
+  async function locate(){
+    if (locating) return;
+    if (!window.isSecureContext) {
+      setStatus('تحديد الموقع يحتاج فتح المنصة من رابط HTTPS الآمن.');
+      return;
+    }
+    if (!navigator.geolocation) {
+      setStatus('المتصفح لا يدعم تحديد الموقع. افتح المنصة من متصفح حديث.');
+      return;
+    }
+    locating = true;
+    button.disabled = true;
+    button.textContent = 'جارٍ تحديد الموقع...';
+    setStatus('جارٍ طلب موقعك من الجهاز. وافق على إذن الموقع إذا ظهرت رسالة المتصفح.');
+    let requestFinished = false;
+    const watchdog = window.setTimeout(() => {
+      if (requestFinished) return;
+      requestFinished = true;
+      setStatus('لم يستجب الجهاز لطلب الموقع خلال 30 ثانية. تأكد من تشغيل خدمة الموقع في الهاتف، ثم أعد المحاولة.');
+      resetLocateButton();
+    },30000);
+    try {
+      if (navigator.permissions?.query) {
+        const permission = await navigator.permissions.query({name:'geolocation'});
+        if (requestFinished) return;
+        if (permission.state === 'denied') {
+          requestFinished = true;
+          window.clearTimeout(watchdog);
+          setStatus('إذن الموقع مرفوض لهذا الموقع. من إعدادات المتصفح افتح أذونات الموقع واسمح بها، ثم أعد المحاولة.');
+          resetLocateButton();
+          return;
+        }
+      }
+    } catch (error) {
+      // Some browsers do not support querying geolocation permission; continue with the direct request.
+    }
+    if (requestFinished) return;
     navigator.geolocation.getCurrentPosition(async position => {
-      try { await searchNearby(position.coords.latitude,position.coords.longitude); }
-      finally { button.disabled = false; button.textContent = '📍 تحديث موقعي والبحث مرة أخرى'; }
+      if (requestFinished) return;
+      requestFinished = true;
+      window.clearTimeout(watchdog);
+      try {
+        await searchNearby(position.coords.latitude,position.coords.longitude);
+      } finally {
+        resetLocateButton('📍 تحديث موقعي والبحث مرة أخرى');
+      }
     }, error => {
-      const messages = {1:'لم تسمح بالوصول إلى موقعك. فعّل إذن الموقع لهذا الموقع ثم أعد المحاولة.',2:'تعذر تحديد موقعك حاليًا. تحقق من إعدادات الموقع في جهازك.',3:'استغرق تحديد الموقع وقتًا طويلًا. أعد المحاولة.'};
-      setStatus(messages[error.code] || 'تعذر تحديد الموقع.');
-      button.disabled = false; button.textContent = '📍 إعادة محاولة تحديد موقعي';
-    }, {enableHighAccuracy:true,timeout:20000,maximumAge:60000});
+      if (requestFinished) return;
+      requestFinished = true;
+      window.clearTimeout(watchdog);
+      const messages = {
+        1:'لم تسمح بالوصول إلى موقعك. اسمح للموقع باستخدام الموقع من أذونات المتصفح ثم أعد المحاولة.',
+        2:'الجهاز لم يستطع تحديد الموقع. شغّل خدمة الموقع في الهاتف وتأكد من اتصال الإنترنت.',
+        3:'انتهت مهلة تحديد الموقع. أعد المحاولة، أو تأكد من تشغيل خدمة الموقع في الهاتف.'
+      };
+      setStatus(messages[error.code] || 'تعذر تحديد الموقع. تحقق من إذن الموقع وإعدادات الهاتف ثم أعد المحاولة.');
+      resetLocateButton();
+    }, {enableHighAccuracy:false,timeout:20000,maximumAge:120000});
   }
   button.addEventListener('click',locate);
 })();
