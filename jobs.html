@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فرص العمل في مصر | منصة مستر أحمد السيد</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="logo.png">
+  <meta name="theme-color" content="#102a43">
+  <link rel="stylesheet" href="app.css">
+  <script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light')})();</script>
+  <style>
+    .directory-wrap{width:min(100% - 24px,900px);margin:22px auto 40px}
+    .directory-hero,.directory-section{background:var(--bg-surface);border:1px solid var(--border-color);border-radius:18px;padding:20px;box-shadow:var(--shadow-sm);margin-bottom:14px}
+    .directory-hero{text-align:center;background:linear-gradient(135deg,var(--bg-surface),var(--bg-surface-alt))}
+    .directory-icon{font-size:42px}.directory-hero h1{font-size:24px;margin:8px 0}.directory-hero p,.directory-note{color:var(--text-muted);font-size:13px;line-height:1.9;margin:6px 0}
+    .directory-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+    .directory-link{display:flex;align-items:center;gap:12px;min-height:76px;padding:13px;background:var(--bg-surface-alt);border:1px solid var(--border-color);border-radius:13px;color:var(--text-main);text-decoration:none}
+    .directory-link:hover{border-color:var(--accent-teal);background:var(--bg-card-hover);transform:translateY(-1px)}
+    .directory-link-icon{font-size:25px;flex:0 0 34px;text-align:center}.directory-link strong{display:block;font-size:14px}.directory-link small{display:block;color:var(--text-muted);font-size:11px;margin-top:2px}
+    .directory-primary{display:inline-flex;justify-content:center;align-items:center;gap:8px;background:var(--accent-teal);color:#042f2e;text-decoration:none;font-weight:900;padding:11px 20px;border-radius:11px;margin-top:12px}
+    .directory-section h2{font-size:18px;margin:0 0 6px}
+    .directory-warning{padding:12px;border-radius:12px;background:var(--bg-surface-alt);border:1px solid var(--border-color);font-size:12px;line-height:1.9;color:var(--text-sub);margin-top:14px}
+    @media(max-width:520px){.directory-hero,.directory-section{padding:15px}.directory-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body data-page="jobs-directory">
+  <div class="site-top-bar">
+    <a href="index.html" class="top-back-btn">← العودة للرئيسية</a>
+    <span class="top-page-badge">💼 فرص العمل في مصر</span>
+    <div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div>
+  </div>
+  <main class="directory-wrap">
+    <header class="directory-hero">
+      <div class="directory-icon" aria-hidden="true">💼</div>
+      <h1>دليل فرص العمل في مصر</h1>
+      <p>اختار نوع الوظيفة المناسب لك، وسيتم فتح نتائج البحث على موقع فرصنا الأصلي لاستكمال تحديد المجال والمحافظة والمؤهل والتقديم.</p>
+      <a class="directory-primary" href="https://forasna.com/" target="_blank" rel="noopener noreferrer">افتح موقع فرصنا وابحث عن وظيفة ↗</a>
+    </header>
+
+    <section class="directory-section">
+      <h2>ابحث حسب نوع العمل</h2>
+      <p class="directory-note">روابط مباشرة لأقسام البحث المتاحة على موقع فرصنا.</p>
+      <nav class="directory-grid" aria-label="أقسام الوظائف">
+        <a class="directory-link" href="https://forasna.com/وظائف-خالية" target="_blank" rel="noopener noreferrer"><span class="directory-link-icon">🔎</span><span><strong>كل الوظائف المتاحة</strong><small>تصفح الوظائف في مختلف المجالات</small></span></a>
+        <a class="directory-link" href="https://forasna.com/a/وظائف-يوم-كامل" target="_blank" rel="noopener noreferrer"><span class="directory-link-icon">🕘</span><span><strong>وظائف دوام كامل</strong><small>فرص العمل بدوام يوم كامل</small></span></a>
+        <a class="directory-link" href="https://forasna.com/a/وظائف-نصف-يوم" target="_blank" rel="noopener noreferrer"><span class="directory-link-icon">⏱️</span><span><strong>وظائف نصف يوم</strong><small>فرص بدوام جزئي</small></span></a>
+        <a class="directory-link" href="https://forasna.com/a/وظائف-عمل-من-المنزل" target="_blank" rel="noopener noreferrer"><span class="directory-link-icon">🏠</span><span><strong>العمل من المنزل</strong><small>وظائف يمكن أداؤها عن بُعد</small></span></a>
+        <a class="directory-link" href="https://forasna.com/a/وظائف-عمل-حر" target="_blank" rel="noopener noreferrer"><span class="directory-link-icon">🧑‍💻</span><span><strong>العمل الحر</strong><small>فرص عمل بنظام العمل الحر</small></span></a>
+        <a class="directory-link" href="https://forasna.com/a/وظائف-موسمية" target="_blank" rel="noopener noreferrer"><span class="directory-link-icon">📅</span><span><strong>وظائف موسمية</strong><small>فرص مرتبطة بمواسم وفترات محددة</small></span></a>
+        <a class="directory-link" href="https://forasna.com/a/وظائف-تدريب" target="_blank" rel="noopener noreferrer"><span class="directory-link-icon">🎓</span><span><strong>فرص التدريب</strong><small>تدريب واكتساب خبرة عملية</small></span></a>
+      </nav>
+    </section>
+
+    <section class="directory-section">
+      <h2>ابحث حسب المجال والمحافظة</h2>
+      <p class="directory-note">للوظائف الإدارية والمالية، والفنية، والعمالة، والسائقين، والهندسة، والتعليم، والصحة، والتكنولوجيا، استخدم البحث داخل موقع فرصنا وحدد المجال والمحافظة والمؤهل المناسب.</p>
+      <a class="directory-primary" href="https://forasna.com/" target="_blank" rel="noopener noreferrer">انتقل إلى البحث والتصفية على فرصنا ↗</a>
+      <div class="directory-warning">تنبيه: منصة فرصنا موقع للإعلان عن الوظائف والربط بين الباحثين عن عمل والشركات، وليست جهة التوظيف نفسها. راجع تفاصيل كل إعلان واسم الشركة قبل إرسال بياناتك، ولا تدفع أموالًا مقابل وعد بالتعيين.</div>
+    </section>
+    <p class="directory-note" style="text-align:center">المصدر الخارجي: فرصنا — يتم البحث والتسجيل والتقديم على الموقع الأصلي.</p>
+  </main>
+  <script type="module" src="platform.js"></script>
+</body>
+</html>
