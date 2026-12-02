@@ -39,8 +39,14 @@
   const now=new Date();
   const start=new Date(now.getFullYear(),0,0);
   const day=Math.floor((now-start)/86400000);
-  const fact=facts[(day-1)%facts.length];
+  const factIndex=(day-1)%facts.length;
+  const fact=facts[factIndex];
+  const example=[["Can I borrow your pen, please?","هل يمكنني استعارة قلمك من فضلك؟"],["The teacher gave us a piece of advice.","أعطانا المعلم نصيحة."],["My sister is good at drawing.","أختي ماهرة في الرسم."],["My father taught me to swim.","علّمني أبي السباحة."],["Although it was cold, we went out.","بالرغم من أن الجو كان باردًا، خرجنا."],["I waited for an hour.","انتظرت لمدة ساعة."],["People are waiting outside.","الناس ينتظرون في الخارج."],["Prices increase every year.","تزداد الأسعار كل عام."],["I have lived here since 2020.","أعيش هنا منذ عام 2020."],["How much water do you drink?","كمية الماء التي تشربها؟"],["This book is better than that one.","هذا الكتاب أفضل من ذاك."],["The room is quiet.","الغرفة هادئة."],["We studied for two hours.","ذاكرنا لمدة ساعتين."],["The children are playing in the garden.","الأطفال يلعبون في الحديقة."],["I look after my little brother.","أعتني بأخي الصغير."],["I listen to music every evening.","أستمع إلى الموسيقى كل مساء."],["You must do your homework.","يجب أن تؤدي واجبك."],["Don't be late for school.","لا تتأخر عن المدرسة."],["The news is interesting today.","الأخبار مثيرة للاهتمام اليوم."],["How often do you play football?","كم مرة تلعب كرة القدم؟"],["Could you open the window, please?","هل يمكنك فتح النافذة من فضلك؟"],["My uncle is an author.","عمي مؤلف."],["There are three books on the desk.","هناك ثلاثة كتب على المكتب."],["She bought a new bag yesterday.","اشترت حقيبة جديدة أمس."],["We talked during the lesson.","تحدثنا أثناء الحصة."],["I stayed home because it was raining.","بقيت في المنزل لأن المطر كان يهطل."],["There are fewer cars on this street.","هناك سيارات أقل في هذا الشارع."],["The secret is between you and me.","السر بيني وبينك."],["This is a dangerous road.","هذا طريق خطير."],["I would like a glass of water.","أود كوبًا من الماء."]][factIndex];
   node.textContent=fact.en;
   if(arabicNode)arabicNode.textContent=fact.ar;
+  const exampleNode=document.getElementById('dailyEnglishFactExample');
+  const exampleArabicNode=document.getElementById('dailyEnglishFactExampleArabic');
+  if(exampleNode)exampleNode.textContent=example[0];
+  if(exampleArabicNode)exampleArabicNode.textContent=example[1];
   if(dateNode)dateNode.textContent=now.toLocaleDateString('ar-EG',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 })();
