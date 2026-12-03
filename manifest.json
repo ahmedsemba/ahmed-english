@@ -1,11 +1,18 @@
 {
   "name": "منصة مستر أحمد السيد | English & More",
   "short_name": "English & More",
-  "start_url": ".",
+  "description": "تعليم الإنجليزية وخدمات المعرفة والحياة اليومية",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#102a43",
   "icons": [
-    { "src": "logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+    {
+      "src": "logo.svg?v=logo-20261203",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }
