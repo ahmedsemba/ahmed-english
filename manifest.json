@@ -1,12 +1,11 @@
 {
-  "name": "منصة مستر أحمد السيد انجليزي",
-  "short_name": "منصة أحمد",
+  "name": "منصة مستر أحمد السيد | English & More",
+  "short_name": "English & More",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#0f172a",
-  "theme_color": "#4f46e5",
+  "theme_color": "#102a43",
   "icons": [
-    { "src": "logo.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "logo.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
   ]
 }
