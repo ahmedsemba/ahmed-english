@@ -1,8 +1,9 @@
 name: Update daily match schedule
 on:
   schedule:
-    # Once daily at 05:15 Cairo time (03:15 UTC).
-    - cron: "15 3 * * *"
+    # Refresh the daily fixtures every two hours (UTC).
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
 permissions:
   contents: write
 concurrency:
