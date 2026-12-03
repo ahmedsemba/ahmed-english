@@ -1218,28 +1218,76 @@ window.restorePlatformBackup = async function() {
 };
 
 /* ------------------- تثبيت تطبيق الويب PWA ------------------- */
-let deferredPrompt;
-window.addEventListener('beforeinstallprompt', function(e) {
-  e.preventDefault();
-  deferredPrompt = e;
-  const b = document.getElementById('installBtn');
-  if (b) { b.style.display = 'inline-flex'; b.innerText = '📲 ثبّت التطبيق'; }
+let deferredPrompt = null;
+
+function isPlatformInstalled() {
+  return window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+}
+
+function updateInstallButton(installed) {
+  const button = document.getElementById('installBtn');
+  if (!button) return;
+  if (installed) {
+    button.textContent = '✅ التطبيق مثبت';
+    button.disabled = true;
+    button.setAttribute('aria-label', 'التطبيق مثبت بالفعل');
+  } else {
+    button.textContent = '📲 ثبّت التطبيق';
+    button.disabled = false;
+    button.removeAttribute('aria-label');
+  }
+}
+
+window.addEventListener('beforeinstallprompt', function(event) {
+  event.preventDefault();
+  deferredPrompt = event;
+  updateInstallButton(false);
 });
 
 window.addEventListener('appinstalled', function() {
   deferredPrompt = null;
-  const b = document.getElementById('installBtn');
-  if (b) { b.innerText = '✅ تم التثبيت'; b.disabled = true; }
+  updateInstallButton(true);
 });
 
+// إظهار الحالة الصحيحة إذا فتح المستخدم المنصة كتطبيق مثبت.
+if (isPlatformInstalled()) {
+  updateInstallButton(true);
+}
+
 window.installApp = async function() {
-  if (deferredPrompt) {
-    deferredPrompt.prompt();
-    try { await deferredPrompt.userChoice; } catch (e) {}
-    deferredPrompt = null;
+  if (isPlatformInstalled()) {
+    updateInstallButton(true);
     return;
   }
-  alert('لتثبيت المنصة على هاتفك: افتحها بمتصفح Chrome واضغط على النقاط الثلاث ⋮ بالأعلى ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».');
+
+  if (deferredPrompt) {
+    const promptEvent = deferredPrompt;
+    deferredPrompt = null;
+    try {
+      await promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      if (choice && choice.outcome === 'accepted') {
+        updateInstallButton(true);
+      }
+    } catch (error) {
+      alert('لم تكتمل عملية التثبيت. يمكنك اختيار «تثبيت التطبيق» من قائمة المتصفح.');
+    }
+    return;
+  }
+
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(ua);
+
+  if (isIOS) {
+    alert('لتثبيت المنصة على iPhone أو iPad:\n1- افتح المنصة في متصفح Safari.\n2- اضغط زر المشاركة (المربع والسهم).\n3- اختر «إضافة إلى الشاشة الرئيسية»، ثم اضغط «إضافة».');
+  } else if (isAndroid) {
+    alert('لتثبيت المنصة على Android:\n1- افتح المنصة في Chrome أو متصفح يدعم تثبيت التطبيقات.\n2- اضغط قائمة ⋮ أعلى المتصفح.\n3- اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».');
+  } else {
+    alert('لتثبيت المنصة على الكمبيوتر:\n1- افتحها في Google Chrome أو Microsoft Edge.\n2- اضغط رمز التثبيت بجوار شريط العنوان إن ظهر، أو افتح قائمة المتصفح ⋮.\n3- اختر «تثبيت التطبيق» أو «تثبيت هذه الصفحة كتطبيق».');
+  }
 };
 
 // مراقبة تسجيل دخول الأدمن
