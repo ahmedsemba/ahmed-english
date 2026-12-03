@@ -7,7 +7,8 @@ const escapeHtml=value=>String(value||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','
 function render(items,updated){
  const visibleItems=items.filter(item=>!item.category||item.category==='breaking');
  const cards=visibleItems.map(item=>{
-  const articleUrl=/^https?:\\/\\//i.test(String(item.url||''))?String(item.url):'';
+  const rawUrl=String(item.url||'');
+  const articleUrl=(rawUrl.startsWith('https://')||rawUrl.startsWith('http://'))?rawUrl:'';
   return '<article class="news-card">'+
    '<h3>'+escapeHtml(item.title_ar)+'</h3>'+
    (item.summary_ar?'<p>'+escapeHtml(item.summary_ar)+'</p>':'')+
