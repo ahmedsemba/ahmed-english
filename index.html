@@ -30,9 +30,18 @@
       <button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️ وضع فاتح</button>
     </div>
 
-    <a href="index.html" aria-label="الصفحة الرئيسية">
-      <img src="logo.png" class="logo" alt="شعار مستر أحمد السيد" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3135/3135755.png'">
-    </a>
+    <div class="header-brand-row">
+      <a href="index.html" aria-label="الصفحة الرئيسية">
+        <img src="logo.png" class="logo" alt="شعار مستر أحمد السيد" onerror="this.src='https://cdn-icons-png.flaticon.com/512/3135/3135755.png'">
+      </a>
+      <div class="header-live-info" aria-label="التاريخ والوقت والطقس">
+        <div class="header-live-date" id="headerLiveDate">جارٍ تحميل التاريخ...</div>
+        <div class="header-live-details">
+          <span class="header-live-clock" id="headerLiveClock" dir="ltr">--:--:--</span>
+          <span class="header-live-weather" id="headerWeather" aria-live="polite"><span id="homeWeatherIcon" aria-hidden="true">🌤️</span><strong id="homeWeatherTemp">--°</strong><small id="homeWeatherPlace">جارٍ تحديد الطقس</small></span>
+        </div>
+      </div>
+    </div>
     <h1 class="header-title">منصة مستر أحمد السيد انجليزي</h1>
     <div class="header-sub">(من الصف الأول الابتدائي للثالث الإعدادي)</div>
     <div class="header-exp-badge">خبرة 20 عام ⭐</div>
@@ -55,7 +64,7 @@
       <div class="word-day-top">
         <h2 class="word-day-heading" id="wordDayHeading">Word of the Day</h2>
         <div class="word-day-date" id="wordDayDate">كلمة اليوم</div>
-        <div class="word-day-weather" aria-label="درجة الحرارة في القاهرة"><span id="homeWeatherIcon" aria-hidden="true">🌤️</span><span id="homeWeatherTemp">--°</span><small>القاهرة</small></div>
+
       </div>
       <div class="word-day-main-clean">
         <div class="word-day-word-row">
