@@ -7,9 +7,11 @@ const escapeHtml=value=>String(value||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','
 function render(items,updated){
  const visibleItems=items.filter(item=>!item.category||item.category==='breaking');
  const cards=visibleItems.map(item=>{
-  return '<article class="news-card"><div class="news-card-top"><span class="news-source">ملخص إخباري · المصدر: اليوم السابع</span><time>'+escapeHtml(item.date_label||'')+'</time></div>'+
+  const articleUrl=/^https?:\\/\\//i.test(String(item.url||''))?String(item.url):'';
+  return '<article class="news-card">'+
    '<h3>'+escapeHtml(item.title_ar)+'</h3>'+
    (item.summary_ar?'<p>'+escapeHtml(item.summary_ar)+'</p>':'')+
+   (articleUrl?'<div class="news-card-actions"><a href="'+escapeHtml(articleUrl)+'" target="_blank" rel="noopener noreferrer">قراءة الخبر من اليوم السابع ↗</a></div>':'')+
    '</article>';
  }).join('');
  root.innerHTML='<div class="news-heading"><div><span class="news-eyebrow">آخر الأخبار العاجلة</span><h2>📰 أخبار اليوم</h2><p>أحدث الأخبار وملخصاتها داخل المنصة</p></div><span class="news-updated">'+(updated?'آخر تحديث: '+escapeHtml(updated):'')+'</span></div>'+
