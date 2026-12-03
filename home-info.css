@@ -2,3 +2,34 @@
 /* إبراز بسيط لدرجة الحرارة */
 .word-day-weather #homeWeatherTemp{font-size:14px}
 @media(max-width:480px){.word-day-weather #homeWeatherTemp{font-size:13px}}
+
+
+/* معلومات التاريخ والساعة والطقس بجوار شعار الصفحة الرئيسية */
+.header-brand-row{display:flex;align-items:center;justify-content:center;gap:16px;width:max-content;max-width:100%;margin:0 auto 8px}
+.header-brand-row>a{display:flex;flex:0 0 auto}
+.header-live-info{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:8px 12px;border:1px solid rgba(255,255,255,.24);border-radius:14px;background:rgba(5,24,46,.22);text-align:right}
+.header-live-date{font-size:13px;font-weight:800;line-height:1.4;color:#fff}
+.header-live-details{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.header-live-clock{font-size:17px;font-weight:900;letter-spacing:.5px;font-variant-numeric:tabular-nums;color:#fff}
+.header-live-weather{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:#fff;white-space:nowrap}
+.header-live-weather strong{font-size:15px;font-weight:900;direction:ltr}
+.header-live-weather small{font-size:11px;color:#e2e8f0}
+@media(max-width:600px){
+ .header-brand-row{gap:9px;margin:2px auto 8px;width:100%;justify-content:center}
+ .header-brand-row .logo{width:64px;height:64px}
+ .header-live-info{padding:6px 8px;gap:3px;border-radius:11px}
+ .header-live-date{font-size:11px}
+ .header-live-details{gap:7px}
+ .header-live-clock{font-size:14px}
+ .header-live-weather{gap:3px;font-size:11px}
+ .header-live-weather strong{font-size:13px}
+ .header-live-weather small{font-size:9px}
+}
+@media(max-width:360px){
+ .header-brand-row{gap:6px}
+ .header-brand-row .logo{width:56px;height:56px}
+ .header-live-info{padding:5px 6px}
+ .header-live-date{font-size:10px}
+ .header-live-clock{font-size:13px}
+ .header-live-weather small{font-size:8px}
+}
