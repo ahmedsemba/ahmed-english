@@ -1,22 +1,8 @@
-name: Refresh Rosa El Youssef sports news
+name: Rosa El Youssef sports news updater (manual until source access is available)
 on:
-  schedule:
-    # Egypt 06:30 during summer time (UTC+3).
-    - cron: "30 3 * * *"
-    # Egypt 06:30 during winter time (UTC+2).
-    - cron: "30 4 * * *"
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/update-sports-news.yml"
-      - "scripts/update_sports_news.py"
-      - "sports-news.js"
 permissions:
   contents: write
-concurrency:
-  group: refresh-rosa-sports-news
-  cancel-in-progress: false
 jobs:
   refresh-sports-news:
     runs-on: ubuntu-latest
