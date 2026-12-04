@@ -70,6 +70,13 @@ def fetch():
     }
 
 def main():
+    # GitHub Actions uses UTC. Two cron entries cover Cairo summer/winter time;
+    # only the run that lands at 06:30 Cairo time should publish.
+    import os
+    now = datetime.now(CAIRO)
+    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and (now.hour, now.minute) != (6, 30):
+        print(f"Skipping alternate DST schedule at Cairo time {now:%H:%M}; the 06:30 run handles today's update.")
+        return
     payload = fetch()
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Published {len(payload['items'])} first-page sports stories at {payload['updated_label']}")
