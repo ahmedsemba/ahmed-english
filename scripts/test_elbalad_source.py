@@ -54,3 +54,5 @@ if status != 200 or not category_present or not article_links:
     sys.exit(1)
 
 print("ELBALAD_TEST_PASSED: GitHub Actions runner can access the sports page and extract article links.")
+
+# Trigger a second isolated connectivity run after workflow registration.
