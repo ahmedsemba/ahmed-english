@@ -3,7 +3,7 @@
   const kind = body.dataset.market;
   const config = {
     poultry: {file:"poultry-market-prices.json",title:"بورصة الدواجن اليوم",source:"https://www.elmorshdledwagn.com/prices/l2"},
-    fish: {file:"fish-market-prices.json",title:"بورصة الأسماك اليوم",source:"https://www.vet-pen.com/fish_market"}
+    fish: {file:"fish-market-prices.json",title:"بورصة الأسماك اليوم",source:"http://www.oboormarket.org.eg/Prices_ar.aspx"}
   }[kind];
   if (!config) return;
   const table = document.getElementById("animalRows");
@@ -47,10 +47,10 @@
       update.textContent="فحص المصدر: "+date(data.checked_date)+" | تاريخ الأسعار: "+date(data.data_date);
       summary.textContent=kind==="poultry"
         ?"الأسعار كما نشرها مصدر بورصة الدواجن، وتشمل سعر السوق أو نطاق أعلى وأقل سعر حسب الصنف."
-        :"الأسعار كما وردت في جدول بورصة الأسماك. تاريخ كل صنف موضح في الجدول عند توفره.";
+        :"الأسعار من الموقع الرسمي لسوق العبور، وهي أسعار جملة يومية وليست أسعار بيع للمستهلك.";
       if(kind==="fish" && data.data_date && data.data_date < new Date().toISOString().slice(0,10)){
         warning.classList.add("is-visible");
-        warning.textContent="تنبيه: آخر تاريخ مسجل لبيانات الأسعار في واجهة المصدر هو "+date(data.data_date)+"، رغم أن الصفحة تعرض تاريخ اليوم. نعرض تاريخ البيانات كما ورد في السجل دون تغييره.";
+        warning.textContent="تنبيه: آخر تاريخ مسجل لبيانات الأسعار في واجهة المصدر هو "+date(data.data_date)+"،  نعرض التاريخ الفعلي ولا نعتبر فحص الصفحة تحديثًا للأسعار.";
       }
       render();
     })
