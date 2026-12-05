@@ -1,6 +1,8 @@
 {
   "source_name": "قلم بيطري - بورصة الأسماك",
   "source_url": "https://www.vet-pen.com/fish_market",
+  "api_url": "https://api.vet-pen.com/api/price/fish",
+  "checked_at": "2026-12-05T16:19:08+02:00",
   "checked_date": "2026-12-05",
   "data_date": "2026-11-02",
   "items": [
@@ -83,7 +85,7 @@
       "price_date": "2026-11-02"
     },
     {
-      "name": "السردين المجمد",
+      "name": "السردين مجمد",
       "min_price": 30,
       "max_price": 130,
       "price_date": "2026-09-21"
