@@ -23,6 +23,7 @@ COMPETITION_RULES = [
     ({"spain"}, ("la liga", "laliga")),
     ({"italy"}, ("serie a",)),
     ({"france"}, ("ligue 1",)),
+    ({"turkey"}, ("super lig", "turkish super lig")),
     (set(), ("africa cup of nations", "caf confederation cup", "caf champions league")),
     (set(), ("uefa champions league", "champions league")),
     (set(), ("uefa europa league", "europa league")),
@@ -98,12 +99,6 @@ def main():
     if not KEY:
         raise RuntimeError("GitHub secret API_FOOTBALL_KEY is missing.")
     now = datetime.now(CAIRO)
-    # The two UTC cron entries cover Cairo's winter and summer offsets.
-    # A scheduled run publishes only when Cairo local time is exactly 06:30.
-    if os.environ.get("GITHUB_EVENT_NAME") == "schedule" and (now.hour, now.minute) != (6, 30):
-        print(f"Skipping alternate DST schedule at Cairo time {now:%H:%M}.")
-        return
-
     day = now.date()
     all_fixtures = request_fixtures(day)
     chosen = [x for x in all_fixtures if selected(x)]
