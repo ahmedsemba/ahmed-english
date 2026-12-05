@@ -1,0 +1,93 @@
+{
+  "source_name": "قلم بيطري - بورصة الأسماك",
+  "source_url": "https://www.vet-pen.com/fish_market",
+  "checked_date": "2026-12-05",
+  "data_date": "2026-11-02",
+  "items": [
+    {
+      "name": "سمك بلطي سوبر 1",
+      "min_price": 71,
+      "max_price": 75,
+      "price_date": "2026-11-02"
+    },
+    {
+      "name": "سمك بلطي أسواني",
+      "min_price": 30,
+      "max_price": 100,
+      "price_date": "2026-11-02"
+    },
+    {
+      "name": "بوري واسع 1",
+      "min_price": 150,
+      "max_price": 200,
+      "price_date": "2026-11-02"
+    },
+    {
+      "name": "بوري وسط 2",
+      "min_price": 100,
+      "max_price": 140,
+      "price_date": "2026-11-02"
+    },
+    {
+      "name": "قشر بياض",
+      "min_price": 220,
+      "max_price": 350,
+      "price_date": "2026-11-02"
+    },
+    {
+      "name": "سمك الكالميري",
+      "min_price": 250,
+      "max_price": 450,
+      "price_date": "2026-11-02"
+    },
+    {
+      "name": "سمك السبيط",
+      "min_price": 250,
+      "max_price": 450,
+      "price_date": "2026-11-02"
+    },
+    {
+      "name": "الجمبري الصغير",
+      "min_price": 200,
+      "max_price": 400,
+      "price_date": "2026-11-02"
+    },
+    {
+      "name": "الجمبري الوسط",
+      "min_price": 875,
+      "max_price": 975,
+      "price_date": "2026-11-02"
+    },
+    {
+      "name": "الجمبري الجامبو",
+      "min_price": 1000,
+      "max_price": 1160,
+      "price_date": "2026-11-02"
+    },
+    {
+      "name": "مكرونة سويسي",
+      "min_price": 80,
+      "max_price": 150,
+      "price_date": "2026-11-02"
+    },
+    {
+      "name": "الماكريل المجمد",
+      "min_price": 150,
+      "max_price": 250,
+      "price_date": "2026-11-02"
+    },
+    {
+      "name": "فيلية بلطي",
+      "min_price": 100,
+      "max_price": 300,
+      "price_date": "2026-11-02"
+    },
+    {
+      "name": "السردين المجمد",
+      "min_price": 30,
+      "max_price": 130,
+      "price_date": "2026-09-21"
+    }
+  ],
+  "item_count": 14
+}
