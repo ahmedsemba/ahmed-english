@@ -4,50 +4,17 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>خدمات تهمك | منصة مستر أحمد السيد</title>
 <link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png"><meta name="theme-color" content="#102a43">
-<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="home-layout.css"><link rel="stylesheet" href="home-services.css"><link rel="stylesheet" href="home-services-modal.css"><link rel="stylesheet" href="section-directory.css">
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="home-layout.css"><link rel="stylesheet" href="section-directory.css">
 <script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light')})();</script>
 </head><body>
 <div class="site-top-bar"><a href="index.html" class="top-back-btn">← العودة للرئيسية</a><span class="top-page-badge">خدمات تهمك</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
-<main class="directory-wrap"><section class="directory-hero"><div style="font-size:35px">🌍</div><h1>خدمات تهمك</h1><p>خدمات يومية متنوعة تساعدك على متابعة الأخبار والأسعار والمعلومات.</p></section><section class="directory-content"><nav class="home-link-grid home-service-links directory-link-grid" aria-label="الخدمات اليومية">
-        <a class="home-link-tile" href="news.html"><span>📰</span>أخبار اليوم</a>
-        <a class="home-link-tile" href="sports-news.html"><span>⚽</span>مباريات اليوم</a>
-        <a class="home-link-tile" href="weather.html"><span>🌤️</span>حالة الطقس</a>
-        <a class="home-link-tile" href="#daily-service-modal" data-service="gold"><span>🪙</span>أسعار الذهب في مصر<small>تحديث مباشر من دليلك</small></a>
-        <a class="home-link-tile" href="#daily-service-modal" data-service="currency"><span>💱</span>أسعار العملات<small>دليلك</small></a>
-        <a class="home-link-tile" href="#daily-service-modal" data-service="prayer"><span>🕌</span>مواقيت الصلاة في مصر<small>حسابات الهيئة المصرية العامة للمساحة</small></a>
-        <a class="home-link-tile" href="#daily-service-modal" data-service="traffic"><span>🚗</span>حركة المرور<small>افتح خرائط Google لمتابعة الزحام</small></a>
-        <a class="home-link-tile" href="tasbeeh.html"><span>📿</span>السبحة الإلكترونية<small>أذكار وعداد حتى 100,000</small></a>
-        <a class="home-link-tile" href="quran.html"><span>📖</span>القرآن الكريم<small>المصحف كاملًا وتصفح الصفحات</small></a>
-        <a class="home-link-tile" href="games.html"><span>🎮</span>الألعاب<small>4 ألعاب مستقلة</small></a>
-        <a class="home-link-tile" href="daily-life.html?tab=advice"><span>🌱</span>نصيحة اليوم</a>
-        <a class="home-link-tile" href="daily-life.html?tab=medical"><span>🩺</span>معلومة طبية اليوم</a>
-        <a class="home-link-tile" href="daily-life.html?tab=recipe"><span>🍲</span>طبخة اليوم</a>
-        <a class="home-link-tile" href="radio.html"><span>📻</span>إذاعة القرآن الكريم</a>
-        <a class="home-link-tile" href="calculator.html"><span>🧮</span>الآلة الحاسبة</a>
-        <a class="home-link-tile" href="quiz.html"><span>🧠</span>اختبر معلوماتك</a>
-        <a class="home-link-tile" href="qibla.html"><span>🧭</span>اتجاه القبلة</a>
-        <a class="home-link-tile" href="focus-music.html"><span>🎧</span>موسيقى هادئة للمذاكرة</a>
-        <a class="home-link-tile" href="arabic-podcast.html"><span>🎙️</span>بودكاست بالعربي</a>
-        <a class="home-link-tile" href="nearby-clinics.html"><span>🏥</span>العيادات والمستشفيات القريبة</a>
-        <a class="home-link-tile" href="parenting-advice.html"><span>🌱</span>نصيحة تربوية</a>
-        <a class="home-link-tile" href="exercise.html"><span>💪</span>تمرين اليوم</a>
-        <a class="home-link-tile" href="radio-news.html"><span>⚽</span>الرياضة الإذاعية</a>
-        <a class="home-link-tile" href="radio-drama.html"><span>🎭</span>مسلسلات إذاعية</a>
-        <a class="home-link-tile" href="jobs.html"><span>💼</span>فرص العمل</a>
-        <a class="home-link-tile" href="important-phones.html"><span>☎️</span>أرقام تليفونات تهمك</a>
-        <a class="home-link-tile" href="citizen-services.html"><span>🇪🇬</span>خدمات المواطن</a>
-        <a class="home-link-tile" href="obour-market-prices.html"><span>🥬</span>سعر سوق العبور اليوم</a>
-        <a class="home-link-tile" href="poultry-market-prices.html"><span>🐔</span>بورصة الدواجن اليوم</a>
-        <a class="home-link-tile" href="fish-market-prices.html"><span>🐟</span>بورصة الأسماك اليوم</a>
-      </nav><p class="home-services-note">تابع البيانات داخل المنصة مع ذكر المصدر ووقت آخر تحديث.</p></section></main>  <section class="daily-service-modal" id="daily-service-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="dailyServiceTitle">
-    <div class="daily-service-backdrop" data-service-close></div>
-    <div class="daily-service-dialog">
-      <div class="daily-service-modal-head">
-        <div><span class="daily-service-eyebrow">خدمات تهمك كل يوم</span><h2 id="dailyServiceTitle">الخدمة</h2></div>
-        <button type="button" class="daily-service-close" data-service-close aria-label="إغلاق">×</button>
-      </div>
-      <div class="daily-service-content" id="dailyServiceContent" aria-live="polite"><p>جارٍ تحميل البيانات...</p></div>
-      <div class="daily-service-foot" id="dailyServiceFoot"></div>
-    </div>
-  </section>
-<footer style="text-align:center;padding:18px;color:var(--text-muted);font-size:12px">منصة مستر أحمد السيد | English & More</footer><script type="module" src="platform.js"></script><script src="home-services.js?v=prayer-12h-1" defer></script></body></html>
+<main class="directory-wrap"><section class="directory-hero"><div style="font-size:35px">🌍</div><h1>خدمات تهمك</h1><p>اختر القسم الذي تريد استكشافه من الخدمات اليومية والمعلومات المفيدة.</p></section>
+<section class="home-dashboard home-main-grid home-entry-grid directory-entry-grid" aria-label="أقسام الخدمات">
+<a class="home-entry-card home-entry-english" href="service-news.html"><span class="home-entry-icon">📰</span><strong>الأخبار والمتابعة اليومية</strong><span class="home-entry-desc">أخبار اليوم والرياضة ومواعيد المباريات والطقس وحركة المرور.</span><span class="home-entry-action">افتح القسم ←</span></a>
+<a class="home-entry-card home-entry-services" href="service-markets.html"><span class="home-entry-icon">💰</span><strong>الأسعار والأسواق</strong><span class="home-entry-desc">أسعار الذهب والعملات وأسواق الخضروات والدواجن والأسماك.</span><span class="home-entry-action">افتح القسم ←</span></a>
+<a class="home-entry-card home-entry-english" href="service-faith.html"><span class="home-entry-icon">🕌</span><strong>الدين والروحانيات</strong><span class="home-entry-desc">القرآن الكريم وإذاعة القرآن ومواقيت الصلاة والقبلة والسبحة.</span><span class="home-entry-action">افتح القسم ←</span></a>
+<a class="home-entry-card home-entry-services" href="service-health.html"><span class="home-entry-icon">🌿</span><strong>الصحة والحياة والأسرة</strong><span class="home-entry-desc">معلومات صحية ونصائح أسرية وتربوية وطبخة وتمرين اليوم.</span><span class="home-entry-action">افتح القسم ←</span></a>
+<a class="home-entry-card home-entry-english" href="service-entertainment.html"><span class="home-entry-icon">🎧</span><strong>المعرفة والترفيه</strong><span class="home-entry-desc">ألعاب واختبارات وبودكاست ومحتوى إذاعي وترفيه ومذاكرة.</span><span class="home-entry-action">افتح القسم ←</span></a>
+<a class="home-entry-card home-entry-services" href="service-citizen.html"><span class="home-entry-icon">🇪🇬</span><strong>خدمات المواطن والحياة العملية</strong><span class="home-entry-desc">فرص العمل وأرقام التليفونات وخدمات المواطن والآلة الحاسبة.</span><span class="home-entry-action">افتح القسم ←</span></a>
+</section></main>
+<footer style="text-align:center;padding:18px;color:var(--text-muted);font-size:12px">منصة مستر أحمد السيد | English & More</footer><script type="module" src="platform.js"></script></body></html>
