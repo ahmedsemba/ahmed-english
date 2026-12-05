@@ -1,0 +1,72 @@
+name: Test API-Football connection
+on:
+  push:
+    paths:
+      - ".github/workflows/test-api-football.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-api-football:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check API-Football fixtures
+        env:
+          API_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import sys
+          import urllib.parse
+          import urllib.request
+          from datetime import datetime, timedelta
+          from zoneinfo import ZoneInfo
+
+          key = os.environ.get("API_KEY", "")
+          if not key:
+              print("FAIL: GitHub secret API_FOOTBALL_KEY is missing or empty.")
+              sys.exit(1)
+
+          cairo = ZoneInfo("Africa/Cairo")
+          today = datetime.now(cairo).date()
+          for day in (today, today + timedelta(days=1)):
+              query = urllib.parse.urlencode({
+                  "date": day.isoformat(),
+                  "timezone": "Africa/Cairo"
+              })
+              request = urllib.request.Request(
+                  "https://v3.football.api-sports.io/fixtures?" + query,
+                  headers={"x-apisports-key": key}
+              )
+              try:
+                  with urllib.request.urlopen(request, timeout=25) as response:
+                      data = json.loads(response.read().decode("utf-8"))
+              except Exception as exc:
+                  status = getattr(exc, "code", "network")
+                  print(f"FAIL: Request for {day} failed (status: {status}).")
+                  sys.exit(1)
+
+              if data.get("errors"):
+                  print(f"FAIL: API returned an error for {day}; error details withheld.")
+                  sys.exit(1)
+
+              fixtures = data.get("response")
+              if not isinstance(fixtures, list):
+                  print(f"FAIL: Unexpected response format for {day}.")
+                  sys.exit(1)
+
+              print(f"OK: {day} — {len(fixtures)} fixtures returned.")
+              for item in fixtures[:4]:
+                  fixture = item.get("fixture", {})
+                  teams = item.get("teams", {})
+                  league = item.get("league", {})
+                  home = (teams.get("home") or {}).get("name", "TBD")
+                  away = (teams.get("away") or {}).get("name", "TBD")
+                  kickoff = fixture.get("date", "time unavailable")
+                  league_name = league.get("name", "competition unavailable")
+                  print(f"  {kickoff} | {home} - {away} | {league_name}")
+
+          print("PASS: API-Football key accepted and fixtures endpoint returned valid data.")
+          PY
