@@ -10,7 +10,8 @@ import requests
 from bs4 import BeautifulSoup
 
 POULTRY_URL = "https://www.elmorshdledwagn.com/prices/l2"
-FISH_API = "https://api.vet-pen.com/api/price/fish"
+FISH_URL = "http://www.oboormarket.org.eg/Prices_ar.aspx"
+FISH_NAME = re.compile(r"بلط|بوري|جمبري|سردين|ماكريل|قشر\\s*بياض|مكرونة|موسى|سبيط|كاليماري|سابيا|كابوريا|مرجان|بربون|دنيس|شعور|وقار|قاروص|لوت|كسكمري|باغة|سمك", re.IGNORECASE)
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; AhmedEnglishMarketPrices/1.0)"}
 
 
@@ -77,38 +78,41 @@ def refresh_poultry(now):
 
 
 def refresh_fish(now):
-    response = requests.get(FISH_API, headers=HEADERS, timeout=45)
+    response = requests.get(FISH_URL, headers=HEADERS, timeout=45)
     response.raise_for_status()
-    payload = response.json()
-    if payload.get("success") is not True or not isinstance(payload.get("data"), list):
-        raise RuntimeError("Fish API returned an unexpected response.")
+    soup = BeautifulSoup(response.content, "html.parser")
     items = []
-    for row in payload["data"]:
-        company = row.get("Company") or {}
-        name = (company.get("name_AR") or "").strip()
-        if not name:
+    for card in soup.select(".card"):
+        heading = card.select_one(".card-header h5")
+        price_box = card.select_one(".card-title")
+        if not heading or not price_box:
             continue
+        name = heading.get_text(" ", strip=True)
+        if not FISH_NAME.search(name):
+            continue
+        prices = [number(node.get_text(" ", strip=True)) for node in price_box.select("strong")]
+        if len(prices) < 2 or prices[0] is None or prices[1] is None:
+            continue
+        package_node = card.select_one(".card-block p strong")
+        package = package_node.get_text(" ", strip=True) if package_node else ""
         items.append({
             "name": name,
-            "min_price": row.get("priceFrom"),
-            "max_price": row.get("priceTo"),
-            "price_date": row.get("priceDate"),
+            "min_price": min(prices[0], prices[1]),
+            "max_price": max(prices[0], prices[1]),
+            "indicator": package,
+            "price_date": now.date().isoformat(),
         })
-    if len(items) < 8:
-        raise RuntimeError(f"Fish data incomplete: only {len(items)} rows returned.")
-    dates = [item["price_date"] for item in items if item.get("price_date")]
-    data_date = max(dates) if dates else None
+    if len(items) < 20:
+        raise RuntimeError(f"Official Obour fish data incomplete: only {len(items)} rows parsed.")
     return {
-        "source_name": "قلم بيطري - بورصة الأسماك",
-        "source_url": "https://www.vet-pen.com/fish_market",
-        "api_url": FISH_API,
+        "source_name": "سوق العبور الرسمي",
+        "source_url": FISH_URL,
         "checked_at": now.isoformat(timespec="seconds"),
         "checked_date": now.date().isoformat(),
-        "data_date": data_date,
+        "data_date": now.date().isoformat(),
         "items": items,
         "item_count": len(items),
     }
-
 
 def write_json(filename, payload):
     Path(filename).write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
