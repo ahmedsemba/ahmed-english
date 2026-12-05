@@ -1,0 +1,23 @@
+.translation-wrap{width:min(100% - 24px,760px);margin:22px auto 40px;display:grid;gap:14px}
+.translation-hero{padding:24px 20px;text-align:center}
+.translation-kicker{font-size:11px;letter-spacing:2px;font-weight:900;color:var(--accent-teal-light)}
+.translation-hero h1{margin:8px 0;font-size:clamp(25px,5vw,34px)}
+.translation-hero p{margin:0;color:var(--text-muted);line-height:1.8}
+.translation-panel{padding:20px}
+.translation-label{display:block;font-weight:800;margin-bottom:10px}
+#translationInput{display:block;width:100%;min-height:120px;resize:vertical;border:1px solid var(--border-color);border-radius:13px;padding:14px;background:var(--bg-surface);color:var(--text-primary);font:inherit;line-height:1.8;outline:none}
+#translationInput:focus{border-color:var(--accent-teal-light);box-shadow:0 0 0 3px rgba(20,160,150,.12)}
+.translation-meta{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 14px;color:var(--text-muted);font-size:12px}
+.translation-text-btn{border:0;background:none;color:var(--accent-teal-light);font:inherit;font-weight:700;cursor:pointer}
+.translation-submit{width:100%;border:0;border-radius:12px;padding:13px 18px;background:var(--accent-teal,#087f8c);color:white;font:inherit;font-weight:900;cursor:pointer}
+.translation-submit:disabled{opacity:.6;cursor:wait}
+.translation-status{margin:12px 0 0;text-align:center;color:var(--text-muted);font-size:13px;line-height:1.7}
+.translation-result{padding:20px}
+.translation-result-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.translation-result-head h2{font-size:20px;margin:0}
+#translationDirection{font-size:12px;color:var(--text-muted)}
+.translated-text{font-size:22px;font-weight:800;line-height:1.9;overflow-wrap:anywhere;margin:16px 0}
+.translation-result-actions{display:flex;flex-wrap:wrap;gap:9px}
+.translation-result-actions button{border:1px solid var(--border-color);border-radius:10px;background:var(--bg-surface);color:var(--text-primary);padding:10px 14px;font:inherit;font-weight:700;cursor:pointer}
+.translation-note{margin:0 4px;color:var(--text-muted);font-size:12px;line-height:1.8;text-align:center}
+[hidden]{display:none!important}
