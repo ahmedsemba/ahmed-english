@@ -1,5 +1,9 @@
 name: Update poultry and fish market prices
 on:
+  push:
+    paths:
+      - "scripts/update_animal_market_prices.py"
+      - ".github/workflows/update-animal-market-prices.yml"
   schedule:
     # 08:15 Cairo time (UTC+2)
     - cron: "15 6 * * *"
