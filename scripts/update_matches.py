@@ -47,6 +47,12 @@ def selected(item):
     league = item.get("league") or {}
     name = norm(league.get("name"))
     country = norm(league.get("country"))
+    # Exclude youth, reserve, and women's competitions. Keep the requested
+    # men's FIFA U-20 World Cup as the only youth exception.
+    is_u20_world_cup = ("u20 world cup" in name or "world cup u20" in name or "world cup u 20" in name)
+    if "women" in name or any(token in name for token in ("u18", "u19", "u21", "u23", "reserve", "youth")):
+        if not is_u20_world_cup:
+            return False
     for countries, names in COMPETITION_RULES:
         if any(part in name for part in names) and (not countries or country in countries):
             return True
