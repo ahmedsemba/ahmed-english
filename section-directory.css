@@ -1,0 +1,21 @@
+/* بطاقات المداخل الرئيسية وصفحات الأقسام */
+.home-entry-grid{max-width:900px;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.home-entry-card{min-width:0;min-height:220px;padding:24px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;text-decoration:none;border:1px solid var(--border-color);border-radius:20px;background:var(--bg-surface);color:var(--text-main);box-shadow:var(--shadow-sm);transition:transform .18s ease,border-color .18s ease}
+.home-entry-card:hover{transform:translateY(-3px);border-color:var(--accent-teal);background:var(--bg-card-hover)}
+.home-entry-icon{font-size:42px;line-height:1.2}
+.home-entry-card strong{font-size:clamp(18px,2.5vw,23px);font-weight:900}
+.home-entry-desc{font-size:12px;line-height:1.8;color:var(--text-muted);max-width:310px}
+.home-entry-action{margin-top:5px;padding:7px 14px;border-radius:999px;background:var(--bg-surface-alt);color:var(--accent-teal-light);font-size:11px;font-weight:900}
+.home-entry-english{border-top:4px solid #3b82f6}
+.home-entry-services{border-top:4px solid #10b981}
+.home-entry-admin{grid-column:1/-1;min-height:130px;border-top:4px solid #8b5cf6}
+.home-entry-admin .home-entry-icon{font-size:32px}
+.directory-wrap{width:min(100% - 24px,1000px);margin:18px auto 38px}
+.directory-hero{padding:18px 16px;margin-bottom:14px;text-align:center;border:1px solid var(--border-color);border-radius:17px;background:linear-gradient(130deg,var(--bg-surface),var(--bg-surface-alt));box-shadow:var(--shadow-sm)}
+.directory-hero h1{margin:4px 0;font-size:clamp(20px,4vw,27px);color:var(--text-main)}
+.directory-hero p{margin:4px 0 0;color:var(--text-muted);font-size:12px;line-height:1.8}
+.directory-content{padding:15px;border:1px solid var(--border-color);border-radius:17px;background:var(--bg-surface);box-shadow:var(--shadow-sm)}
+.directory-link-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.directory-link-grid .home-link-tile{min-height:58px}
+.directory-content .home-services-note{margin-top:12px}
+@media(max-width:650px){.home-entry-grid{grid-template-columns:1fr;margin:14px auto 22px;padding:0 12px;gap:11px}.home-entry-card{min-height:150px;padding:17px 14px}.home-entry-icon{font-size:35px}.home-entry-admin{grid-column:auto;min-height:125px}.directory-wrap{width:calc(100% - 20px);margin:12px auto 28px}.directory-content{padding:11px}.directory-link-grid{grid-template-columns:1fr;gap:7px}.directory-link-grid .home-link-tile{min-height:52px}}
