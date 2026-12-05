@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الترجمة | منصة مستر أحمد السيد</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png">
+<meta name="theme-color" content="#102a43">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="assistant-bot.css">
+<link rel="stylesheet" href="translation.css">
+<script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light');})();</script>
+</head>
+<body data-page="translation">
+<div class="site-top-bar">
+  <a href="index.html" class="top-back-btn">← العودة للرئيسية</a>
+  <span class="top-page-badge">🌐 الترجمة</span>
+  <div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div>
+</div>
+<main class="container translation-wrap">
+  <section class="card translation-hero">
+    <span class="translation-kicker">ENGLISH ↔ ARABIC</span>
+    <h1>🌐 الترجمة</h1>
+    <p>اكتب كلمة أو جملة بالعربية أو الإنجليزية، وسنحدد اللغة ونترجمها تلقائيًا.</p>
+  </section>
+  <section class="card translation-panel">
+    <label class="translation-label" for="translationInput">اكتب الكلمة أو النص</label>
+    <textarea id="translationInput" maxlength="500" rows="4" placeholder="اكتب هنا بالعربية أو الإنجليزية..." autocomplete="off"></textarea>
+    <div class="translation-meta"><span id="charCount">0 / 500</span><button type="button" id="clearTranslation" class="translation-text-btn">مسح النص</button></div>
+    <button type="button" id="translateButton" class="translation-submit">ترجم الآن</button>
+    <p class="translation-status" id="translationStatus" role="status" aria-live="polite">الترجمة من الإنجليزية إلى العربية أو العكس تلقائيًا.</p>
+  </section>
+  <section class="card translation-result" id="translationResult" hidden aria-live="polite">
+    <div class="translation-result-head"><h2>الترجمة</h2><span id="translationDirection"></span></div>
+    <p id="translatedText" class="translated-text"></p>
+    <div class="translation-result-actions">
+      <button type="button" id="copyTranslation">📋 نسخ الترجمة</button>
+      <button type="button" id="speakTranslation">🔊 استمع للنطق</button>
+    </div>
+  </section>
+  <p class="translation-note">الخدمة تستخدم محرك MyMemory بحد مجاني للاستخدام اليومي، وقد تتوقف مؤقتًا عند بلوغ حد الطلبات. لا تكتب بيانات شخصية أو سرية.</p>
+</main>
+<script type="module" src="platform.js"></script>
+<script src="translation.js" defer></script>
+<script src="assistant-bot-data.js" defer></script>
+<script src="assistant-bot.js" defer></script>
+</body>
+</html>
