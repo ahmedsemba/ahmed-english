@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 
 POULTRY_URL = "https://www.elmorshdledwagn.com/prices/l2"
 FISH_URL = "http://www.oboormarket.org.eg/Prices_ar.aspx"
-FISH_NAME = re.compile(r"بلط|بوري|جمبري|سردين|ماكريل|قشر\\s*بياض|مكرونة|موسى|سبيط|كاليماري|سابيا|كابوريا|مرجان|بربون|دنيس|شعور|وقار|قاروص|لوت|كسكمري|باغة|سمك", re.IGNORECASE)
+FISH_NAME = re.compile(r"بلط|بوري|جمبري|سردين|ماكريل|قشر\s*بياض|مكرونة|موسى|سبيط|كاليماري|سابيا|كابوريا|مرجان|بربون|دنيس|شعور|وقار|قاروص|لوت|كسكمري|باغة|سمك", re.IGNORECASE)
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; AhmedEnglishMarketPrices/1.0)"}
 
 
