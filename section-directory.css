@@ -19,3 +19,15 @@
 .directory-link-grid .home-link-tile{min-height:58px}
 .directory-content .home-services-note{margin-top:12px}
 @media(max-width:650px){.home-entry-grid{grid-template-columns:1fr;margin:14px auto 22px;padding:0 12px;gap:11px}.home-entry-card{min-height:150px;padding:17px 14px}.home-entry-icon{font-size:35px}.home-entry-admin{grid-column:auto;min-height:125px}.directory-wrap{width:calc(100% - 20px);margin:12px auto 28px}.directory-content{padding:11px}.directory-link-grid{grid-template-columns:1fr;gap:7px}.directory-link-grid .home-link-tile{min-height:52px}}
+
+/* بطاقتا التقسيم داخل قسم اللغة الإنجليزية */
+.directory-entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:900px;margin:18px auto 30px}
+.directory-entry-card{min-width:0;min-height:205px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;text-decoration:none;border:1px solid var(--border-color);border-radius:20px;background:var(--bg-surface);color:var(--text-main);box-shadow:var(--shadow-sm);transition:transform .18s ease,border-color .18s ease}
+.directory-entry-card:hover{transform:translateY(-3px);border-color:var(--accent-teal);background:var(--bg-card-hover)}
+.directory-entry-icon{font-size:42px;line-height:1.2}
+.directory-entry-card strong{font-size:clamp(18px,2.5vw,23px);font-weight:900}
+.directory-entry-desc{font-size:12px;line-height:1.8;color:var(--text-muted);max-width:310px}
+.directory-entry-action{margin-top:4px;padding:7px 14px;border-radius:999px;background:var(--bg-surface-alt);color:var(--accent-teal-light);font-size:11px;font-weight:900}
+.directory-live-card{border-top:4px solid #3b82f6}
+.directory-self-card{border-top:4px solid #10b981}
+@media(max-width:650px){.directory-entry-grid{grid-template-columns:1fr;margin:12px auto 24px;gap:11px;padding:0 2px}.directory-entry-card{min-height:160px;padding:18px 14px}.directory-entry-icon{font-size:36px}}
