@@ -37,7 +37,7 @@
       const price=kind==="poultry" ? (single!=="—"?single:range) : range;
       const note=item.note?'<div class="animal-small-note">'+esc(item.note)+'</div>':"";
       const indicator=item.indicator?esc(item.indicator):"";
-      return '<tr><td>'+esc(item.name)+'</td><td><span class="animal-price">'+price+'</span>'+note+'</td><td>'+indicator+'</td><td>'+(item.price_date?date(item.price_date):"—")+'</td></tr>';
+      return '<tr><td>'+esc(item.name)+'</td><td><span class="animal-price">'+price+'</span>'+note+'</td><td>'+indicator+'</td><td>'+(item.price_date?date(item.price_date):(kind==="poultry"?date(data.data_date):"—"))+'</td></tr>';
     }).join("");
   }
   fetch(config.file+"?v="+Date.now(),{cache:"no-store"})
