@@ -1,4 +1,5 @@
 name: Update important matches of the day
+# Curated senior competitions only.
 on:
   push:
     paths:
