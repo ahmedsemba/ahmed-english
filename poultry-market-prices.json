@@ -1,0 +1,135 @@
+{
+  "source_name": "المرشد للدواجن",
+  "source_url": "https://www.elmorshdledwagn.com/prices/l2",
+  "checked_date": "2026-12-05",
+  "data_date": "2026-12-05",
+  "items": [
+    {
+      "name": "اللحم الأبيض",
+      "price": 66,
+      "price_label": "سعر السوق",
+      "indicator": "▼"
+    },
+    {
+      "name": "اللحم الساسو",
+      "min_price": 80,
+      "max_price": 81,
+      "indicator": "■"
+    },
+    {
+      "name": "معلن شركات الكتاكيت",
+      "min_price": 15,
+      "max_price": 24,
+      "indicator": "■"
+    },
+    {
+      "name": "كتكوت أبيض (قطعان)",
+      "min_price": 10,
+      "max_price": 10.5,
+      "indicator": "■"
+    },
+    {
+      "name": "كتكوت ساسو بيور",
+      "min_price": 18,
+      "max_price": 19,
+      "indicator": "■"
+    },
+    {
+      "name": "كتكوت ساسو",
+      "min_price": 17,
+      "max_price": 18,
+      "indicator": "■"
+    },
+    {
+      "name": "بيض أبيض",
+      "min_price": 108,
+      "max_price": 110,
+      "indicator": "■"
+    },
+    {
+      "name": "بيض أحمر",
+      "min_price": 118,
+      "max_price": 120,
+      "indicator": "■"
+    },
+    {
+      "name": "بيض بلدي",
+      "min_price": 114,
+      "max_price": 115,
+      "indicator": "■"
+    },
+    {
+      "name": "بط مسكوفي عمر يوم",
+      "min_price": 40,
+      "max_price": 41,
+      "indicator": "■"
+    },
+    {
+      "name": "بط فرنساوي بيور",
+      "min_price": 26,
+      "max_price": 27,
+      "indicator": "■"
+    },
+    {
+      "name": "كتكوت بلدي مشعر",
+      "min_price": 8.5,
+      "max_price": 9.5,
+      "indicator": "■"
+    },
+    {
+      "name": "كتكوت هجين",
+      "min_price": 12,
+      "max_price": 13,
+      "indicator": "■"
+    },
+    {
+      "name": "كتكوت جيل ثاني",
+      "min_price": 15,
+      "max_price": 16,
+      "indicator": "■"
+    },
+    {
+      "name": "كتكوت روزي بيور",
+      "min_price": 13,
+      "max_price": 14,
+      "indicator": "■"
+    },
+    {
+      "name": "بط مولار محلي",
+      "min_price": 42,
+      "max_price": 43,
+      "indicator": "■"
+    },
+    {
+      "name": "أمهات هبرد كبير",
+      "max_price": 52,
+      "indicator": "▼",
+      "note": "الحد الأدنى غير محدد بالمصدر"
+    },
+    {
+      "name": "أحمر بياض أرضي",
+      "price": null,
+      "indicator": "■",
+      "note": "السعر غير معلن بالمصدر"
+    },
+    {
+      "name": "أحمر بياض سلك",
+      "price": null,
+      "indicator": "■",
+      "note": "السعر غير معلن بالمصدر"
+    },
+    {
+      "name": "أمهات H أرضي",
+      "price": null,
+      "indicator": "■",
+      "note": "السعر غير معلن بالمصدر"
+    },
+    {
+      "name": "أمهات H سلك",
+      "price": null,
+      "indicator": "■",
+      "note": "السعر غير معلن بالمصدر"
+    }
+  ],
+  "item_count": 21
+}
