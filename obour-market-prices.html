@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سعر سوق العبور اليوم | منصة مستر أحمد السيد</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="logo.png">
+  <meta name="theme-color" content="#102a43">
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="obour-market-prices.css">
+  <script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light')})();</script>
+</head>
+<body data-page="obour-market-prices">
+  <div class="site-top-bar">
+    <a href="index.html" class="top-back-btn">← العودة للرئيسية</a>
+    <span class="top-page-badge">🥬 سعر سوق العبور اليوم</span>
+    <div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div>
+  </div>
+
+  <main class="obour-wrap">
+    <header class="obour-hero">
+      <div class="obour-hero-icon" aria-hidden="true">🥬🍊</div>
+      <p class="obour-eyebrow">أسعار الجملة الرسمية</p>
+      <h1>أسعار الخضار والفاكهة اليوم</h1>
+      <p>تابع أقل وأعلى سعر معلن للصنف في سوق العبور، مع توضيح العبوة كما وردت في المصدر.</p>
+      <div class="obour-update" id="obourUpdate">جارٍ تحميل آخر تحديث...</div>
+    </header>
+
+    <section class="obour-panel" aria-label="أسعار الخضار والفاكهة">
+      <div class="obour-controls">
+        <div class="obour-tabs" role="tablist" aria-label="نوع الأسعار">
+          <button class="obour-tab is-active" id="vegetablesTab" type="button" role="tab" aria-selected="true" data-kind="vegetables">🥬 الخضروات</button>
+          <button class="obour-tab" id="fruitsTab" type="button" role="tab" aria-selected="false" data-kind="fruits">🍎 الفاكهة</button>
+        </div>
+        <label class="obour-search-label" for="obourSearch">ابحث عن صنف</label>
+        <input id="obourSearch" class="obour-search" type="search" placeholder="مثال: طماطم، بطاطس، برتقال..." autocomplete="off">
+      </div>
+      <div class="obour-count" id="obourCount" aria-live="polite"></div>
+      <div class="obour-grid" id="obourGrid" aria-live="polite">
+        <p class="obour-state">جارٍ تحميل الأسعار...</p>
+      </div>
+    </section>
+
+    <aside class="obour-note">
+      <strong>تنبيه مهم:</strong> الأسعار المعروضة هي أسعار جملة سوق العبور وليست أسعار البيع للمستهلك. قد يختلف سعر التجزئة حسب المنطقة وجودة الصنف وتكاليف النقل.
+    </aside>
+    <p class="obour-source">المصدر: <a href="http://www.oboormarket.org.eg/prices_today.aspx" target="_blank" rel="noopener noreferrer">الموقع الرسمي لسوق العبور ↗</a></p>
+  </main>
+  <script type="module" src="platform.js"></script>
+  <script src="obour-market-prices.js" defer></script>
+</body>
+</html>
