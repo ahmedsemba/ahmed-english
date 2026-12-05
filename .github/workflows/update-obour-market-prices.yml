@@ -1,0 +1,38 @@
+name: Update Obour Market daily prices
+on:
+  schedule:
+    # 08:00 Cairo time (UTC+2)
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: update-obour-market-prices
+  cancel-in-progress: false
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install parser dependencies
+        run: pip install requests beautifulsoup4
+      - name: Fetch official Obour Market prices
+        run: python scripts/update_obour_market_prices.py
+      - name: Publish latest prices
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add obour-market-prices.json
+          if git diff --cached --quiet; then
+            echo "No price changes."
+            exit 0
+          fi
+          git commit -m "Update Obour Market daily prices"
+          git pull --rebase origin main
+          git push origin HEAD:main
