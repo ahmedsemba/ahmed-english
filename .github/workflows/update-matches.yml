@@ -6,8 +6,8 @@ on:
       - "scripts/update_matches.py"
       - ".github/workflows/update-matches.yml"
   schedule:
-    # Every 20 minutes, offset from the busiest minute of the hour.
-    - cron: "5,25,45 * * * *"
+    # Every 20 minutes; shifted to re-register the scheduled workflow.
+    - cron: "7,27,47 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
