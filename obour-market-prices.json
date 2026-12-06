@@ -1,304 +1,341 @@
 {
   "source_name": "سوق العبور الرسمي",
   "source_url": "http://www.oboormarket.org.eg/prices_today.aspx",
-  "updated_at": "2026-12-05T16:05:09+02:00",
-  "update_date": "2026-12-05",
+  "updated_at": "2026-12-06T17:20:43+02:00",
+  "update_date": "2026-12-06",
   "vegetables": [
     {
       "name": "طماطم",
-      "min_price": 7,
-      "max_price": 15,
+      "min_price": 7.5,
+      "max_price": 13.5,
       "package": "قفص - تكنة بلاستيك - صندوق خشب",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%B7%D9%85%D8%A7%D8%B7%D9%85"
+      "chart_url": "chart.aspx?items=طماطم",
+      "image_url": "item_picture/1.jpg"
     },
     {
       "name": "بطاطس",
-      "min_price": 20,
-      "max_price": 27,
+      "min_price": 21.0,
+      "max_price": 28.0,
       "package": "جوال",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D8%B7%D8%A7%D8%B7%D8%B3"
+      "chart_url": "chart.aspx?items=بطاطس",
+      "image_url": "item_picture/2.jpg"
     },
     {
       "name": "بصل أبيض",
-      "min_price": 17,
-      "max_price": 20,
+      "min_price": 17.0,
+      "max_price": 20.0,
       "package": "جوال",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D8%B5%D9%84%20%D8%A3%D8%A8%D9%8A%D8%B6"
+      "chart_url": "chart.aspx?items=بصل أبيض",
+      "image_url": "item_picture/275.jpg"
     },
     {
       "name": "بصل أحمر",
-      "min_price": 17,
-      "max_price": 20,
+      "min_price": 17.0,
+      "max_price": 20.0,
       "package": "جوال",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D8%B5%D9%84%20%D8%A3%D8%AD%D9%85%D8%B1"
+      "chart_url": "chart.aspx?items=بصل أحمر",
+      "image_url": "item_picture/276.jpeg"
     },
     {
       "name": "كوسة",
-      "min_price": 7,
-      "max_price": 13,
+      "min_price": 17.0,
+      "max_price": 25.0,
       "package": "قفص",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%83%D9%88%D8%B3%D8%A9"
+      "chart_url": "chart.aspx?items=كوسة",
+      "image_url": "item_picture/4.jpg"
     },
     {
       "name": "جزر بدون عروش",
-      "min_price": 7,
-      "max_price": 11,
+      "min_price": 7.0,
+      "max_price": 11.0,
       "package": "جوال",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%AC%D8%B2%D8%B1%20%D8%A8%D8%AF%D9%88%D9%86%20%D8%B9%D8%B1%D9%88%D8%B4"
+      "chart_url": "chart.aspx?items=جزر بدون عروش",
+      "image_url": "item_picture/6.jpg"
     },
     {
       "name": "فاصوليا",
-      "min_price": 15,
-      "max_price": 20,
+      "min_price": 14.0,
+      "max_price": 25.0,
       "package": "جوال - تكنة بلاستيك",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%81%D8%A7%D8%B5%D9%88%D9%84%D9%8A%D8%A7"
+      "chart_url": "chart.aspx?items=فاصوليا",
+      "image_url": "item_picture/7.jpg"
     },
     {
       "name": "باذنجان بلدي",
-      "min_price": 4,
-      "max_price": 9,
+      "min_price": 5.0,
+      "max_price": 10.0,
       "package": "شوال - كرتونة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D8%A7%D8%B0%D9%86%D8%AC%D8%A7%D9%86%20%D8%A8%D9%84%D8%AF%D9%8A"
+      "chart_url": "chart.aspx?items=باذنجان بلدي",
+      "image_url": "item_picture/8.jpg"
     },
     {
       "name": "باذنجان رومي",
-      "min_price": 3,
-      "max_price": 6,
+      "min_price": 3.0,
+      "max_price": 7.0,
       "package": "شوال - قفص - كرتونه",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D8%A7%D8%B0%D9%86%D8%AC%D8%A7%D9%86%20%D8%B1%D9%88%D9%85%D9%8A"
+      "chart_url": "chart.aspx?items=باذنجان رومي",
+      "image_url": "item_picture/9.jpg"
     },
     {
       "name": "باذنجان ابيض",
-      "min_price": 5,
-      "max_price": 8,
+      "min_price": 5.0,
+      "max_price": 12.0,
       "package": "شوال - قفص",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D8%A7%D8%B0%D9%86%D8%AC%D8%A7%D9%86%20%D8%A7%D8%A8%D9%8A%D8%B6"
+      "chart_url": "chart.aspx?items=باذنجان ابيض",
+      "image_url": "item_picture/10.jpg"
     },
     {
       "name": "فلفل رومي بلدى",
-      "min_price": 7,
-      "max_price": 11,
+      "min_price": 11.0,
+      "max_price": 15.0,
       "package": "شوال - قفص",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%81%D9%84%D9%81%D9%84%20%D8%B1%D9%88%D9%85%D9%8A%20%D8%A8%D9%84%D8%AF%D9%89"
+      "chart_url": "chart.aspx?items=فلفل رومي بلدى",
+      "image_url": "item_picture/11.jpg"
     },
     {
       "name": "فلفل رومى صوب",
-      "min_price": 7,
-      "max_price": 11,
+      "min_price": 11.0,
+      "max_price": 15.0,
       "package": "قفص - كرتونة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%81%D9%84%D9%81%D9%84%20%D8%B1%D9%88%D9%85%D9%89%20%D8%B5%D9%88%D8%A8"
+      "chart_url": "chart.aspx?items=فلفل رومى صوب",
+      "image_url": "item_picture/269.jpg"
     },
     {
       "name": "فلفل حامى بلدي",
-      "min_price": 6,
-      "max_price": 9,
+      "min_price": 6.0,
+      "max_price": 9.0,
       "package": "شوال - قفص",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%81%D9%84%D9%81%D9%84%20%D8%AD%D8%A7%D9%85%D9%89%20%D8%A8%D9%84%D8%AF%D9%8A"
+      "chart_url": "chart.aspx?items=فلفل حامى بلدي",
+      "image_url": "item_picture/12.jpg"
     },
     {
       "name": "فلفـل حامـى صـوب",
-      "min_price": 6,
-      "max_price": 9,
+      "min_price": 6.0,
+      "max_price": 9.0,
       "package": "قفص - كرتونة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%20%D9%81%D9%84%D9%81%D9%80%D9%84%20%D8%AD%D8%A7%D9%85%D9%80%D9%89%20%D8%B5%D9%80%D9%88%D8%A8"
+      "chart_url": "chart.aspx?items= فلفـل حامـى صـوب ",
+      "image_url": ""
     },
     {
       "name": "فلفل الوان (اصفر-احمر-برتقالى)",
-      "min_price": 25,
-      "max_price": 30,
+      "min_price": 25.0,
+      "max_price": 35.0,
       "package": "قفص - كرتونة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%81%D9%84%D9%81%D9%84%20%D8%A7%D9%84%D9%88%D8%A7%D9%86%20(%D8%A7%D8%B5%D9%81%D8%B1-%D8%A7%D8%AD%D9%85%D8%B1-%D8%A8%D8%B1%D8%AA%D9%82%D8%A7%D9%84%D9%89"
+      "chart_url": "chart.aspx?items=فلفل الوان (اصفر-احمر-برتقالى)",
+      "image_url": "item_picture/224.png"
     },
     {
       "name": "ملوخية",
-      "min_price": 15,
+      "min_price": 15.0,
       "max_price": null,
       "package": "قفص رابطة بالوزن",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%85%D9%84%D9%88%D8%AE%D9%8A%D8%A9"
+      "chart_url": "chart.aspx?items=ملوخية",
+      "image_url": "item_picture/13.jpg"
     },
     {
       "name": "خيار صوب",
-      "min_price": 12,
-      "max_price": 18,
+      "min_price": 17.0,
+      "max_price": 23.0,
       "package": "قفص",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%AE%D9%8A%D8%A7%D8%B1%20%D8%B5%D9%88%D8%A8"
+      "chart_url": "chart.aspx?items=خيار صوب",
+      "image_url": "item_picture/14.jpg"
     },
     {
       "name": "خيار بلدى",
-      "min_price": 8,
-      "max_price": 14,
+      "min_price": 10.0,
+      "max_price": 18.0,
       "package": "شوال",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%AE%D9%8A%D8%A7%D8%B1%20%D8%A8%D9%84%D8%AF%D9%89"
+      "chart_url": "chart.aspx?items=خيار بلدى",
+      "image_url": "item_picture/15.jpg"
     },
     {
       "name": "بامية",
-      "min_price": 45,
-      "max_price": 60,
+      "min_price": 50.0,
+      "max_price": 60.0,
       "package": "مقطف خوص",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D8%A7%D9%85%D9%8A%D8%A9"
+      "chart_url": "chart.aspx?items=بامية",
+      "image_url": "item_picture/16.jpg"
     },
     {
       "name": "بسلة",
-      "min_price": 25,
-      "max_price": 35,
+      "min_price": 30.0,
+      "max_price": 40.0,
       "package": "شوال",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D8%B3%D9%84%D8%A9"
+      "chart_url": "chart.aspx?items=بسلة",
+      "image_url": "item_picture/17.jpg"
     },
     {
       "name": "سبانخ",
-      "min_price": 10,
-      "max_price": 15,
+      "min_price": 9.0,
+      "max_price": 15.0,
       "package": "قفص - جنبه بالوزن",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%B3%D8%A8%D8%A7%D9%86%D8%AE"
+      "chart_url": "chart.aspx?items=سبانخ",
+      "image_url": "item_picture/18.jpg"
     },
     {
       "name": "قلقاس",
-      "min_price": 9,
-      "max_price": 13,
+      "min_price": 8.0,
+      "max_price": 15.0,
       "package": "شوال",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%82%D9%84%D9%82%D8%A7%D8%B3"
+      "chart_url": "chart.aspx?items=قلقاس",
+      "image_url": "item_picture/19.jpg"
     },
     {
       "name": "بطاطا",
-      "min_price": 3,
-      "max_price": 9,
+      "min_price": 3.0,
+      "max_price": 9.0,
       "package": "قفص - كرتونة - جوال",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D8%B7%D8%A7%D8%B7%D8%A7"
+      "chart_url": "chart.aspx?items=بطاطا",
+      "image_url": "item_picture/20.jpg"
     },
     {
       "name": "ثوم",
-      "min_price": 20,
-      "max_price": 35,
+      "min_price": 20.0,
+      "max_price": 35.0,
       "package": "رابطة - جوال - شبكة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%AB%D9%88%D9%85"
+      "chart_url": "chart.aspx?items=ثوم",
+      "image_url": "item_picture/21.jpg"
     },
     {
       "name": "لفت",
-      "min_price": 4,
-      "max_price": 6,
+      "min_price": 4.0,
+      "max_price": 6.0,
       "package": "شوال",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%84%D9%81%D8%AA"
+      "chart_url": "chart.aspx?items=لفت",
+      "image_url": "item_picture/225.jpg"
     },
     {
       "name": "بنجر",
-      "min_price": 5,
-      "max_price": 8,
+      "min_price": 5.0,
+      "max_price": 8.0,
       "package": "جوال - رابطة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D9%86%D8%AC%D8%B1"
+      "chart_url": "chart.aspx?items=بنجر",
+      "image_url": "item_picture/23.jpg"
     },
     {
       "name": "قثاء",
-      "min_price": 5,
-      "max_price": 11,
+      "min_price": 5.0,
+      "max_price": 11.0,
       "package": "مقطف خوص - قفص",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%82%D8%AB%D8%A7%D8%A1"
+      "chart_url": "chart.aspx?items=قثاء",
+      "image_url": "item_picture/24.jpg"
     },
     {
       "name": "بصل اخضر( الرابطة كيلو)",
-      "min_price": 10,
-      "max_price": 15,
+      "min_price": 10.0,
+      "max_price": 15.0,
       "package": "رابطة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D8%B5%D9%84%20%D8%A7%D8%AE%D8%B6%D8%B1(%20%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%D8%A9%20%D9%83%D9%8A%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=بصل اخضر( الرابطة كيلو)",
+      "image_url": "item_picture/26.jpg"
     },
     {
       "name": "كرات (10ربطات كيلو الواحدة)",
-      "min_price": 10,
+      "min_price": 10.0,
       "max_price": null,
       "package": "رابطة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%83%D8%B1%D8%A7%D8%AA%20(10%D8%B1%D8%A8%D8%B7%D8%A7%D8%AA%20%D9%83%D9%8A%D9%84%D9%88%20%D8%A7%D9%84%D9%88%D8%A7%D8%AD%D8%AF%D8%A9"
+      "chart_url": "chart.aspx?items=كرات (10ربطات كيلو الواحدة)",
+      "image_url": "item_picture/25.jpg"
     },
     {
       "name": "خس (الرابطة 3 كيلو)",
-      "min_price": 6,
-      "max_price": 8,
+      "min_price": 6.0,
+      "max_price": 8.0,
       "package": "رابطة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%AE%D8%B3%20(%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%D8%A9%203%20%D9%83%D9%8A%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=خس (الرابطة 3 كيلو)",
+      "image_url": "item_picture/27.jpg"
     },
     {
       "name": "خس مشرشر",
-      "min_price": 5,
-      "max_price": 10,
+      "min_price": 5.0,
+      "max_price": 10.0,
       "package": "رابطة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%AE%D8%B3%20%D9%85%D8%B4%D8%B1%D8%B4%D8%B1"
+      "chart_url": "chart.aspx?items=خس مشرشر",
+      "image_url": "item_picture/228.jpg"
     },
     {
       "name": "خس مر",
-      "min_price": 5,
-      "max_price": 10,
+      "min_price": 5.0,
+      "max_price": 10.0,
       "package": "رابطة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%AE%D8%B3%20%D9%85%D8%B1"
+      "chart_url": "chart.aspx?items=خس مر",
+      "image_url": "item_picture/229.jpg"
     },
     {
       "name": "خس احمر",
-      "min_price": 5,
-      "max_price": 10,
+      "min_price": 5.0,
+      "max_price": 10.0,
       "package": "رابطة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%AE%D8%B3%20%D8%A7%D8%AD%D9%85%D8%B1"
+      "chart_url": "chart.aspx?items=خس احمر",
+      "image_url": "item_picture/230.jpg"
     },
     {
       "name": "خس كابوتشى",
-      "min_price": 6,
-      "max_price": 12,
+      "min_price": 6.0,
+      "max_price": 12.0,
       "package": "قفص",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%AE%D8%B3%20%D9%83%D8%A7%D8%A8%D9%88%D8%AA%D8%B4%D9%89"
+      "chart_url": "chart.aspx?items=خس كابوتشى",
+      "image_url": "item_picture/231.jpg"
     },
     {
       "name": "كرنب (الواحدة 3 كيلو)",
-      "min_price": 4,
-      "max_price": 6,
+      "min_price": 4.0,
+      "max_price": 6.0,
       "package": "واحدة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%83%D8%B1%D9%86%D8%A8%20(%D8%A7%D9%84%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%203%20%D9%83%D9%8A%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=كرنب (الواحدة 3 كيلو)",
+      "image_url": "item_picture/28.jpg"
     },
     {
       "name": "كرنب سلاطه(الواحدة 2 كيلو)",
-      "min_price": 9,
-      "max_price": 15,
+      "min_price": 9.0,
+      "max_price": 15.0,
       "package": "جوال",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%83%D8%B1%D9%86%D8%A8%20%D8%B3%D9%84%D8%A7%D8%B7%D9%87(%D8%A7%D9%84%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%202%20%D9%83%D9%8A%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=كرنب سلاطه(الواحدة 2 كيلو)",
+      "image_url": "item_picture/232.jpg"
     },
     {
       "name": "كرنب احمر (الواحدة كيلو)",
-      "min_price": 9,
-      "max_price": 15,
+      "min_price": 9.0,
+      "max_price": 15.0,
       "package": "جوال",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%83%D8%B1%D9%86%D8%A8%20%D8%A7%D8%AD%D9%85%D8%B1%20(%D8%A7%D9%84%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%20%D9%83%D9%8A%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=كرنب احمر (الواحدة كيلو)",
+      "image_url": "item_picture/233.jpg"
     },
     {
       "name": "قرنبيط (الواحدة 2 كيلو)",
@@ -306,514 +343,614 @@
       "max_price": 6.5,
       "package": "قفص - بالواحدة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%82%D8%B1%D9%86%D8%A8%D9%8A%D8%B7%20(%D8%A7%D9%84%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%202%20%D9%83%D9%8A%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=قرنبيط (الواحدة 2 كيلو)",
+      "image_url": "item_picture/29.jpg"
     },
     {
       "name": "بروكلى",
-      "min_price": 17,
-      "max_price": 25,
+      "min_price": 17.0,
+      "max_price": 25.0,
       "package": "قفص",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D8%B1%D9%88%D9%83%D9%84%D9%89"
+      "chart_url": "chart.aspx?items=بروكلى",
+      "image_url": "item_picture/235.jpg"
     },
     {
       "name": "كرفس (6ربطات كيلو الرابطة)",
-      "min_price": 12,
+      "min_price": 12.0,
       "max_price": null,
       "package": "رابطة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%83%D8%B1%D9%81%D8%B3%20(6%D8%B1%D8%A8%D8%B7%D8%A7%D8%AA%20%D9%83%D9%8A%D9%84%D9%88%20%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%D8%A9"
+      "chart_url": "chart.aspx?items=كرفس (6ربطات كيلو الرابطة)",
+      "image_url": "item_picture/30.jpg"
     },
     {
       "name": "كرفس فرنسى( 6ربطات كيلو)",
-      "min_price": 15,
-      "max_price": 25,
+      "min_price": 15.0,
+      "max_price": 25.0,
       "package": "رابطة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%83%D8%B1%D9%81%D8%B3%20%D9%81%D8%B1%D9%86%D8%B3%D9%89(%206%D8%B1%D8%A8%D8%B7%D8%A7%D8%AA%20%D9%83%D9%8A%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=كرفس فرنسى( 6ربطات كيلو)",
+      "image_url": "item_picture/236.jpg"
     },
     {
       "name": "فجل احمر(الربطة كيلو)",
-      "min_price": 4,
-      "max_price": 6,
+      "min_price": 4.0,
+      "max_price": 6.0,
       "package": "رابطة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%81%D8%AC%D9%84%20%D8%A7%D8%AD%D9%85%D8%B1(%D8%A7%D9%84%D8%B1%D8%A8%D8%B7%D8%A9%20%D9%83%D9%8A%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=فجل احمر(الربطة كيلو)",
+      "image_url": "item_picture/237.jpg"
     },
     {
       "name": "فجل صينى",
-      "min_price": 4,
-      "max_price": 6,
+      "min_price": 4.0,
+      "max_price": 6.0,
       "package": "رابطة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%81%D8%AC%D9%84%20%D8%B5%D9%8A%D9%86%D9%89"
+      "chart_url": "chart.aspx?items=فجل صينى",
+      "image_url": "item_picture/238.jpg"
     },
     {
       "name": "فينوكيا",
-      "min_price": 4,
-      "max_price": 6,
+      "min_price": 4.0,
+      "max_price": 6.0,
       "package": "رابطة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%81%D9%8A%D9%86%D9%88%D9%83%D9%8A%D8%A7"
+      "chart_url": "chart.aspx?items=فينوكيا",
+      "image_url": "item_picture/239.jpg"
     },
     {
       "name": "شبت (100 رابطة كيلو)",
-      "min_price": 150,
+      "min_price": 150.0,
       "max_price": null,
       "package": "رابطة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%B4%D8%A8%D8%AA%20(100%20%D8%B1%D8%A7%D8%A8%D8%B7%D8%A9%20%D9%83%D9%8A%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=شبت (100 رابطة كيلو)",
+      "image_url": "item_picture/31.jpg"
     },
     {
       "name": "بقدونس (100 رابطة كيلو)",
-      "min_price": 150,
+      "min_price": 150.0,
       "max_price": null,
       "package": "رابطة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D9%82%D8%AF%D9%88%D9%86%D8%B3%20(100%20%D8%B1%D8%A7%D8%A8%D8%B7%D8%A9%20%D9%83%D9%8A%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=بقدونس (100 رابطة كيلو)",
+      "image_url": "item_picture/32.jpg"
     },
     {
       "name": "جرجير (100رابطة كيلو)",
-      "min_price": 150,
+      "min_price": 150.0,
       "max_price": null,
       "package": "رابطة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%AC%D8%B1%D8%AC%D9%8A%D8%B1%20(100%D8%B1%D8%A7%D8%A8%D8%B7%D8%A9%20%D9%83%D9%8A%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=جرجير (100رابطة كيلو)",
+      "image_url": "item_picture/33.jpg"
     },
     {
       "name": "كسبرة (100 رابطة كيلو)",
-      "min_price": 150,
+      "min_price": 150.0,
       "max_price": null,
       "package": "رابطة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%83%D8%B3%D8%A8%D8%B1%D8%A9%20(100%20%D8%B1%D8%A7%D8%A8%D8%B7%D8%A9%20%D9%83%D9%8A%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=كسبرة (100 رابطة كيلو)",
+      "image_url": "item_picture/34.jpeg"
+    },
+    {
+      "name": "نعناع (100 رابطة كيلو)",
+      "min_price": 10.0,
+      "max_price": null,
+      "package": "",
+      "unit": "كيلو",
+      "chart_url": "chart.aspx?items=نعناع (100 رابطة كيلو)",
+      "image_url": "item_picture/35.jpg"
     },
     {
       "name": "سلق (10 رابطات كيلو الرابطة)",
-      "min_price": 10,
+      "min_price": 10.0,
       "max_price": null,
       "package": "رابطة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%B3%D9%84%D9%82%20(10%20%D8%B1%D8%A7%D8%A8%D8%B7%D8%A7%D8%AA%20%D9%83%D9%8A%D9%84%D9%88%20%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%D8%A9"
+      "chart_url": "chart.aspx?items=سلق (10 رابطات كيلو الرابطة)",
+      "image_url": "item_picture/40.jpg"
     },
     {
       "name": "قرع عسل (الواحدة 6 كيلو)",
-      "min_price": 120,
-      "max_price": 150,
+      "min_price": 120.0,
+      "max_price": 150.0,
       "package": "واحدة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%82%D8%B1%D8%B9%20%D8%B9%D8%B3%D9%84%20(%D8%A7%D9%84%D9%88%D8%A7%D8%AD%D8%AF%D8%A9%206%20%D9%83%D9%8A%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=قرع عسل (الواحدة 6 كيلو)",
+      "image_url": "item_picture/36.jpg"
     },
     {
       "name": "زعتر (الربطة كيلو)",
-      "min_price": 45,
+      "min_price": 45.0,
       "max_price": null,
       "package": "واحدة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%B2%D8%B9%D8%AA%D8%B1%20(%D8%A7%D9%84%D8%B1%D8%A8%D8%B7%D8%A9%20%D9%83%D9%8A%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=زعتر (الربطة كيلو)",
+      "image_url": "item_picture/240.jpg"
     },
     {
       "name": "عيش الغراب (كرتونة 2 كيلو)",
-      "min_price": 200,
+      "min_price": 200.0,
       "max_price": null,
       "package": "كرتونة 2 كيلو",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%B9%D9%8A%D8%B4%20%D8%A7%D9%84%D8%BA%D8%B1%D8%A7%D8%A8%20(%D9%83%D8%B1%D8%AA%D9%88%D9%86%D8%A9%202%20%D9%83%D9%8A%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=عيش الغراب (كرتونة 2 كيلو)",
+      "image_url": ""
     },
     {
       "name": "روز ميرى (الرابطة كيلو)",
-      "min_price": 45,
+      "min_price": 45.0,
       "max_price": null,
       "package": "طبق 250 جرام",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%B1%D9%88%D8%B2%20%D9%85%D9%8A%D8%B1%D9%89%20(%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%D8%A9%20%D9%83%D9%8A%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=روز ميرى (الرابطة كيلو)",
+      "image_url": "item_picture/245.jpg"
     },
     {
       "name": "مرمرية (الرابطة كيلو)",
-      "min_price": 45,
+      "min_price": 45.0,
       "max_price": null,
       "package": "طبق 250 جرام",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%85%D8%B1%D9%85%D8%B1%D9%8A%D8%A9%20(%D8%A7%D9%84%D8%B1%D8%A7%D8%A8%D8%B7%D8%A9%20%D9%83%D9%8A%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=مرمرية (الرابطة كيلو)",
+      "image_url": "item_picture/246.jpg"
     }
   ],
   "fruits": [
     {
       "name": "برتقال بلدى",
-      "min_price": 10,
-      "max_price": 15,
+      "min_price": 10.0,
+      "max_price": 15.0,
       "package": "قفص - صندوق خشب",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D8%B1%D8%AA%D9%82%D8%A7%D9%84%20%D8%A8%D9%84%D8%AF%D9%89"
+      "chart_url": "chart.aspx?items=برتقال بلدى",
+      "image_url": "item_picture/46.jpg"
     },
     {
       "name": "برتقال سكرى",
-      "min_price": 8,
-      "max_price": 14,
+      "min_price": 8.0,
+      "max_price": 14.0,
       "package": "قفص - صندوق خشب",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D8%B1%D8%AA%D9%82%D8%A7%D9%84%20%D8%B3%D9%83%D8%B1%D9%89"
+      "chart_url": "chart.aspx?items=برتقال سكرى",
+      "image_url": "item_picture/47.jpg"
     },
     {
       "name": "برتقال ابو سرة",
-      "min_price": 13,
-      "max_price": 19,
+      "min_price": 12.0,
+      "max_price": 18.0,
       "package": "قفص - صندوق خشب",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D8%B1%D8%AA%D9%82%D8%A7%D9%84%20%D8%A7%D8%A8%D9%88%20%D8%B3%D8%B1%D8%A9"
+      "chart_url": "chart.aspx?items=برتقال ابو سرة",
+      "image_url": "item_picture/48.jpg"
+    },
+    {
+      "name": "نارنج",
+      "min_price": 6.0,
+      "max_price": 9.0,
+      "package": "",
+      "unit": "كيلو",
+      "chart_url": "chart.aspx?items=نارنج",
+      "image_url": "item_picture/50.jpg"
     },
     {
       "name": "يوسفى",
-      "min_price": 7,
-      "max_price": 15,
+      "min_price": 12.0,
+      "max_price": 20.0,
       "package": "قفص",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%8A%D9%88%D8%B3%D9%81%D9%89"
+      "chart_url": "chart.aspx?items=يوسفى",
+      "image_url": "item_picture/51.jpg"
     },
     {
       "name": "جريب فروت",
-      "min_price": 6,
-      "max_price": 12,
+      "min_price": 6.0,
+      "max_price": 12.0,
       "package": "قفص",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%AC%D8%B1%D9%8A%D8%A8%20%D9%81%D8%B1%D9%88%D8%AA"
+      "chart_url": "chart.aspx?items=جريب فروت",
+      "image_url": "item_picture/53.jpg"
     },
     {
       "name": "ليمون حلو",
-      "min_price": 20,
+      "min_price": 20.0,
       "max_price": null,
       "package": "قفص-كرتونة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%84%D9%8A%D9%85%D9%88%D9%86%20%D8%AD%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=ليمون حلو",
+      "image_url": "item_picture/54.jpg"
     },
     {
       "name": "ليمون بلدى",
-      "min_price": 15,
-      "max_price": 20,
+      "min_price": 15.0,
+      "max_price": 21.0,
       "package": "شوال - قفص",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%84%D9%8A%D9%85%D9%88%D9%86%20%D8%A8%D9%84%D8%AF%D9%89"
+      "chart_url": "chart.aspx?items=ليمون بلدى",
+      "image_url": "item_picture/55.jpg"
     },
     {
       "name": "ليمون اضاليا",
-      "min_price": 6,
-      "max_price": 12,
+      "min_price": 6.0,
+      "max_price": 12.0,
       "package": "جوال",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%84%D9%8A%D9%85%D9%88%D9%86%20%D8%A7%D8%B6%D8%A7%D9%84%D9%8A%D8%A7"
+      "chart_url": "chart.aspx?items=ليمون اضاليا",
+      "image_url": "item_picture/56.jpg"
     },
     {
       "name": "عنب رومى احمر",
-      "min_price": 16,
-      "max_price": 24,
+      "min_price": 15.0,
+      "max_price": 21.0,
       "package": "تكنا بلاستيك",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%B9%D9%86%D8%A8%20%D8%B1%D9%88%D9%85%D9%89%20%D8%A7%D8%AD%D9%85%D8%B1"
+      "chart_url": "chart.aspx?items=عنب رومى احمر",
+      "image_url": "item_picture/60.jpg"
     },
     {
-      "name": "تفاح امريكى ايطالى (كرتونة 20 كيلو)",
-      "min_price": 50,
-      "max_price": 100,
+      "name": "عنب مستورد اصفر",
+      "min_price": 120.0,
+      "max_price": 150.0,
+      "package": "تكنا بلاستيك",
+      "unit": "كيلو",
+      "chart_url": "chart.aspx?items=عنب مستورد اصفر ",
+      "image_url": "item_picture/63.jpg"
+    },
+    {
+      "name": "عنب مستورد اسود",
+      "min_price": 120.0,
+      "max_price": 150.0,
+      "package": "تكنه بلاستيك",
+      "unit": "كيلو",
+      "chart_url": "chart.aspx?items=عنب مستورد اسود",
+      "image_url": "item_picture/64.jpg"
+    },
+    {
+      "name": "تفاح امريكى ايطالى  (كرتونة 20 كيلو)",
+      "min_price": 50.0,
+      "max_price": 100.0,
       "package": "كرتونة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%AA%D9%81%D8%A7%D8%AD%20%D8%A7%D9%85%D8%B1%D9%8A%D9%83%D9%89%20%D8%A7%D9%8A%D8%B7%D8%A7%D9%84%D9%89%20%20(%D9%83%D8%B1%D8%AA%D9%88%D9%86%D8%A9%2020%20%D9%83%D9%8A%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=تفاح امريكى ايطالى  (كرتونة 20 كيلو)",
+      "image_url": "item_picture/67.jpg"
     },
     {
       "name": "تفاح جولدن",
-      "min_price": 50,
-      "max_price": 80,
+      "min_price": 50.0,
+      "max_price": 80.0,
       "package": "كرتونه",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%AA%D9%81%D8%A7%D8%AD%20%D8%AC%D9%88%D9%84%D8%AF%D9%86"
+      "chart_url": "chart.aspx?items=تفاح جولدن",
+      "image_url": "item_picture/68.jpg"
     },
     {
       "name": "تفاح سورى لبنانى",
-      "min_price": 50,
-      "max_price": 80,
+      "min_price": 50.0,
+      "max_price": 80.0,
       "package": "شريحة - تكنة بلاستيك",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%AA%D9%81%D8%A7%D8%AD%20%D8%B3%D9%88%D8%B1%D9%89%20%D9%84%D8%A8%D9%86%D8%A7%D9%86%D9%89"
+      "chart_url": "chart.aspx?items=تفاح سورى لبنانى",
+      "image_url": "item_picture/69.jpg"
     },
     {
       "name": "بلح سمانى",
-      "min_price": 14,
-      "max_price": 20,
+      "min_price": 15.0,
+      "max_price": 20.0,
       "package": "تكنه بلاستيك - كرتونه",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D9%84%D8%AD%20%D8%B3%D9%85%D8%A7%D9%86%D9%89"
+      "chart_url": "chart.aspx?items=بلح سمانى",
+      "image_url": ""
     },
     {
       "name": "بلح زغلول",
-      "min_price": 15,
-      "max_price": 30,
+      "min_price": 24.0,
+      "max_price": 30.0,
       "package": "تكنه بلاستيك- كرتونه",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D9%84%D8%AD%20%D8%B2%D8%BA%D9%84%D9%88%D9%84"
+      "chart_url": "chart.aspx?items=بلح زغلول",
+      "image_url": ""
     },
     {
       "name": "بلح ام الفراخ",
-      "min_price": 9,
-      "max_price": 15,
+      "min_price": 9.0,
+      "max_price": 13.0,
       "package": "تكنه بلاستيك - كرتونة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D9%84%D8%AD%20%D8%A7%D9%85%20%D8%A7%D9%84%D9%81%D8%B1%D8%A7%D8%AE"
+      "chart_url": "chart.aspx?items=بلح ام الفراخ",
+      "image_url": ""
     },
     {
       "name": "بلح رملى",
-      "min_price": 20,
-      "max_price": 35,
+      "min_price": 20.0,
+      "max_price": 35.0,
       "package": "طبق - كرتونة - تكنة بلاستيك",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D9%84%D8%AD%20%D8%B1%D9%85%D9%84%D9%89"
+      "chart_url": "chart.aspx?items=بلح رملى",
+      "image_url": "item_picture/74.jpg"
     },
     {
       "name": "بلح سيوى",
-      "min_price": 40,
-      "max_price": 70,
+      "min_price": 40.0,
+      "max_price": 70.0,
       "package": "كرتونه",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D9%84%D8%AD%20%D8%B3%D9%8A%D9%88%D9%89"
+      "chart_url": "chart.aspx?items=بلح سيوى",
+      "image_url": "item_picture/75.jpg"
     },
     {
       "name": "تين برشومى",
-      "min_price": 20,
-      "max_price": 28,
+      "min_price": 20.0,
+      "max_price": 30.0,
       "package": "تكنه بلاستيك",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%AA%D9%8A%D9%86%20%D8%A8%D8%B1%D8%B4%D9%88%D9%85%D9%89"
+      "chart_url": "chart.aspx?items=تين برشومى",
+      "image_url": ""
     },
     {
       "name": "جوافة",
-      "min_price": 8,
-      "max_price": 16,
+      "min_price": 8.0,
+      "max_price": 16.0,
       "package": "كرتونة - تكنة بلاستيك",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%AC%D9%88%D8%A7%D9%81%D8%A9"
+      "chart_url": "chart.aspx?items=جوافة",
+      "image_url": "item_picture/92.jpg"
     },
     {
       "name": "رمان",
-      "min_price": 20,
-      "max_price": 30,
+      "min_price": 20.0,
+      "max_price": 35.0,
       "package": "كرتونة - تكنة بلاستيك",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%B1%D9%85%D8%A7%D9%86"
+      "chart_url": "chart.aspx?items=رمان",
+      "image_url": ""
     },
     {
       "name": "فراوله",
-      "min_price": 20,
-      "max_price": 30,
+      "min_price": 20.0,
+      "max_price": 35.0,
       "package": "طبق - تكنة بلاستيك",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%81%D8%B1%D8%A7%D9%88%D9%84%D9%87"
+      "chart_url": "chart.aspx?items=فراوله",
+      "image_url": "item_picture/94.jpg"
     },
     {
       "name": "كانتلوب",
-      "min_price": 10,
-      "max_price": 20,
+      "min_price": 14.0,
+      "max_price": 20.0,
       "package": "كرتونة بالوزن",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%83%D8%A7%D9%86%D8%AA%D9%84%D9%88%D8%A8"
+      "chart_url": "chart.aspx?items=كانتلوب",
+      "image_url": "item_picture/95.jpg"
     },
     {
       "name": "كاكا",
-      "min_price": 25,
-      "max_price": 35,
+      "min_price": 23.0,
+      "max_price": 35.0,
       "package": "شريحة - قفص - تكنا بلاستيك",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%83%D8%A7%D9%83%D8%A7"
+      "chart_url": "chart.aspx?items=كاكا",
+      "image_url": ""
     },
     {
       "name": "مانجو كيت",
-      "min_price": 30,
-      "max_price": 50,
+      "min_price": 28.0,
+      "max_price": 42.0,
       "package": "كرتونة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%85%D8%A7%D9%86%D8%AC%D9%88%20%D9%83%D9%8A%D8%AA"
+      "chart_url": "chart.aspx?items=مانجو كيت",
+      "image_url": "item_picture/111.jpg"
     },
     {
-      "name": "بطيخ 1 (8 :10 كيلو)",
-      "min_price": 80,
-      "max_price": 100,
+      "name": "بطيخ 1 (8 :10  كيلو)",
+      "min_price": 80.0,
+      "max_price": 100.0,
       "package": "واحدة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D8%B7%D9%8A%D8%AE%201%20(8%20:10%20%20%D9%83%D9%8A%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=بطيخ 1 (8 :10  كيلو)",
+      "image_url": "item_picture/112.jpg"
     },
     {
       "name": "بطيخ 2 (6 : 8 كيلو)",
-      "min_price": 48,
-      "max_price": 64,
+      "min_price": 48.0,
+      "max_price": 64.0,
       "package": "واحدة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D8%B7%D9%8A%D8%AE%202%20(6%20:%208%20%D9%83%D9%8A%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=بطيخ 2 (6 : 8 كيلو)",
+      "image_url": "item_picture/113.jpg"
     },
     {
       "name": "بطيخ 3 (4 : 6كيلو)",
-      "min_price": 24,
-      "max_price": 36,
+      "min_price": 24.0,
+      "max_price": 36.0,
       "package": "واحدة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D8%B7%D9%8A%D8%AE%203%20(4%20:%206%D9%83%D9%8A%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=بطيخ 3 (4 : 6كيلو)",
+      "image_url": "item_picture/114.jpg"
     },
     {
       "name": "خوخ مستورد",
-      "min_price": 75,
+      "min_price": 75.0,
       "max_price": null,
       "package": "تكنا بلاستيك",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%AE%D9%88%D8%AE%20%D9%85%D8%B3%D8%AA%D9%88%D8%B1%D8%AF"
+      "chart_url": "chart.aspx?items=خوخ مستورد",
+      "image_url": "item_picture/117.jpg"
     },
     {
       "name": "نكترين مستورد",
-      "min_price": 75,
+      "min_price": 75.0,
       "max_price": null,
       "package": "تكنة بلاستيك",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%86%D9%83%D8%AA%D8%B1%D9%8A%D9%86%20%D9%85%D8%B3%D8%AA%D9%88%D8%B1%D8%AF"
+      "chart_url": "chart.aspx?items=نكترين مستورد",
+      "image_url": "item_picture/258.jpg"
     },
     {
       "name": "برقوق مستورد (2 كيلو)",
-      "min_price": 75,
+      "min_price": 75.0,
       "max_price": null,
-      "package": "تكنا بلاستيك",
+      "package": "تكنا  بلاستيك",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D8%B1%D9%82%D9%88%D9%82%20%D9%85%D8%B3%D8%AA%D9%88%D8%B1%D8%AF%20(2%20%D9%83%D9%8A%D9%84%D9%88"
+      "chart_url": "chart.aspx?items=برقوق مستورد (2 كيلو)",
+      "image_url": "item_picture/123.jpg"
     },
     {
       "name": "حرنكش",
-      "min_price": 80,
-      "max_price": 90,
+      "min_price": 70.0,
+      "max_price": 90.0,
       "package": "بالوزن",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%AD%D8%B1%D9%86%D9%83%D8%B4"
+      "chart_url": "chart.aspx?items=حرنكش",
+      "image_url": "item_picture/125.jpg"
     },
     {
       "name": "كمثرى مستوردة",
-      "min_price": 150,
+      "min_price": 150.0,
       "max_price": null,
       "package": "تكنة بلاستيك",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%83%D9%85%D8%AB%D8%B1%D9%89%20%D9%85%D8%B3%D8%AA%D9%88%D8%B1%D8%AF%D8%A9"
+      "chart_url": "chart.aspx?items=كمثرى مستوردة ",
+      "image_url": "item_picture/132.jpg"
     },
     {
       "name": "اناناس",
-      "min_price": 75,
+      "min_price": 75.0,
       "max_price": null,
       "package": "كرتونة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A7%D9%86%D8%A7%D9%86%D8%A7%D8%B3"
+      "chart_url": "chart.aspx?items=اناناس ",
+      "image_url": "item_picture/133.jpg"
     },
     {
       "name": "نبق",
-      "min_price": 30,
-      "max_price": 50,
+      "min_price": 30.0,
+      "max_price": 50.0,
       "package": "بالوزن",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%86%D8%A8%D9%82"
+      "chart_url": "chart.aspx?items=نبق",
+      "image_url": "item_picture/134.jpg"
     },
     {
       "name": "دوم",
-      "min_price": 20,
+      "min_price": 20.0,
       "max_price": null,
       "package": "جوال",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%AF%D9%88%D9%85"
+      "chart_url": "chart.aspx?items=دوم ",
+      "image_url": "item_picture/135.jpg"
     },
     {
       "name": "قشطة بلدى",
-      "min_price": 25,
-      "max_price": 40,
+      "min_price": 25.0,
+      "max_price": 40.0,
       "package": "كرتونة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%82%D8%B4%D8%B7%D8%A9%20%D8%A8%D9%84%D8%AF%D9%89"
+      "chart_url": "chart.aspx?items=قشطة بلدى",
+      "image_url": "item_picture/136.jpg"
     },
     {
       "name": "قشطة عبد الرازق",
-      "min_price": 40,
-      "max_price": 90,
+      "min_price": 40.0,
+      "max_price": 90.0,
       "package": "كرتونة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%82%D8%B4%D8%B7%D8%A9%20%D8%B9%D8%A8%D8%AF%20%D8%A7%D9%84%D8%B1%D8%A7%D8%B2%D9%82"
+      "chart_url": "chart.aspx?items=قشطة عبد الرازق",
+      "image_url": "item_picture/266.jpg"
     },
     {
       "name": "كيوى",
-      "min_price": 50,
-      "max_price": 200,
+      "min_price": 50.0,
+      "max_price": 200.0,
       "package": "كرتونة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%83%D9%8A%D9%88%D9%89"
+      "chart_url": "chart.aspx?items=كيوى",
+      "image_url": "item_picture/138.jpg"
     },
     {
       "name": "ابو فروة",
-      "min_price": 110,
+      "min_price": 110.0,
       "max_price": null,
       "package": "جوال",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A7%D8%A8%D9%88%20%D9%81%D8%B1%D9%88%D8%A9"
+      "chart_url": "chart.aspx?items=ابو فروة",
+      "image_url": "item_picture/139.jpg"
     },
     {
       "name": "باباظ",
-      "min_price": 20,
+      "min_price": 20.0,
       "max_price": null,
       "package": "قفص- كرتونة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A8%D8%A7%D8%A8%D8%A7%D8%B8"
+      "chart_url": "chart.aspx?items=باباظ",
+      "image_url": "item_picture/140.jpg"
     },
     {
       "name": "افوكاتو",
-      "min_price": 100,
-      "max_price": 200,
+      "min_price": 100.0,
+      "max_price": 200.0,
       "package": "كرتونة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%A7%D9%81%D9%88%D9%83%D8%A7%D8%AA%D9%88"
+      "chart_url": "chart.aspx?items=افوكاتو",
+      "image_url": "item_picture/267.jpg"
     },
     {
       "name": "جنزبيل",
-      "min_price": 150,
+      "min_price": 150.0,
       "max_price": null,
       "package": "كرتونة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D8%AC%D9%86%D8%B2%D8%A8%D9%8A%D9%84"
+      "chart_url": "chart.aspx?items=جنزبيل",
+      "image_url": "item_picture/268.jpg"
     },
     {
       "name": "موز وليم",
-      "min_price": 25,
-      "max_price": 35,
+      "min_price": 25.0,
+      "max_price": 35.0,
       "package": "سباطة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%85%D9%88%D8%B2%20%D9%88%D9%84%D9%8A%D9%85"
+      "chart_url": "chart.aspx?items=موز وليم",
+      "image_url": "item_picture/141.jpeg"
     },
     {
       "name": "موز مغربي",
-      "min_price": 25,
-      "max_price": 35,
+      "min_price": 25.0,
+      "max_price": 35.0,
       "package": "سباطه",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%85%D9%88%D8%B2%20%D9%85%D8%BA%D8%B1%D8%A8%D9%8A"
+      "chart_url": "chart.aspx?items=موز مغربي",
+      "image_url": "item_picture/142.jpg"
     },
     {
       "name": "موز بلدى",
-      "min_price": 20,
-      "max_price": 30,
+      "min_price": 20.0,
+      "max_price": 30.0,
       "package": "سباطة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%85%D9%88%D8%B2%20%D8%A8%D9%84%D8%AF%D9%89"
+      "chart_url": "chart.aspx?items=موز بلدى",
+      "image_url": "item_picture/143.jpeg"
     },
     {
       "name": "موز بيكو",
-      "min_price": 30,
-      "max_price": 40,
+      "min_price": 30.0,
+      "max_price": 40.0,
       "package": "سباطة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%85%D9%88%D8%B2%20%D8%A8%D9%8A%D9%83%D9%88"
+      "chart_url": "chart.aspx?items=موز بيكو",
+      "image_url": "item_picture/144.jpg"
     },
     {
       "name": "موز مستورد",
-      "min_price": 40,
-      "max_price": 70,
+      "min_price": 40.0,
+      "max_price": 70.0,
       "package": "كرتونة",
       "unit": "كيلو",
-      "chart_url": "http://www.oboormarket.org.eg/chart.aspx?items=%D9%85%D9%88%D8%B2%20%D9%85%D8%B3%D8%AA%D9%88%D8%B1%D8%AF"
+      "chart_url": "chart.aspx?items=موز مستورد ",
+      "image_url": "item_picture/145.jpg"
     }
   ],
-  "item_count": 101
+  "item_count": 105
 }
