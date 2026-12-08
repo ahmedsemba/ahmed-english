@@ -1,0 +1,15 @@
+.daily-religious-wrap{width:min(100% - 24px,780px);margin:22px auto 34px}
+.daily-religious-hero{padding:20px 16px;margin-bottom:16px;text-align:center;border:1px solid var(--border-color);border-radius:17px;background:linear-gradient(130deg,var(--bg-surface),var(--bg-surface-alt));box-shadow:var(--shadow-sm)}
+.daily-religious-icon{font-size:38px;line-height:1.4}
+.daily-religious-hero h1{margin:5px 0;font-size:clamp(21px,4vw,28px);color:var(--text-main)}
+.daily-religious-hero p{margin:5px 0 0;color:var(--text-muted);font-size:13px;line-height:1.8}
+.daily-religious-card{padding:clamp(18px,4vw,30px);border:1px solid var(--border-color);border-radius:18px;background:var(--bg-surface);color:var(--text-main);box-shadow:var(--shadow-sm);text-align:center;min-height:230px}
+.daily-religious-label{display:inline-block;padding:7px 13px;border-radius:999px;background:var(--bg-surface-alt);color:var(--accent-teal-light);font-size:12px;font-weight:900}
+.daily-religious-card h2{margin:18px 0 10px;color:var(--accent-teal-light);font-size:clamp(19px,3.5vw,24px);line-height:1.7}
+.daily-religious-card>p{margin:8px auto;max-width:650px;font-size:clamp(16px,2.7vw,19px);line-height:2.1}
+.daily-religious-source{margin:18px auto 0;padding-top:13px;border-top:1px solid var(--border-color);color:var(--text-muted);font-size:13px;font-weight:800}
+.daily-religious-action{margin:13px auto 0;padding:12px;border-radius:12px;background:var(--bg-surface-alt);font-size:14px;line-height:1.9}
+.daily-religious-date{text-align:center;margin:12px 0;color:var(--text-muted);font-size:12px}
+.daily-religious-note{max-width:680px;margin:18px auto;color:var(--text-muted);font-size:11px;line-height:1.8;text-align:center}
+.daily-religious-footer{text-align:center;padding:18px;color:var(--text-muted);font-size:12px}
+@media(max-width:600px){.daily-religious-wrap{margin:14px auto 25px}.daily-religious-hero{padding:16px 12px}.daily-religious-card{padding:17px 14px}}
