@@ -6,9 +6,9 @@
 .home-main-heading p{font-size:11px;color:var(--text-muted);margin:3px 0 0}
 .home-main-icon{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;border-radius:14px;background:var(--bg-surface-alt);font-size:24px}
 .home-link-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.home-link-tile{min-width:0;min-height:54px;display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid var(--border-color);border-radius:12px;background:var(--bg-surface-alt);color:var(--text-main);font-size:12px;font-weight:800;text-decoration:none;line-height:1.45}
-.home-link-tile>span{font-size:19px;flex:0 0 23px;text-align:center}
-.home-link-tile small{display:block;color:var(--text-muted);font-size:9px;font-weight:600}
+.home-link-tile{min-width:0;min-height:66px;display:flex;align-items:center;gap:10px;padding:12px 12px;border:1px solid var(--border-color);border-radius:13px;background:var(--bg-surface-alt);color:var(--text-main);font-size:14px;font-weight:800;text-decoration:none;line-height:1.5}
+.home-link-tile>span{font-size:22px;flex:0 0 27px;text-align:center}
+.home-link-tile small{display:block;color:var(--text-muted);font-size:10px;font-weight:600}
 .home-link-tile:hover{border-color:var(--accent-teal);background:var(--bg-card-hover);transform:translateY(-1px)}
 .home-service-links .home-link-tile{align-content:center;flex-wrap:wrap}
 .daily-english-fact{margin-top:13px;padding:12px;border:1px solid var(--accent-teal);border-radius:13px;background:linear-gradient(120deg,var(--bg-surface-alt),var(--bg-surface))}
@@ -26,7 +26,7 @@
 .home-admin-arrow{font-size:20px;color:var(--accent-teal-light)}
 .home-admin-note{text-align:center;margin:12px 0 0}
 @media(max-width:900px){.home-main-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.home-admin-card{grid-column:1/-1}.home-admin-entry{min-height:120px}}
-@media(max-width:600px){.home-main-grid{grid-template-columns:1fr;margin:14px auto 22px;padding:0 11px;gap:11px}.home-main-card{padding:14px}.home-main-heading h2{font-size:18px}.home-link-grid{gap:7px}.home-link-tile{font-size:11px;padding:9px 8px}.home-admin-card{grid-column:auto}.home-admin-entry{min-height:135px}}
+@media(max-width:600px){.home-main-grid{grid-template-columns:1fr;margin:14px auto 22px;padding:0 11px;gap:11px}.home-main-card{padding:14px}.home-main-heading h2{font-size:18px}.home-link-grid{gap:8px}.home-link-tile{min-height:59px;font-size:13px;padding:11px 10px}.home-link-tile>span{font-size:21px;flex-basis:26px}.home-admin-card{grid-column:auto}.home-admin-entry{min-height:135px}}
 
 /* تقليل مساحة مدخل لوحة الإدارة ليتناسب مع عنوانه */
 .home-admin-entry{flex:0 0 auto;min-height:0;padding:12px 10px;gap:5px;border-radius:12px}
