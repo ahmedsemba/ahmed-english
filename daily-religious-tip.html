@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نصيحة دينية اليوم | منصة مستر أحمد السيد</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png">
+<meta name="theme-color" content="#102a43">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="daily-religious-tip.css">
+<script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light')})();</script>
+</head>
+<body>
+<div class="site-top-bar">
+<a href="service-faith.html" class="top-back-btn">← العودة إلى الدين والروحانيات</a>
+<span class="top-page-badge">🌙 نصيحة دينية اليوم</span>
+<div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div>
+</div>
+<main class="daily-religious-wrap">
+<section class="daily-religious-hero">
+<div class="daily-religious-icon" aria-hidden="true">🕌</div>
+<h1>نصيحة دينية اليوم</h1>
+<p>تذكرة إسلامية قصيرة تتجدد تلقائيًا كل يوم.</p>
+</section>
+<article class="daily-religious-card" aria-live="polite">
+<div class="daily-religious-label">🌿 تذكرة اليوم</div>
+<h2 id="religiousTipTitle">جارٍ تحميل نصيحة اليوم...</h2>
+<p id="religiousTipText"></p>
+<div class="daily-religious-source" id="religiousTipSource"></div>
+<div class="daily-religious-action" id="religiousTipAction"></div>
+</article>
+<p class="daily-religious-date" id="religiousTipDate"></p>
+<p class="daily-religious-note">هذه التذكرة للتذكير والتدبر، ويُرجع إلى أهل العلم في المسائل الشرعية التفصيلية.</p>
+</main>
+<footer class="daily-religious-footer">منصة مستر أحمد السيد | English & More</footer>
+<script type="module" src="platform.js"></script>
+<script src="daily-religious-tip.js?v=1" defer></script>
+</body>
+</html>
