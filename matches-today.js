@@ -3,6 +3,54 @@
 const root = document.getElementById('sportsNews');
 if (!root) return;
 const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const teamNames = {
+  'Arkadag':'أركاداغ','Al-Jazira':'الجزيرة','Gol Gohar':'جل گهر','Muharraq':'المحرق',
+  'Al Riffa':'الرفاع','Al Nasr':'النصر','Al Sha\'ab Hadhramaut':'شعب حضرموت','NEOM':'نيوم',
+  'Khalidiya':'الخلدية','Al Kuwait':'الكويت','Al-Nahda':'النهضة','Al Faisaly':'الفيصلي',
+  'Al-Rayyan SC':'الريان','Al Taawon':'التعاون','Al Wahda FC':'الوحدة','Nasaf':'ناساف',
+  'Al Zawra\'a':'الزوراء','Qatar SC':'قطر','Real Betis':'ريال بيتيس','Como':'كومو',
+  'Slovan Bratislava':'سلوفان براتيسلافا','Shakhtar Donetsk':'شاختار دونيتسك',
+  'Future FC':'مودرن سبورت','Modern Sport FC':'مودرن سبورت','Olympic El Qanah':'القناة',
+  'Zamalek SC':'الزمالك','AL Masry':'المصري','Al Masry':'المصري',
+  'Rayo Vallecano':'رايو فاييكانو','Athletic Club':'أتلتيك بلباو',
+  'Arsenal':'أرسنال','Real Madrid':'ريال مدريد','Borussia Dortmund':'بوروسيا دورتموند',
+  'Inter':'إنتر ميلان','Fenerbahçe':'فنربخشة','Liverpool':'ليفربول','FC Porto':'بورتو',
+  'Manchester City':'مانشستر سيتي','Manchester United':'مانشستر يونايتد',
+  'Chelsea':'تشيلسي','Barcelona':'برشلونة','Atletico Madrid':'أتلتيكو مدريد',
+  'Bayern München':'بايرن ميونخ','Bayern Munich':'بايرن ميونخ','Paris Saint Germain':'باريس سان جيرمان',
+  'PSG':'باريس سان جيرمان','Juventus':'يوفنتوس','AC Milan':'ميلان','Napoli':'نابولي',
+  'Tottenham':'توتنهام','Newcastle':'نيوكاسل','Aston Villa':'أستون فيلا',
+  'Fenerbahce':'فنربخشة','Galatasaray':'غلطة سراي','Besiktas':'بشكتاش',
+  'Al Ahly':'الأهلي','Al Ahly SC':'الأهلي','Pyramids FC':'بيراميدز',
+  'Ismaily SC':'الإسماعيلي','Ceramica Cleopatra':'سيراميكا كليوباترا',
+  'ENPPI':'إنبي','Smouha SC':'سموحة','El Gouna':'الجونة'
+};
+const leagueNames = {
+  'UEFA Champions League':'دوري أبطال أوروبا',
+  'UEFA Europa League':'الدوري الأوروبي',
+  'UEFA Conference League':'دوري المؤتمر الأوروبي',
+  'AFC Champions League Two':'دوري أبطال آسيا 2',
+  'AFC Champions League':'دوري أبطال آسيا',
+  'AGCFF Gulf Champions League':'دوري أبطال الخليج',
+  'Premier League':'الدوري المصري الممتاز',
+  'Egyptian Premier League':'الدوري المصري الممتاز',
+  'La Liga':'الدوري الإسباني',
+  'Serie A':'الدوري الإيطالي',
+  'Bundesliga':'الدوري الألماني',
+  'Ligue 1':'الدوري الفرنسي',
+  'Super Lig':'الدوري التركي',
+  'Turkish Super Lig':'الدوري التركي',
+  'FA Cup':'كأس الاتحاد الإنجليزي',
+  'EFL Cup':'كأس الرابطة الإنجليزية',
+  'Copa del Rey':'كأس ملك إسبانيا',
+  'Egypt Cup':'كأس مصر',
+  'Africa Cup of Nations':'كأس الأمم الأفريقية',
+  'CAF Champions League':'دوري أبطال أفريقيا',
+  'CAF Confederation Cup':'كأس الكونفدرالية الأفريقية'
+};
+const countryNames = {Egypt:'مصر',England:'إنجلترا',Spain:'إسبانيا',Italy:'إيطاليا',France:'فرنسا',Germany:'ألمانيا',Turkey:'تركيا',World:'بطولة دولية'};
+const teamName = name => teamNames[name] || name || 'غير محدد';
+const leagueName = name => leagueNames[name] || name || 'مباريات أخرى';
 const cairoTime = value => {
   if (!value) return 'موعد غير متاح';
   const date = new Date(value);
@@ -29,12 +77,11 @@ function render(data) {
     groups.get(key).push(item);
   }
   const sections = [...groups.entries()].map(([league, matches]) =>
-    '<section class="match-league-group"><h3 class="match-league-title">🏆 ' + esc(league) + (matches[0].country ? ' <small>' + esc(matches[0].country) + '</small>' : '') + '</h3>' +
+    '<section class="match-league-group"><h3 class="match-league-title">🏆 ' + esc(leagueName(league)) + (matches[0].country ? ' <small>' + esc(countryNames[matches[0].country] || matches[0].country) + '</small>' : '') + '</h3>' +
     matches.map(item => '<article class="match-card">' +
-      '<div class="match-time"><strong>' + esc(cairoTime(item.date)) + '</strong><span>' + esc(statusText(item)) + '</span></div>' +
-      '<div class="match-team">' + (item.home_logo ? '<img src="' + esc(item.home_logo) + '" alt="" loading="lazy">' : '') + '<strong>' + esc(item.home) + '</strong></div>' +
-      '<div class="match-result">' + score(item) + '</div>' +
-      '<div class="match-team match-away">' + (item.away_logo ? '<img src="' + esc(item.away_logo) + '" alt="" loading="lazy">' : '') + '<strong>' + esc(item.away) + '</strong></div>' +
+      '<div class="match-team match-home">' + (item.home_logo ? '<img src="' + esc(item.home_logo) + '" alt="" loading="lazy">' : '') + '<strong>' + esc(teamName(item.home)) + '</strong></div>' +
+      '<div class="match-center"><div class="match-time"><strong>' + esc(cairoTime(item.date)) + '</strong><span>' + esc(statusText(item)) + '</span></div><div class="match-result">' + score(item) + '</div></div>' +
+      '<div class="match-team match-away">' + (item.away_logo ? '<img src="' + esc(item.away_logo) + '" alt="" loading="lazy">' : '') + '<strong>' + esc(teamName(item.away)) + '</strong></div>' +
       (item.round ? '<div class="match-round">' + esc(item.round) + '</div>' : '') +
     '</article>').join('') + '</section>'
   ).join('');
