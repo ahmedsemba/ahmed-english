@@ -1,240 +1,240 @@
 {
   "source_name": "سوق العبور الرسمي",
   "source_url": "http://www.oboormarket.org.eg/Prices_ar.aspx",
-  "checked_at": "2026-12-08T20:36:32+02:00",
-  "checked_date": "2026-12-08",
-  "data_date": "2026-12-08",
+  "checked_at": "2026-12-09T23:09:40+02:00",
+  "checked_date": "2026-12-09",
+  "data_date": "2026-12-09",
   "items": [
     {
       "name": "بلطى 1",
-      "min_price": 69.0,
+      "min_price": 70.0,
       "max_price": 73.0,
       "indicator": "تكنا بلاستيك",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "بلطى 2",
-      "min_price": 66.0,
-      "max_price": 68.0,
+      "min_price": 67.0,
+      "max_price": 69.0,
       "indicator": "تكنا بلاستيك",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "بلطى اسوانى",
       "min_price": 30.0,
       "max_price": 100.0,
       "indicator": "تكنا بلاستيك",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "فلية بلطى",
       "min_price": 100.0,
       "max_price": 300.0,
       "indicator": "بالطلب",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "قشر بياض",
-      "min_price": 220.0,
+      "min_price": 200.0,
       "max_price": 350.0,
       "indicator": "تكنا بلاستيك",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "مكرونة خليجى",
       "min_price": 100.0,
-      "max_price": 160.0,
+      "max_price": 180.0,
       "indicator": "طاولة خشب",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "مكرونة سويسي",
       "min_price": 120.0,
-      "max_price": 200.0,
+      "max_price": 220.0,
       "indicator": "طاولة خشب",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "مكرونة مجمدة",
       "min_price": 30.0,
       "max_price": 60.0,
       "indicator": "كرتونة",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "موسى",
       "min_price": 250.0,
       "max_price": 450.0,
       "indicator": "طاولة خشب",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "سبيط - كاليماري - سابيا",
       "min_price": 250.0,
       "max_price": 450.0,
       "indicator": "طاولة خشب",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "كابوريا",
       "min_price": 70.0,
       "max_price": 250.0,
       "indicator": "طاولة خشب - صندوق فوم - تكنة بلاستيك",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "مرجان 1",
       "min_price": 225.0,
       "max_price": 275.0,
       "indicator": "طاولة خشب",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "مرجان 2",
       "min_price": 100.0,
-      "max_price": 180.0,
+      "max_price": 170.0,
       "indicator": "طاولة خشب",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "مرجان مجمد",
       "min_price": 30.0,
       "max_price": 60.0,
       "indicator": "كرتونة",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "بربون 1",
       "min_price": 250.0,
-      "max_price": 310.0,
+      "max_price": 320.0,
       "indicator": "طاولة خشب",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "بربون 2",
       "min_price": 170.0,
       "max_price": 210.0,
       "indicator": "طاولة خشب",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "بربون مجمد",
       "min_price": 30.0,
       "max_price": 60.0,
       "indicator": "كرتونة",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "دنيس",
       "min_price": 275.0,
       "max_price": 525.0,
       "indicator": "تكنا بلاستيك",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "جمبري جامبو",
       "min_price": 1000.0,
       "max_price": 1160.0,
       "indicator": "طاولة خشب",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "جمبري 1",
-      "min_price": 850.0,
-      "max_price": 950.0,
+      "min_price": 875.0,
+      "max_price": 975.0,
       "indicator": "طاولة خشب",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "جمبري 2",
-      "min_price": 740.0,
-      "max_price": 840.0,
+      "min_price": 750.0,
+      "max_price": 850.0,
       "indicator": "طاولة خشب",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "جمبري 2 مجمد",
       "min_price": 175.0,
       "max_price": 525.0,
       "indicator": "كرتونة - صندوق فوم",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "جمبري 3",
       "min_price": 200.0,
       "max_price": 400.0,
       "indicator": "طاولة خشب",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "بوري 1",
       "min_price": 160.0,
-      "max_price": 200.0,
+      "max_price": 210.0,
       "indicator": "تكنا بلاستيك",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "بوري 2",
       "min_price": 100.0,
       "max_price": 150.0,
       "indicator": "تكنا بلاستيك",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "شعور",
       "min_price": 100.0,
       "max_price": 300.0,
       "indicator": "طاولة خشب",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "وقار",
       "min_price": 150.0,
       "max_price": 350.0,
       "indicator": "طاولة خشب",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "قاروص - لوت",
       "min_price": 150.0,
       "max_price": 350.0,
       "indicator": "طاولة خشب",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "باغة",
       "min_price": 25.0,
       "max_price": 45.0,
       "indicator": "طاولة خشب",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "سردين",
       "min_price": 30.0,
       "max_price": 90.0,
       "indicator": "طاولة خشب",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "كسكمري",
       "min_price": 30.0,
       "max_price": 70.0,
       "indicator": "طاولة خشب",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "سردين مجمد",
       "min_price": 25.0,
       "max_price": 45.0,
       "indicator": "كرتونة",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     },
     {
       "name": "ماكريل مجمد",
       "min_price": 150.0,
       "max_price": 250.0,
       "indicator": "كرتونة",
-      "price_date": "2026-12-08"
+      "price_date": "2026-12-09"
     }
   ],
   "item_count": 33
