@@ -6,8 +6,9 @@ on:
       - "scripts/update_matches.py"
       - ".github/workflows/update-matches.yml"
   schedule:
-    # Every 20 minutes; shifted to re-register the scheduled workflow.
-    - cron: "11,31,51 * * * *"
+    # Primary run at 02:17 UTC; backup at 04:17 UTC.
+    # The script skips the backup when today's data is already published.
+    - cron: "17 2,4 * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -28,6 +29,7 @@ jobs:
       - name: Fetch and filter today's important matches
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          ONLY_IF_STALE: ${{ github.event_name == 'schedule' }}
         run: python scripts/update_matches.py
       - name: Publish matches data
         run: |
