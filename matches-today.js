@@ -58,7 +58,7 @@ const cairoTime = value => {
 };
 const statusText = item => {
   const s = item.status || 'NS';
-  if (['NS','TBD'].includes(s)) return 'لم تبدأ';
+  if (['NS','TBD'].includes(s)) return ''; 
   if (['FT','AET','PEN'].includes(s)) return 'انتهت';
   if (['1H','2H','HT','ET','P','LIVE','BT'].includes(s)) return item.elapsed ? 'مباشر · ' + item.elapsed + "'" : 'مباشر';
   if (['PST','CANC','ABD','AWD','WO'].includes(s)) return 'مؤجلة / ملغاة';
