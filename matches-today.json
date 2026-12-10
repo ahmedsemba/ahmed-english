@@ -1,7 +1,7 @@
 {
   "date": "2026-12-10",
-  "updated_at": "2026-12-10T15:11:23+02:00",
-  "updated_label": "2026-12-10 15:11 بتوقيت القاهرة",
+  "updated_at": "2026-12-10T15:26:57+02:00",
+  "updated_label": "2026-12-10 15:26 بتوقيت القاهرة",
   "source": "API-Football",
   "source_url": "https://www.api-football.com/",
   "total_checked": 141,
@@ -13,7 +13,7 @@
       "timestamp": 1796907600,
       "status": "1H",
       "status_long": "First Half",
-      "elapsed": 12,
+      "elapsed": 28,
       "home": "Spain U17",
       "away": "Senegal U17",
       "home_logo": "https://media.api-sports.io/football/teams/12520.png",
