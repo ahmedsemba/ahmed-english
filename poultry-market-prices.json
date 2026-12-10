@@ -1,13 +1,13 @@
 {
   "source_name": "المرشد للدواجن",
   "source_url": "https://www.elmorshdledwagn.com/prices/l2",
-  "checked_at": "2026-12-09T23:09:40+02:00",
-  "checked_date": "2026-12-09",
-  "data_date": "2026-12-09",
+  "checked_at": "2026-12-11T00:54:01+02:00",
+  "checked_date": "2026-12-11",
+  "data_date": "2026-12-10",
   "items": [
     {
       "name": "اللحم الابيض",
-      "indicator": "▲",
+      "indicator": "■",
       "price": 66.0,
       "price_label": "سعر السوق"
     },
