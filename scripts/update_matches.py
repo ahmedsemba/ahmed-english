@@ -96,10 +96,22 @@ def request_fixtures(day):
     raise RuntimeError(str(last_error))
 
 def main():
-    if not KEY:
-        raise RuntimeError("GitHub secret API_FOOTBALL_KEY is missing.")
     now = datetime.now(CAIRO)
     day = now.date()
+
+    # The second scheduled run is a safety net. If the first run already
+    # published today's data, skip the API call and preserve the daily quota.
+    if os.environ.get("ONLY_IF_STALE", "").lower() == "true" and OUT.exists():
+        try:
+            existing = json.loads(OUT.read_text(encoding="utf-8"))
+            if existing.get("date") == day.isoformat():
+                print(f"Today's fixtures are already published for {day}; skipping API request.")
+                return
+        except (OSError, ValueError, TypeError):
+            pass
+
+    if not KEY:
+        raise RuntimeError("GitHub secret API_FOOTBALL_KEY is missing.")
     all_fixtures = request_fixtures(day)
     chosen = [x for x in all_fixtures if selected(x)]
     chosen.sort(key=lambda x: ((x.get("fixture") or {}).get("date") or ""))
