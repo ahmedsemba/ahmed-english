@@ -6,9 +6,8 @@ on:
       - "scripts/update_matches.py"
       - ".github/workflows/update-matches.yml"
   schedule:
-    # Primary run at 02:17 UTC; backup at 04:17 UTC.
-    # The script skips the backup when today's data is already published.
-    - cron: "17 2,4 * * *"
+    # Retry windows every two hours. The script skips API calls after today's data is published.
+    - cron: "17 2,4,6,8,10 * * *"
   workflow_dispatch:
 permissions:
   contents: write
