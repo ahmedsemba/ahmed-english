@@ -1,9 +1,9 @@
 {
   "source_name": "المرشد للدواجن",
   "source_url": "https://www.elmorshdledwagn.com/prices/l2",
-  "checked_at": "2026-12-12T01:38:37+02:00",
-  "checked_date": "2026-12-12",
-  "data_date": "2026-12-11",
+  "checked_at": "2026-12-13T00:18:04+02:00",
+  "checked_date": "2026-12-13",
+  "data_date": "2026-12-12",
   "items": [
     {
       "name": "اللحم الابيض",
@@ -25,9 +25,9 @@
     },
     {
       "name": "كتكوت أبيض(قطعان)",
-      "indicator": "■",
-      "max_price": 8.5,
-      "min_price": 8.0
+      "indicator": "▲",
+      "max_price": 9.5,
+      "min_price": 9.0
     },
     {
       "name": "كتكوت ساسو بيور",
