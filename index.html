@@ -7,12 +7,12 @@
   <link rel="manifest" href="manifest.json?v=brand-image-1">
   <link rel="icon" type="image/webp" href="brand-app-icon.webp?v=brand-image-1">
   <meta name="theme-color" content="#102a43">
-  <link rel="stylesheet" href="app.css?v=20261208">
+  <link rel="stylesheet" href="app.css?v=20261212-ui1">
   <link rel="stylesheet" href="assistant-bot.css">
   <link rel="stylesheet" href="home-info.css?v=brand-image-1">
   <link rel="stylesheet" href="home-services.css">
   <link rel="stylesheet" href="home-services-modal.css">
-  <link rel="stylesheet" href="home-layout.css?v=20261208">
+  <link rel="stylesheet" href="home-layout.css?v=20261212-ui1">
   <link rel="stylesheet" href="section-directory.css">
   <link rel="stylesheet" href="daily-life.css">
   <script>
@@ -74,6 +74,14 @@
     </div>
   </section>
 
+
+  <!-- بحث سريع للوصول إلى خدمات المنصة -->
+  <section class="home-quick-search" aria-label="البحث السريع في المنصة">
+    <label for="homeQuickSearch">🔎 ابحث عن درس أو خدمة</label>
+    <input id="homeQuickSearch" type="search" placeholder="مثال: مباريات اليوم، الترجمة، أسعار الذهب..." autocomplete="off">
+    <div id="homeSearchResults" class="home-search-results" aria-live="polite" hidden></div>
+  </section>
+
   <!-- الأقسام الرئيسية الثلاثة -->
   <!-- مداخل الأقسام الرئيسية -->
   <main class="home-dashboard home-main-grid home-entry-grid" aria-label="الأقسام الرئيسية للمنصة">
@@ -120,6 +128,53 @@
     منصة مستر أحمد السيد | English & More © جميع الحقوق محفوظة
   </footer>
 
+
+  <script>
+    (function () {
+      const input = document.getElementById('homeQuickSearch');
+      const results = document.getElementById('homeSearchResults');
+      if (!input || !results) return;
+      const links = [
+        ['مباريات اليوم','⚽','sports-news.html',['مباريات','رياضة','كرة القدم']],
+        ['أخبار اليوم','📰','news.html',['أخبار','الاخبار']],
+        ['حالة الطقس','🌤️','weather.html',['طقس','الطقس']],
+        ['أسعار الذهب','🪙','services-section.html',['ذهب','الذهب']],
+        ['سوق العبور','🥬','obour-market-prices.html',['العبور','خضروات']],
+        ['بورصة الدواجن','🐔','poultry-market-prices.html',['دواجن','فراخ']],
+        ['بورصة الأسماك','🐟','fish-market-prices.html',['أسماك','سمك']],
+        ['الترجمة','🌐','translation.html',['ترجمة','الترجمه']],
+        ['الملازم المجانية','📚','materials.html',['ملازم','ملزمة']],
+        ['قاعدة اليوم','📘','daily-grammar.html',['قاعدة','جرامر','grammar']],
+        ['القرآن الكريم','📖','quran.html',['قرآن','القران']],
+        ['فرص العمل','💼','jobs.html',['وظائف','عمل','وظيفة']],
+        ['الآلة الحاسبة','🧮','calculator.html',['حاسبة','حساب']],
+        ['دخول الطالب','🎓','student.html',['طالب','الطلاب']]
+      ];
+      const normalize = value => value.toLocaleLowerCase('ar').replace(/[أإآ]/g,'ا').trim();
+      input.addEventListener('input', () => {
+        const q = normalize(input.value);
+        results.replaceChildren();
+        if (!q) { results.hidden = true; return; }
+        const matches = links.filter(item => normalize(item[0]+' '+item[3].join(' ')).includes(q)).slice(0,6);
+        if (!matches.length) {
+          const empty = document.createElement('p');
+          empty.textContent = 'لم نعثر على نتيجة. جرّب كلمة أخرى أو افتح قسم الخدمات.';
+          results.append(empty);
+        } else {
+          matches.forEach(item => {
+            const a = document.createElement('a');
+            a.href = item[2];
+            a.textContent = item[1]+' '+item[0]+' ←';
+            results.append(a);
+          });
+        }
+        results.hidden = false;
+      });
+      document.addEventListener('click', event => {
+        if (!event.target.closest('.home-quick-search')) results.hidden = true;
+      });
+    })();
+  </script>
   <script type="module" src="visitor-counter.js"></script>
   <script type="module" src="platform.js"></script>
   <script src="daily-learning.js" defer></script>
