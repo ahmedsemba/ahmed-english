@@ -32,7 +32,7 @@ const leagueNames = {
   'AFC Champions League Two':'دوري أبطال آسيا 2',
   'AFC Champions League':'دوري أبطال آسيا',
   'AGCFF Gulf Champions League':'دوري أبطال الخليج',
-  'Premier League':'الدوري المصري الممتاز',
+  'Premier League':'الدوري الإنجليزي الممتاز',
   'Egyptian Premier League':'الدوري المصري الممتاز',
   'La Liga':'الدوري الإسباني',
   'Serie A':'الدوري الإيطالي',
@@ -50,7 +50,13 @@ const leagueNames = {
 };
 const countryNames = {Egypt:'مصر',England:'إنجلترا',Spain:'إسبانيا',Italy:'إيطاليا',France:'فرنسا',Germany:'ألمانيا',Turkey:'تركيا',World:'بطولة دولية'};
 const teamName = name => teamNames[name] || name || 'غير محدد';
-const leagueName = name => leagueNames[name] || name || 'مباريات أخرى';
+const leagueName = (name, country) => {
+  if (name === 'Premier League') {
+    if (country === 'Egypt') return 'الدوري المصري الممتاز';
+    if (country === 'England') return 'الدوري الإنجليزي الممتاز';
+  }
+  return leagueNames[name] || name || 'مباريات أخرى';
+};
 const cairoTime = value => {
   if (!value) return 'موعد غير متاح';
   const date = new Date(value);
@@ -65,19 +71,22 @@ function render(data) {
   const items = Array.isArray(data.items) ? data.items : [];
   const groups = new Map();
   for (const item of items) {
-    const key = item.league || 'مباريات أخرى';
+    const key = (item.country || '') + '::' + (item.league || 'مباريات أخرى');
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(item);
   }
-  const sections = [...groups.entries()].map(([league, matches]) =>
-    '<section class="match-league-group"><h3 class="match-league-title">🏆 ' + esc(leagueName(league)) + (matches[0].country ? ' <small>' + esc(countryNames[matches[0].country] || matches[0].country) + '</small>' : '') + '</h3>' +
+  const sections = [...groups.entries()].map(([groupKey, matches]) => {
+    const separator = groupKey.indexOf('::');
+    const country = separator >= 0 ? groupKey.slice(0, separator) : '';
+    const league = separator >= 0 ? groupKey.slice(separator + 2) : groupKey;
+    return '<section class="match-league-group"><h3 class="match-league-title">🏆 ' + esc(leagueName(league, country)) + (country ? ' <small>' + esc(countryNames[country] || country) + '</small>' : '') + '</h3>' +
     matches.map(item => '<article class="match-card">' +
       '<div class="match-team match-home">' + (item.home_logo ? '<img src="' + esc(item.home_logo) + '" alt="" loading="lazy">' : '') + '<strong>' + esc(teamName(item.home)) + '</strong></div>' +
       '<div class="match-center"><div class="match-time"><strong>' + esc(cairoTime(item.date)) + '</strong><span>' + esc(statusText(item)) + '</span></div><div class="match-result">' + score(item) + '</div></div>' +
       '<div class="match-team match-away">' + (item.away_logo ? '<img src="' + esc(item.away_logo) + '" alt="" loading="lazy">' : '') + '<strong>' + esc(teamName(item.away)) + '</strong></div>' +
       (item.round ? '<div class="match-round">' + esc(item.round) + '</div>' : '') +
-    '</article>').join('') + '</section>'
-  ).join('');
+    '</article>').join('') + '</section>';
+  }).join('');
   const dayLabel = data.date ? new Intl.DateTimeFormat('ar-EG',{dateStyle:'full',timeZone:'Africa/Cairo'}).format(new Date(data.date + 'T12:00:00+02:00')) : '';
   root.innerHTML = '<div class="news-heading"><div><span class="news-eyebrow">TODAY\'S IMPORTANT FOOTBALL MATCHES</span><h2>⚽ مباريات اليوم</h2><p>' + esc(dayLabel) + ' · المواعيد بتوقيت القاهرة</p></div><span class="news-updated">' + (data.updated_label ? 'آخر تحديث: ' + esc(data.updated_label) : '') + '</span></div>' +
     '<div class="matches-summary"><strong>' + items.length + '</strong> مباراة مهمة اليوم</div>' +
