@@ -37,3 +37,27 @@
 .home-admin-note{margin-top:8px}
 @media(max-width:900px){.home-admin-entry{min-height:0}}
 @media(max-width:600px){.home-admin-entry{min-height:0;padding:11px 9px}}
+
+
+/* تحسينات سهولة الوصول - ديسمبر 2026 */
+.home-quick-search{width:min(100% - 24px,900px);margin:14px auto 8px;padding:12px 14px;border:1px solid var(--border-color);border-radius:15px;background:var(--bg-surface);box-shadow:var(--shadow-sm);position:relative;z-index:5}
+.home-quick-search label{display:block;margin-bottom:5px;font-size:13px;font-weight:900;color:var(--text-main)}
+.home-quick-search input{margin-top:3px;min-height:46px;border-radius:11px}
+.home-search-results{position:absolute;top:calc(100% - 3px);right:14px;left:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:9px;border:1px solid var(--border-color);border-radius:0 0 13px 13px;background:var(--bg-surface);box-shadow:var(--shadow-main)}
+.home-search-results[hidden]{display:none}
+.home-search-results a{display:block;padding:10px;border-radius:9px;background:var(--bg-surface-alt);color:var(--text-main);font-size:12px;font-weight:800;text-decoration:none}
+.home-search-results a:focus,.home-search-results a:hover{outline:2px solid var(--accent-teal);background:var(--bg-card-hover)}
+.home-search-results p{grid-column:1/-1;margin:4px;font-size:12px;color:var(--text-muted)}
+/* مدخل لوحة التحكم صغير وواضح دون منافسة أقسام الزوار */
+.home-entry-admin{min-height:0!important;padding:10px 14px!important;gap:4px!important;border-top-width:2px!important;flex-direction:row!important;justify-content:center!important;flex-wrap:wrap}
+.home-entry-admin .home-entry-icon{font-size:20px!important}
+.home-entry-admin strong{font-size:12px!important}
+.home-entry-admin .home-entry-desc{font-size:10px;max-width:none}
+.home-entry-admin .home-entry-action{margin:0;padding:4px 10px;font-size:10px}
+@media(max-width:650px){
+ .home-quick-search{width:calc(100% - 22px);margin:11px auto 6px;padding:10px}
+ .home-search-results{grid-template-columns:1fr;max-height:55vh;overflow:auto}
+ .home-entry-admin{min-height:0!important;padding:9px 10px!important;gap:7px!important}
+ .home-entry-admin .home-entry-desc{display:none}
+}
+@media(prefers-reduced-motion:reduce){.home-quick-search *{transition:none!important}}
