@@ -58,7 +58,7 @@ def selected(item):
     is_u20_world_cup = (
         "u20 world cup" in name or "world cup u20" in name or "world cup u 20" in name
     )
-    youth_markers = ("u18", "u19", "u21", "u23", "under 18", "under 19", "under 21", "under 23", "reserve", "youth")
+    youth_markers = ("u17", "u18", "u19", "u21", "u23", "under 17", "under 18", "under 19", "under 21", "under 23", "reserve", "youth")
     women_markers = ("women", "womens", "ladies")
     team_names = (home_name, away_name)
     if any(marker in name for marker in women_markers) or any(
