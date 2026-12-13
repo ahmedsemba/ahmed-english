@@ -61,8 +61,8 @@ def selected(item):
     youth_markers = ("u18", "u19", "u21", "u23", "under 18", "under 19", "under 21", "under 23", "reserve", "youth")
     women_markers = ("women", "womens", "ladies")
     team_names = (home_name, away_name)
-    if any(marker in name for marker in women's_markers) or any(
-        any(marker in team for marker in women's_markers) for team in team_names
+    if any(marker in name for marker in women_markers) or any(
+        any(marker in team for marker in women_markers) for team in team_names
     ):
         return False
     if not is_u20_world_cup and (
