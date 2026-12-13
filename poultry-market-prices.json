@@ -1,9 +1,9 @@
 {
   "source_name": "المرشد للدواجن",
   "source_url": "https://www.elmorshdledwagn.com/prices/l2",
-  "checked_at": "2026-12-13T00:18:04+02:00",
+  "checked_at": "2026-12-13T23:45:40+02:00",
   "checked_date": "2026-12-13",
-  "data_date": "2026-12-12",
+  "data_date": "2026-12-13",
   "items": [
     {
       "name": "اللحم الابيض",
@@ -19,15 +19,15 @@
     },
     {
       "name": "معلن شركات الكتاكيت",
-      "indicator": "■",
-      "max_price": 24.0,
+      "indicator": "▼",
+      "max_price": 20.0,
       "min_price": 15.0
     },
     {
       "name": "كتكوت أبيض(قطعان)",
-      "indicator": "▲",
-      "max_price": 9.5,
-      "min_price": 9.0
+      "indicator": "■",
+      "max_price": 10.5,
+      "min_price": 10.0
     },
     {
       "name": "كتكوت ساسو بيور",
@@ -43,21 +43,21 @@
     },
     {
       "name": "بيض ابيض",
-      "indicator": "■",
-      "max_price": 110.0,
+      "indicator": "▲",
+      "max_price": 111.0,
       "min_price": 108.0
     },
     {
       "name": "بيض احمر",
-      "indicator": "■",
-      "max_price": 120.0,
+      "indicator": "▲",
+      "max_price": 121.0,
       "min_price": 118.0
     },
     {
       "name": "بيض بلدي",
-      "indicator": "■",
-      "max_price": 115.0,
-      "min_price": 114.0
+      "indicator": "▲",
+      "max_price": 128.0,
+      "min_price": 127.0
     },
     {
       "name": "بط مسكوفي 1يوم",
