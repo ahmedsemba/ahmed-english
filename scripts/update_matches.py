@@ -48,12 +48,28 @@ def selected(item):
     league = item.get("league") or {}
     name = norm(league.get("name"))
     country = norm(league.get("country"))
-    # Exclude youth, reserve, and women's competitions. Keep the requested
-    # men's FIFA U-20 World Cup as the only youth exception.
-    is_u20_world_cup = ("u20 world cup" in name or "world cup u20" in name or "world cup u 20" in name)
-    if "women" in name or any(token in name for token in ("u18", "u19", "u21", "u23", "reserve", "youth")):
-        if not is_u20_world_cup:
-            return False
+    teams = item.get("teams") or {}
+    home = teams.get("home") or {}
+    away = teams.get("away") or {}
+    home_name = norm(home.get("name"))
+    away_name = norm(away.get("name"))
+    # Keep the explicitly requested men's FIFA U-20 World Cup, but exclude
+    # youth/reserve and women's club fixtures even when the league title is generic.
+    is_u20_world_cup = (
+        "u20 world cup" in name or "world cup u20" in name or "world cup u 20" in name
+    )
+    youth_markers = ("u18", "u19", "u21", "u23", "under 18", "under 19", "under 21", "under 23", "reserve", "youth")
+    women's_markers = ("women", "womens", "ladies")
+    team_names = (home_name, away_name)
+    if any(marker in name for marker in women's_markers) or any(
+        any(marker in team for marker in women's_markers) for team in team_names
+    ):
+        return False
+    if not is_u20_world_cup and (
+        any(marker in name for marker in youth_markers)
+        or any(any(marker in team for marker in youth_markers) for team in team_names)
+    ):
+        return False
     for countries, names in COMPETITION_RULES:
         if any(part in name for part in names) and (not countries or country in countries):
             return True
