@@ -1,11 +1,11 @@
 {
   "date": "2026-12-13",
-  "updated_at": "2026-12-13T09:26:43+02:00",
-  "updated_label": "2026-12-13 09:26 بتوقيت القاهرة",
+  "updated_at": "2026-12-13T09:27:23+02:00",
+  "updated_label": "2026-12-13 09:27 بتوقيت القاهرة",
   "source": "API-Football",
   "source_url": "https://www.api-football.com/",
   "total_checked": 827,
-  "count": 18,
+  "count": 16,
   "items": [
     {
       "id": 1550232,
@@ -25,25 +25,6 @@
       "league_logo": "https://media.api-sports.io/football/leagues/135.png",
       "round": "Regular Season - 15",
       "venue": "Stadio Olimpico"
-    },
-    {
-      "id": 1656435,
-      "date": "2026-12-13T14:30:00+02:00",
-      "timestamp": 1797165000,
-      "status": "NS",
-      "status_long": "Not Started",
-      "elapsed": null,
-      "home": "Senegal U17",
-      "away": "France U17",
-      "home_logo": "https://media.api-sports.io/football/teams/12518.png",
-      "away_logo": "https://media.api-sports.io/football/teams/12507.png",
-      "home_goals": null,
-      "away_goals": null,
-      "league": "World Cup - U17",
-      "country": "World",
-      "league_logo": "https://media.api-sports.io/football/leagues/587.png",
-      "round": "3rd place",
-      "venue": "Aspire Zone - Pitch 2"
     },
     {
       "id": 1570483,
@@ -177,25 +158,6 @@
       "league_logo": "https://media.api-sports.io/football/leagues/140.png",
       "round": "Regular Season - 16",
       "venue": "Estadio de Riazor"
-    },
-    {
-      "id": 1656436,
-      "date": "2026-12-13T18:00:00+02:00",
-      "timestamp": 1797177600,
-      "status": "NS",
-      "status_long": "Not Started",
-      "elapsed": null,
-      "home": "Spain U17",
-      "away": "Italy U17",
-      "home_logo": "https://media.api-sports.io/football/teams/12520.png",
-      "away_logo": "https://media.api-sports.io/football/teams/12510.png",
-      "home_goals": null,
-      "away_goals": null,
-      "league": "World Cup - U17",
-      "country": "World",
-      "league_logo": "https://media.api-sports.io/football/leagues/587.png",
-      "round": "Final",
-      "venue": "Ahmed bin Ali Stadium"
     },
     {
       "id": 1552853,
