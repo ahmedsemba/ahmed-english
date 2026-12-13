@@ -61,13 +61,19 @@ def selected(item):
     youth_markers = ("u17", "u18", "u19", "u21", "u23", "under 17", "under 18", "under 19", "under 21", "under 23", "reserve", "youth")
     women_markers = ("women", "womens", "ladies")
     team_names = (home_name, away_name)
-    if any(marker in name for marker in women_markers) or any(
-        any(marker in team for marker in women_markers) for team in team_names
+    def has_marker(value, markers):
+        return any(
+            re.search(r"(?:^| )" + re.escape(marker) + r"(?: |$)", value)
+            for marker in markers
+        )
+
+    if has_marker(name, women_markers) or any(
+        has_marker(team, women_markers) for team in team_names
     ):
         return False
     if not is_u20_world_cup and (
-        any(marker in name for marker in youth_markers)
-        or any(any(marker in team for marker in youth_markers) for team in team_names)
+        has_marker(name, youth_markers)
+        or any(has_marker(team, youth_markers) for team in team_names)
     ):
         return False
     for countries, names in COMPETITION_RULES:
