@@ -284,6 +284,37 @@ window.loginParent = async function() {
   } catch (e) { alert('خطأ: ' + e.message); }
 };
 
+/* ------------------- دخول كورس الإنجليزية المستقل ------------------- */
+window.loginEnglishCourse = async function() {
+  const input = document.getElementById('courseLoginPhone');
+  const msg = document.getElementById('courseLoginMsg');
+  const loginBox = document.getElementById('courseLoginBox');
+  const courseArea = document.getElementById('courseMemberArea');
+  try {
+    const phone = input ? input.value.trim() : '';
+    if (!phone) { if (msg) msg.textContent = 'اكتب رقم التليفون المسجل في المنصة.'; return; }
+    if (msg) msg.textContent = 'جارٍ التحقق من الرقم...';
+    const q = query(collection(db, 'students'), where('phone', '==', phone));
+    const snap = await getDocs(q);
+    if (snap.empty) { if (msg) msg.textContent = '❌ الرقم غير مسجل. راجع الرقم أو تواصل مع المستر.'; return; }
+    const d = snap.docs[0];
+    const data = d.data();
+    if (data.status === 'pending') { if (msg) msg.textContent = '⏳ حسابك قيد المراجعة ولم يتم تفعيله بعد.'; return; }
+    if (data.status === 'blocked') { if (msg) msg.textContent = '🚫 هذا الحساب غير مفعل حاليًا. تواصل مع المستر.'; return; }
+    currentStudent = { id: d.id, ...data };
+    window.currentStudent = currentStudent;
+    if (loginBox) loginBox.style.display = 'none';
+    if (courseArea) courseArea.style.display = 'block';
+    const welcome = document.getElementById('courseWelcome');
+    if (welcome) welcome.textContent = 'أهلاً بك يا ' + String(data.name || 'طالبنا') + ' 🌟';
+    if (msg) msg.textContent = '';
+    if (window.initEnglishCourse) await window.initEnglishCourse(currentStudent);
+    else if (msg) msg.textContent = 'تعذر تحميل الكورس. حدّث الصفحة وحاول مرة أخرى.';
+  } catch (e) {
+    if (msg) msg.textContent = 'حدث خطأ أثناء التحقق: ' + (e.message || e);
+  }
+};
+
 /* ------------------- دخول الطالب ولوحة الطالب ------------------- */
 window.loginStudent = async function() {
   try {
