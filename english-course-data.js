@@ -1,11 +1,16 @@
 (function(){
 'use strict';
-const make=(id,name,desc,titles,words,grammar)=>({id,name,desc,lessons:titles.map((title,i)=>({title,words:words[i%words.length],grammar:grammar[i],dialogue:[
-['A: Can you tell me about '+title.toLowerCase()+'?','أ: هل يمكنك أن تخبرني عن هذا الموضوع؟'],
-['B: Of course. It is useful in everyday life.','ب: بالطبع. إنه مفيد في الحياة اليومية.'],
-['A: Can you give me an example?','أ: هل يمكنك إعطائي مثالًا؟'],
-['B: Yes. I practise it and use it when I speak English.','ب: نعم. أتدرب عليه وأستخدمه عندما أتحدث الإنجليزية.']
-]}))});
+const dialogueTemplates=[
+[['A: What do you know about {topic}?','أ: ماذا تعرف عن هذا الموضوع؟'],['B: I know a few things, but I want to learn more.','ب: أعرف بعض الأشياء، لكنني أريد أن أتعلم المزيد.'],['A: What should we focus on first?','أ: على ماذا نركز أولًا؟'],['B: We should start with the main idea.','ب: ينبغي أن نبدأ بالفكرة الأساسية.']],
+[['A: Why is {topic} important?','أ: لماذا هذا الموضوع مهم؟'],['B: It can help us in many situations.','ب: يمكن أن يساعدنا في مواقف كثيرة.'],['A: How can I improve?','أ: كيف يمكنني أن أتطور؟'],['B: Practise regularly and use new expressions.','ب: تدرب بانتظام واستخدم تعبيرات جديدة.']],
+[['A: Have you ever dealt with {topic}?','أ: هل تعاملت مع هذا الموضوع من قبل؟'],['B: Yes, I have. It was a useful experience.','ب: نعم. كانت تجربة مفيدة.'],['A: What did you learn?','أ: ماذا تعلمت؟'],['B: I learned to plan carefully and communicate clearly.','ب: تعلمت أن أخطط بعناية وأتواصل بوضوح.']],
+[['A: Could you explain {topic} to me?','أ: هل يمكنك شرح هذا الموضوع لي؟'],['B: Certainly. Let us look at it step by step.','ب: بالتأكيد. دعنا ننظر إليه خطوة بخطوة.'],['A: Is there anything I should remember?','أ: هل هناك شيء ينبغي أن أتذكره؟'],['B: Yes. Pay attention to the key words and examples.','ب: نعم. انتبه إلى الكلمات الأساسية والأمثلة.']],
+[['A: What is your opinion about {topic}?','أ: ما رأيك في هذا الموضوع؟'],['B: I think it is worth discussing.','ب: أعتقد أنه يستحق المناقشة.'],['A: Do you agree with the other view?','أ: هل توافق على وجهة النظر الأخرى؟'],['B: Partly, but I would add another point.','ب: إلى حد ما، لكنني أضيف نقطة أخرى.']],
+[['A: I need some advice about {topic}.','أ: أحتاج إلى نصيحة بشأن هذا الموضوع.'],['B: Start by identifying the main problem.','ب: ابدأ بتحديد المشكلة الأساسية.'],['A: What should I do next?','أ: ماذا أفعل بعد ذلك؟'],['B: Choose a practical solution and review the result.','ب: اختر حلًا عمليًا وراجع النتيجة.']],
+[['A: Can you give me an example of {topic}?','أ: هل يمكنك إعطائي مثالًا على هذا الموضوع؟'],['B: Of course. Let me explain it in a simple way.','ب: بالطبع. دعني أشرحه بطريقة بسيطة.'],['A: That makes it clearer.','أ: هذا يجعله أوضح.'],['B: Good. Try to make your own example now.','ب: جيد. حاول أن تصنع مثالًا بنفسك الآن.']],
+[['A: What is the best way to approach {topic}?','أ: ما أفضل طريقة للتعامل مع هذا الموضوع؟'],['B: It depends on the situation and the goal.','ب: يعتمد ذلك على الموقف والهدف.'],['A: So I should consider the context?','أ: إذن ينبغي أن أراعي السياق؟'],['B: Exactly. Context helps you choose the right words.','ب: بالضبط. السياق يساعدك على اختيار الكلمات المناسبة.']]
+];
+const make=(id,name,desc,titles,words,grammar)=>({id,name,desc,lessons:titles.map((title,i)=>({title,words:words[i%words.length],grammar:grammar[i],dialogue:dialogueTemplates[i%dialogueTemplates.length].map(line=>[line[0].replaceAll('{topic}',title.toLowerCase()),line[1]])}))});
 const levels=[
 make('A0','التمهيدي – من الصفر','الحروف، الكلمات الأساسية، تكوين الجملة والتواصل البسيط',[
 'Greetings and introductions','The alphabet and spelling','Numbers and age','Colours and classroom objects','Family members','Days and months','Time and daily routine','Food and drinks','At home','My school','Personal information','Countries and nationalities','Pets and animals','Clothes','Parts of the body','Weather','My neighbourhood','Places in town','Jobs','Hobbies','Sports','Feelings','Describing people','Describing things','This and that','There is and there are','Asking simple questions','Can and cannot','Prepositions of place','Review and communication'
