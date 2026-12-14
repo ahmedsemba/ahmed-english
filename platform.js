@@ -1084,14 +1084,42 @@ window.reviewPayment = async function(id, status) {
 
 /* ------------------- الكورس التفاعلي لتعلم الإنجليزية ------------------- */
 window.englishCourseStore = {
+  localKey(studentId) { return 'english_course_progress_' + String(studentId); },
   async load(studentId) {
-    const snap = await getDoc(doc(db, 'english_course_progress', studentId));
-    return snap.exists() ? snap.data() : null;
+    try {
+      const snap = await getDoc(doc(db, 'english_course_progress', studentId));
+      if (snap.exists()) {
+        const data = snap.data();
+        try { localStorage.setItem(this.localKey(studentId), JSON.stringify(data)); } catch (_) {}
+        return data;
+      }
+    } catch (error) {
+      console.warn('English course cloud read unavailable; using this-device progress.', error);
+    }
+    try {
+      const cached = localStorage.getItem(this.localKey(studentId));
+      return cached ? JSON.parse(cached) : null;
+    } catch (_) {
+      return null;
+    }
   },
   async save(studentId, data) {
-    await setDoc(doc(db, 'english_course_progress', studentId), {
-      ...data, studentId, updatedAt: Date.now()
-    }, { merge: true });
+    const record = { ...data, studentId, updatedAt: Date.now() };
+    let localSaved = false;
+    try {
+      localStorage.setItem(this.localKey(studentId), JSON.stringify(record));
+      localSaved = true;
+    } catch (error) {
+      console.warn('Could not save English course progress on this device.', error);
+    }
+    try {
+      await setDoc(doc(db, 'english_course_progress', studentId), record, { merge: true });
+      return { saved: true, synced: true };
+    } catch (error) {
+      console.warn('English course cloud save unavailable; progress remains on this device.', error);
+      if (localSaved) return { saved: true, synced: false };
+      throw error;
+    }
   }
 };
 
