@@ -45,6 +45,7 @@
   const shuffle=a=>{const x=a.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;};
   function render(){
     const root=app(); if(!root||!progress)return;
+    root.setAttribute('dir','ltr'); root.style.direction='ltr'; root.style.textAlign='left';
     if(!progress.placementCompleted){renderPlacement();return;}
     const li=levels.findIndex(x=>x.id===progress.level);
     const level=levels[Math.max(0,li)];
@@ -62,6 +63,7 @@
   }
   function renderPlacement(){
     const root=app();
+    root.setAttribute('dir','ltr'); root.style.direction='ltr'; root.style.textAlign='left';
     root.innerHTML='<div style="background:var(--bg-surface-alt);padding:14px;border-radius:12px"><h4 style="margin:0 0 6px">🎯 اختبار تحديد المستوى</h4><p style="font-size:13px;color:var(--text-muted)">10 أسئلة قصيرة في الكلمات والقواعد. اختر إجابة واحدة لكل سؤال. النتيجة تحدد نقطة البداية، ويمكنك تطوير مستواك بالتدريب.</p><div id="placementQuestions"></div><button id="placementSubmit" type="button" style="width:100%;margin-top:12px">اعتماد الإجابات ومعرفة مستواي</button><div id="placementResult" aria-live="polite"></div></div>';
     const box=document.getElementById('placementQuestions');
     placement.forEach((q,i)=>{
@@ -82,6 +84,7 @@
   }
   function renderLesson(){
     const box=document.getElementById('courseLesson'); if(!box)return;
+    box.setAttribute('dir','ltr'); box.style.direction='ltr'; box.style.textAlign='left';
     const li=levels.findIndex(x=>x.id===progress.level), level=levels[li];
     const idx=Math.min(progress.lessonIndex||0,level.lessons.length-1), lesson=level.lessons[idx];
     const key=level.id+'-'+idx;
@@ -92,7 +95,7 @@
     const day=new Date(); const seed=day.getFullYear()*400+day.getMonth()*32+day.getDate()+idx*7+li*13;
     const qs=lesson.qs.slice().sort((a,b)=>((a[0].length*seed)%17)-((b[0].length*seed)%17)).slice(0,4);
     currentQuestions=qs;
-    box.innerHTML='<div style="padding:13px;border:1px solid var(--border-color);border-radius:12px;margin-top:12px"><div style="font-size:11px;color:var(--accent-teal-light);font-weight:900">LESSON '+(idx+1)+' / '+level.id+'</div><h3 style="margin:5px 0 12px">'+esc(lesson.title)+'</h3><h4>📘 كلمات اليوم</h4><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px">'+lesson.words.map(w=>'<div style="padding:9px;border-radius:9px;background:var(--bg-surface-alt)"><b dir="ltr">'+esc(w[0])+'</b><div style="font-size:13px;color:var(--text-muted)">'+esc(w[1])+'</div><button type="button" class="courseSpeak" data-word="'+esc(w[0])+'" style="padding:3px 8px;margin-top:5px">🔊 استمع</button></div>').join('')+'</div><h4>💬 محادثة</h4><div style="background:var(--bg-surface-alt);padding:10px;border-radius:9px">'+lesson.dialogue.map(line=>'<p style="margin:6px 0">'+esc(line[0])+'<br><small style="color:var(--text-muted)">'+esc(line[1])+'</small></p>').join('')+'</div><h4>🧩 قاعدة اليوم</h4><p style="line-height:1.9;background:var(--bg-surface-alt);padding:10px;border-radius:9px">'+esc(lesson.grammar)+'</p><h4>✍️ اختبر نفسك</h4><p style="font-size:12px;color:var(--text-muted)">الأسئلة تتغير في ترتيبها يوميًا. تحتاج إلى 3 إجابات صحيحة من 4 لاجتياز الدرس.</p><div id="coursePractice"></div><button id="courseCheck" type="button" style="width:100%;margin-top:12px">صحّح إجاباتي</button><div id="courseFeedback" aria-live="polite"></div></div>';
+    box.innerHTML='<div style="padding:13px;border:1px solid var(--border-color);border-radius:12px;margin-top:12px"><div style="font-size:11px;color:var(--accent-teal-light);font-weight:900">LESSON '+(idx+1)+' / '+level.id+'</div><h3 style="margin:5px 0 12px">'+esc(lesson.title)+'</h3><h4>📘 كلمات اليوم</h4><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px">'+lesson.words.map(w=>'<div dir="ltr" style="padding:9px;border-radius:9px;background:var(--bg-surface-alt);text-align:left"><b dir="ltr" style="display:block;text-align:left">'+esc(w[0])+'</b><div dir="rtl" style="font-size:13px;color:var(--text-muted);text-align:right">'+esc(w[1])+'</div><button type="button" class="courseSpeak" data-word="'+esc(w[0])+'" style="padding:3px 8px;margin-top:5px">🔊 استمع</button></div>').join('')+'</div><h4>💬 محادثة</h4><div style="background:var(--bg-surface-alt);padding:10px;border-radius:9px">'+lesson.dialogue.map(line=>'<p style="margin:6px 0;text-align:left;direction:ltr"><span dir="ltr">'+esc(line[0])+'</span><br><small dir="rtl" style="display:block;text-align:right;color:var(--text-muted)">'+esc(line[1])+'</small></p>').join('')+'</div><h4>🧩 قاعدة اليوم</h4><p style="line-height:1.9;background:var(--bg-surface-alt);padding:10px;border-radius:9px">'+esc(lesson.grammar)+'</p><h4>✍️ اختبر نفسك</h4><p style="font-size:12px;color:var(--text-muted)">الأسئلة تتغير في ترتيبها يوميًا. تحتاج إلى 3 إجابات صحيحة من 4 لاجتياز الدرس.</p><div id="coursePractice"></div><button id="courseCheck" type="button" style="width:100%;margin-top:12px">صحّح إجاباتي</button><div id="courseFeedback" aria-live="polite"></div></div>';
     box.querySelectorAll('.courseSpeak').forEach(btn=>btn.onclick=()=>{if('speechSynthesis'in window){const u=new SpeechSynthesisUtterance(btn.dataset.word);u.lang='en-US';u.rate=.82;speechSynthesis.cancel();speechSynthesis.speak(u);}});
     const practice=document.getElementById('coursePractice');
     qs.forEach((q,i)=>{const f=document.createElement('fieldset');f.style.cssText='border:1px solid var(--border-color);border-radius:9px;margin:9px 0;padding:9px';f.innerHTML='<legend><b>'+(i+1)+'. '+esc(q[0])+'</b></legend>'+q[1].map((o,j)=>'<label style="display:block;padding:5px"><input type="radio" name="cq'+i+'" value="'+j+'"> '+esc(o)+'</label>').join('');practice.appendChild(f);});
