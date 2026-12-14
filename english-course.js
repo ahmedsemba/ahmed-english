@@ -38,7 +38,7 @@ function render(){
  const completed=levels().reduce((n,l)=>n+levelProgress(l),0),total=180;
  el.innerHTML='<div class="ec-head"><div><b>مستواك الحالي: '+esc(level.name)+' ('+level.id+')</b><p>'+esc(level.desc)+'</p></div><strong>'+completed+' / '+total+' درس</strong></div><div class="ec-progress"><span style="width:'+completed/total*100+'%"></span></div><div class="ec-levels" id="ecLevels"></div><div id="ecLesson"></div>';
  const nav=document.getElementById('ecLevels');
- levels().forEach((l,i)=>{const unlocked=i===0||done(finalId(levels()[i-1].id));const b=document.createElement('button');b.textContent=(unlocked?'🔓 ':'🔒 ')+l.id;b.disabled=!unlocked;b.className=l.id===level.id?'active':'';b.onclick=()=>{progress.level=l.id;progress.lessonIndex=0;save().then(render)};nav.appendChild(b)});
+ levels().forEach((l,i)=>{const unlocked=i===0||finalPassed(levels()[i-1].id);const b=document.createElement('button');b.textContent=(unlocked?'🔓 ':'🔒 ')+l.id;b.disabled=!unlocked;b.className=l.id===level.id?'active':'';b.onclick=()=>{progress.level=l.id;progress.lessonIndex=0;save().then(render)};nav.appendChild(b)});
  renderLesson(level);
 }
 function renderPlacement(){
