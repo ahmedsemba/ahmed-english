@@ -6,7 +6,7 @@ let student=null,progress=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const save=async()=>{if(student&&progress)await window.englishCourseStore.save(student.id,progress)};
 const levels=()=>data.levels;
-const done=id=>(progress.completedLessons||[]).includes(id);
+const done=id=>(progress.completedLessons||[]).includes(id);\nconst finalPassed=id=>(progress.completedLessons||[]).some(x=>String(x).startsWith('F:'+id+':'));
 const lessonId=(l,i)=>'L:'+l+':'+i;
 const vocabId=(l,i)=>'V:'+l+':'+i;
 const dailyId=(l,i)=>'D:'+l+':'+i;
@@ -18,7 +18,7 @@ function optionsForWord(word,l){const pool=shuffle(allVocab(l).filter(x=>x.word!
 function makeVocabQuestions(lesson,l){
  const words=shuffle(lesson.words.map(w=>({word:w[0],meaning:w[1]})));
  while(words.length<5)words.push(words[words.length%lesson.words.length]);
- return words.slice(0,5).map(w=>({prompt:'What does “'+w.word+'” mean?',options:optionsForWord(w,l),answer:optionsForWord(w,l).indexOf(w.meaning),kind:'vocab',word:w.word}));
+ return words.slice(0,5).map(w=>{const opts=optionsForWord(w,l);return {prompt:'What does “'+w.word+'” mean?',options:opts,answer:opts.indexOf(w.meaning),kind:'vocab',word:w.word}});
 }
 function makeGrammarQuestions(lesson,l,count){
  const rules=shuffle(l.lessons.filter(x=>x.grammar!==lesson.grammar).map(x=>x.grammar));
@@ -99,7 +99,7 @@ function renderTest(){
    else{await save();result.innerHTML='<p class="ec-fail">نتيجتك '+score+'/10. لم تصل إلى 80%. راجع الكلمات والقاعدة والمحادثة ثم أعد المحاولة.</p><button id="ecRetry" class="ec-secondary">إعادة الاختبار</button> <a href="english-course.html">مراجعة الدرس</a>';document.getElementById('ecRetry').onclick=()=>location.reload()}
   }else{
    progress.lastScore=score;
-   if(pass){if(!done(finalId(l.id)))progress.completedLessons.push(finalId(l.id)+':'+score);if(li<5){progress.level=levels()[li+1].id;progress.lessonIndex=0}await save();result.innerHTML='<p class="ec-success">🏆 نتيجتك '+score+'/30 – اجتزت المستوى بنجاح!</p><a class="ec-test-link" href="english-course.html">الانتقال إلى المستوى التالي ←</a>'}
+   if(pass){if(!finalPassed(l.id))progress.completedLessons.push(finalId(l.id)+':'+score);if(li<5){progress.level=levels()[li+1].id;progress.lessonIndex=0}await save();result.innerHTML='<p class="ec-success">🏆 نتيجتك '+score+'/30 – اجتزت المستوى بنجاح!</p><a class="ec-test-link" href="english-course.html">الانتقال إلى المستوى التالي ←</a>'}
    else{await save();result.innerHTML='<p class="ec-fail">نتيجتك '+score+'/30. تحتاج إلى 24 إجابة صحيحة على الأقل. راجع الدروس ثم أعد الاختبار.</p><button id="ecRetry" class="ec-secondary">إعادة الاختبار</button> <a href="english-course.html">مراجعة المستوى</a>';document.getElementById('ecRetry').onclick=()=>location.reload()}
   }
   document.getElementById('ecTestSubmit').disabled=true;
