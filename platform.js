@@ -285,6 +285,26 @@ window.loginParent = async function() {
 };
 
 /* ------------------- دخول كورس الإنجليزية المستقل ------------------- */
+function loadCourseScript(src) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = src;
+    script.onload = resolve;
+    script.onerror = () => reject(new Error('تعذر تحميل ملف: ' + src));
+    document.head.appendChild(script);
+  });
+}
+async function ensureEnglishCourseReady() {
+  if (!window.EnglishCourseData) {
+    await loadCourseScript('english-course-data.js?v=20261214-fix1');
+  }
+  if (typeof window.initEnglishCourse !== 'function') {
+    await loadCourseScript('english-course.js?v=20261214-fix1');
+  }
+  if (!window.EnglishCourseData || typeof window.initEnglishCourse !== 'function') {
+    throw new Error('ملفات الكورس لم تكتمل. حدّث الصفحة وحاول مرة أخرى.');
+  }
+}
 window.loginEnglishCourse = async function() {
   const input = document.getElementById('courseLoginPhone');
   const msg = document.getElementById('courseLoginMsg');
@@ -303,15 +323,25 @@ window.loginEnglishCourse = async function() {
     if (data.status === 'blocked') { if (msg) msg.textContent = '🚫 هذا الحساب غير مفعل حاليًا. تواصل مع المستر.'; return; }
     currentStudent = { id: d.id, ...data };
     window.currentStudent = currentStudent;
-    if (loginBox) loginBox.style.display = 'none';
-    if (courseArea) courseArea.style.display = 'block';
+    if (courseArea) {
+      courseArea.style.display = 'block';
+      const app = document.getElementById('englishCourseApp');
+      if (app) app.innerHTML = '<p style="text-align:center">جارٍ تجهيز الكورس وتحميل تقدمك...</p>';
+    }
     const welcome = document.getElementById('courseWelcome');
     if (welcome) welcome.textContent = 'أهلاً بك يا ' + String(data.name || 'طالبنا') + ' 🌟';
+    await ensureEnglishCourseReady();
+    await window.initEnglishCourse(currentStudent);
+    if (loginBox) loginBox.style.display = 'none';
     if (msg) msg.textContent = '';
-    if (window.initEnglishCourse) await window.initEnglishCourse(currentStudent);
-    else if (msg) msg.textContent = 'تعذر تحميل الكورس. حدّث الصفحة وحاول مرة أخرى.';
   } catch (e) {
-    if (msg) msg.textContent = 'حدث خطأ أثناء التحقق: ' + (e.message || e);
+    const message = 'تعذر تشغيل الكورس: ' + (e.message || e);
+    if (msg) msg.textContent = message;
+    if (courseArea) {
+      courseArea.style.display = 'block';
+      const app = document.getElementById('englishCourseApp');
+      if (app) app.innerHTML = '<p style="color:#ef4444;font-weight:800">' + message + '</p>';
+    }
   }
 };
 
