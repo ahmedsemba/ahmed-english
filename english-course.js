@@ -65,8 +65,8 @@
     root.innerHTML='<div style="background:var(--bg-surface-alt);padding:14px;border-radius:12px"><h4 style="margin:0 0 6px">🎯 اختبار تحديد المستوى</h4><p style="font-size:13px;color:var(--text-muted)">10 أسئلة قصيرة في الكلمات والقواعد. اختر إجابة واحدة لكل سؤال. النتيجة تحدد نقطة البداية، ويمكنك تطوير مستواك بالتدريب.</p><div id="placementQuestions"></div><button id="placementSubmit" type="button" style="width:100%;margin-top:12px">اعتماد الإجابات ومعرفة مستواي</button><div id="placementResult" aria-live="polite"></div></div>';
     const box=document.getElementById('placementQuestions');
     placement.forEach((q,i)=>{
-      const field=document.createElement('fieldset');field.style.cssText='border:1px solid var(--border-color);border-radius:10px;margin:10px 0;padding:10px';
-      field.innerHTML='<legend style="font-weight:800">'+(i+1)+'. '+esc(q.q)+'</legend>'+q.o.map((o,j)=>'<label style="display:block;padding:5px"><input type="radio" name="place'+i+'" value="'+j+'"> '+esc(o)+'</label>').join('');
+      const field=document.createElement('fieldset');field.dir='ltr';field.style.cssText='border:1px solid var(--border-color);border-radius:10px;margin:10px 0;padding:12px;text-align:left;direction:ltr';
+      field.innerHTML='<legend dir="ltr" style="font-weight:800;text-align:left;padding:0 5px">'+(i+1)+'. '+esc(q.q)+'</legend>'+q.o.map((o,j)=>'<label dir="ltr" style="display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;width:100%;box-sizing:border-box;padding:8px 6px;margin:2px 0;text-align:left;direction:ltr;cursor:pointer"><input type="radio" name="place'+i+'" value="'+j+'" style="display:inline-block;position:static;float:none;flex:0 0 auto;width:17px;height:17px;margin:0;vertical-align:middle"><span style="display:inline-block;direction:ltr;text-align:left;line-height:1.5">'+esc(o)+'</span></label>').join('');
       box.appendChild(field);
     });
     document.getElementById('placementSubmit').onclick=async()=>{
