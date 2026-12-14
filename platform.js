@@ -5,7 +5,7 @@
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { 
-  getFirestore, collection, addDoc, getDocs, doc, updateDoc, setDoc, deleteDoc, 
+  getFirestore, collection, addDoc, getDocs, getDoc, doc, updateDoc, setDoc, deleteDoc, 
   query, where, Timestamp, writeBatch 
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { 
@@ -330,6 +330,7 @@ window.loginStudent = async function() {
     loadStudentRecordedLessons();
     loadStudentMaterials();
     loadPaperHomeworkStudent();
+    if (window.initEnglishCourse) window.initEnglishCourse(currentStudent);
   } catch (e) { document.getElementById('loginMsg').innerText = 'خطأ: ' + e.message; }
 };
 
@@ -1081,6 +1082,19 @@ window.reviewPayment = async function(id, status) {
   loadPaymentsAdmin();
 };
 
+/* ------------------- الكورس التفاعلي لتعلم الإنجليزية ------------------- */
+window.englishCourseStore = {
+  async load(studentId) {
+    const snap = await getDoc(doc(db, 'english_course_progress', studentId));
+    return snap.exists() ? snap.data() : null;
+  },
+  async save(studentId, data) {
+    await setDoc(doc(db, 'english_course_progress', studentId), {
+      ...data, studentId, updatedAt: Date.now()
+    }, { merge: true });
+  }
+};
+
 /* ------------------- تسجيل دخول المعلم واللوحة ------------------- */
 window.loginAdmin = async function() {
   const email = document.getElementById('adminEmail').value.trim();
@@ -1131,7 +1145,7 @@ window.showAdminTab = function(t) {
 const BACKUP_COLLECTIONS = [
   'students', 'schedules', 'payments', 'lessons', 'materials',
   'paper_homeworks', 'paper_submissions', 'paper_submission_photos',
-  'quiz_submissions', 'live_classes', 'paragraph_homeworks', 'paragraph_submissions'
+  'quiz_submissions', 'live_classes', 'paragraph_homeworks', 'paragraph_submissions', 'english_course_progress'
 ];
 
 window.exportPlatformBackup = async function() {
