@@ -6,9 +6,9 @@ on:
       - "scripts/update_matches.py"
       - ".github/workflows/update-matches.yml"
   schedule:
-    # Cairo date changes at 22:00 UTC. Retry several times after midnight;
-    # the script skips further API calls once today's data is published.
-    - cron: "17 1,7,13,19 * * *"
+    # Retry every three hours. The script checks the published Cairo date and
+    # calls API-Football only until today's data is successfully published.
+    - cron: "17 */3 * * *"
   workflow_dispatch:
 permissions:
   contents: write
