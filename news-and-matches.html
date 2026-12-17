@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الأخبار والمباريات | منصة مستر أحمد السيد</title>
+<meta name="description" content="اختر بين متابعة أخبار اليوم ومواعيد مباريات كرة القدم.">
+<meta name="theme-color" content="#102a43">
+<link rel="icon" type="image/webp" href="brand-app-icon.webp">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="home-layout.css">
+<link rel="stylesheet" href="home-redesign.css?v=20261217-home2">
+<script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light')})();</script>
+</head>
+<body>
+<div class="site-top-bar">
+  <a href="index.html" class="top-back-btn">← العودة للرئيسية</a>
+  <span class="top-page-badge">📰 الأخبار والمباريات</span>
+  <div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div>
+</div>
+<main class="directory-wrap">
+  <section class="directory-hero">
+    <div style="font-size:35px">📰 ⚽</div>
+    <h1>الأخبار والمباريات</h1>
+    <p>اختر ما تريد متابعته.</p>
+  </section>
+  <section class="home-dashboard home-four-entry-grid news-match-choices" aria-label="اختيار الأخبار أو المباريات">
+    <a class="home-entry-card" href="news.html">
+      <span class="home-entry-icon">📰</span>
+      <strong>أخبار اليوم</strong>
+      <span class="home-entry-desc">تابع أحدث الأخبار والتغطيات اليومية.</span>
+      <span class="home-entry-action">افتح الأخبار ←</span>
+    </a>
+    <a class="home-entry-card" href="sports-news.html">
+      <span class="home-entry-icon">⚽</span>
+      <strong>مباريات اليوم</strong>
+      <span class="home-entry-desc">تابع مواعيد المباريات والبطولات بتوقيت القاهرة.</span>
+      <span class="home-entry-action">افتح المباريات ←</span>
+    </a>
+  </section>
+</main>
+<footer style="text-align:center;padding:18px;color:var(--text-muted);font-size:12px">منصة مستر أحمد السيد | English & More</footer>
+<script type="module" src="platform.js"></script>
+</body>
+</html>
