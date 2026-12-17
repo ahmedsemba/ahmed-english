@@ -1,0 +1,52 @@
+/* المرحلة الأولى من تطوير الصفحة الرئيسية - ديسمبر 2026 */
+.home-hero{
+  width:min(100% - 28px,1120px);margin:18px auto 20px;padding:clamp(24px,5vw,42px) clamp(18px,4vw,34px);
+  text-align:center;border:1px solid var(--border-color);border-radius:22px;
+  background:linear-gradient(135deg,#102b49 0%,#153e66 58%,#1c5283 100%);
+  box-shadow:0 12px 30px rgba(0,0,0,.18);color:#fff;position:relative;overflow:hidden
+}
+.home-hero:before{content:"";position:absolute;width:230px;height:230px;border:1px solid rgba(255,255,255,.08);border-radius:50%;inset:-115px auto auto -70px;pointer-events:none}
+.home-hero-eyebrow{display:inline-block;margin-bottom:10px;padding:5px 14px;border:1px solid rgba(160,210,255,.35);border-radius:999px;color:#b9dcff;font-size:12px;font-weight:900;letter-spacing:.3px}
+.home-hero h1{margin:4px 0 7px;color:#fff;font-size:clamp(25px,5vw,36px);font-weight:900;line-height:1.4}
+.home-hero h2{margin:0 0 10px;color:#9ed1ff;font-size:clamp(17px,3.2vw,22px);font-weight:800}
+.home-hero p{max-width:680px;margin:0 auto;color:#e0ebf6;font-size:14px;line-height:2}
+.home-four-entry-grid{width:min(100% - 28px,1120px);margin:0 auto 24px;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.home-four-entry-grid .home-entry-card{
+  min-width:0;min-height:155px;padding:19px 17px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;
+  border:1px solid var(--border-color);border-radius:18px;background:var(--bg-surface);color:var(--text-main);
+  text-decoration:none;box-shadow:var(--shadow-sm);transition:transform .18s ease,border-color .18s ease,background-color .18s ease
+}
+.home-four-entry-grid .home-entry-card:hover{transform:translateY(-3px);border-color:#68b8f5;background:var(--bg-card-hover)}
+.home-four-entry-grid .home-entry-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:13px;background:rgba(83,160,225,.15);font-size:23px}
+.home-four-entry-grid .home-entry-card strong{font-size:17px;font-weight:900;line-height:1.4}
+.home-four-entry-grid .home-entry-desc{color:var(--text-muted);font-size:12px;line-height:1.7}
+.home-four-entry-grid .home-entry-action{margin-top:3px;color:#62b7f5;font-size:11px;font-weight:900}
+.home-four-entry-grid .home-entry-admin{min-height:155px!important;padding:19px 17px!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;flex-wrap:nowrap!important;gap:7px!important;border-top-width:1px!important}
+.home-four-entry-grid .home-entry-admin .home-entry-icon{font-size:23px!important}
+.home-four-entry-grid .home-entry-admin strong{font-size:17px!important}
+.home-four-entry-grid .home-entry-admin .home-entry-desc{display:block;font-size:12px;max-width:none}
+.home-four-entry-grid .home-entry-admin .home-entry-action{margin-top:3px;padding:0;font-size:11px}
+.home-mission{
+  width:min(100% - 28px,940px);margin:26px auto 20px;padding:clamp(20px,4vw,30px);
+  border:1px solid var(--border-color);border-radius:20px;background:var(--bg-surface);box-shadow:var(--shadow-sm);text-align:center
+}
+.home-mission h2{margin:0 0 5px;color:var(--text-main);font-size:23px;font-weight:900}
+.home-mission h3{margin:0 0 15px;color:#55a9e8;font-size:18px;font-weight:900}
+.home-mission p{max-width:760px;margin:0 auto 11px;color:var(--text-sub);font-size:13px;line-height:2}
+.home-mission-message{margin:18px auto 0;padding:15px 16px;border-radius:14px;background:var(--bg-surface-alt);border:1px solid var(--border-color)}
+.home-mission-message strong{display:block;margin-bottom:7px;color:var(--text-main);font-size:14px}
+.home-mission-message blockquote{margin:0;color:#55a9e8;font-size:15px;font-weight:800;line-height:1.9}
+html.theme-light .home-hero{border-color:#c6d9eb;box-shadow:0 10px 26px rgba(15,40,70,.12)}
+@media(max-width:600px){
+ .home-hero{width:calc(100% - 22px);margin:12px auto 15px;padding:23px 16px;border-radius:17px}
+ .home-hero p{font-size:12px;line-height:1.9}
+ .home-four-entry-grid{width:calc(100% - 22px);grid-template-columns:1fr;gap:10px;margin-bottom:18px}
+ .home-four-entry-grid .home-entry-card{min-height:0;padding:15px;gap:6px;border-radius:15px}
+ .home-four-entry-grid .home-entry-card strong{font-size:16px}
+ .home-four-entry-grid .home-entry-admin{min-height:0!important;padding:15px!important}
+ .home-mission{width:calc(100% - 22px);margin:20px auto 16px;padding:19px 15px;border-radius:16px}
+ .home-mission h2{font-size:21px}.home-mission h3{font-size:16px}
+ .home-mission p{font-size:12px}
+ .home-mission-message blockquote{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.home-four-entry-grid .home-entry-card{transition:none}}
