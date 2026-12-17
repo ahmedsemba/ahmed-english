@@ -1,13 +1,13 @@
 {
   "source_name": "المرشد للدواجن",
   "source_url": "https://www.elmorshdledwagn.com/prices/l2",
-  "checked_at": "2026-12-16T19:18:44+02:00",
-  "checked_date": "2026-12-16",
-  "data_date": "2026-12-16",
+  "checked_at": "2026-12-17T15:13:51+02:00",
+  "checked_date": "2026-12-17",
+  "data_date": "2026-12-17",
   "items": [
     {
       "name": "اللحم الابيض",
-      "indicator": "▲",
+      "indicator": "▼",
       "price": 61.0,
       "price_label": "سعر السوق"
     },
@@ -19,15 +19,15 @@
     },
     {
       "name": "معلن شركات الكتاكيت",
-      "indicator": "■",
+      "indicator": "▼",
       "max_price": 20.0,
-      "min_price": 15.0
+      "min_price": 11.0
     },
     {
       "name": "كتكوت أبيض(قطعان)",
       "indicator": "■",
-      "max_price": 10.5,
-      "min_price": 10.0
+      "max_price": 8.5,
+      "min_price": 8.0
     },
     {
       "name": "كتكوت ساسو بيور",
@@ -55,7 +55,7 @@
     },
     {
       "name": "بيض بلدي",
-      "indicator": "▲",
+      "indicator": "■",
       "max_price": 130.0,
       "min_price": 129.0
     },
