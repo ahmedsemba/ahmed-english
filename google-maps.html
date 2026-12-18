@@ -72,7 +72,7 @@
    }catch(e){if(e.name!=='AbortError'){field.box.innerHTML='<div class="maps-suggestion"><span>تعذر تحميل الاقتراحات الآن. يمكنك كتابة العنوان كاملًا.</span></div>';field.box.classList.add('is-open');}}
  }
  fields.forEach(field=>{
-   field.input.addEventListener('input',()=>{clearTimeout(field.timer);field.selected=null;field.timer=setTimeout(()=>suggest(field),350);});
+   field.input.addEventListener('input',()=>{clearTimeout(field.timer);field.selected=null;field.coordinates='';field.timer=setTimeout(()=>suggest(field),350);});
    field.input.addEventListener('focus',()=>{if(field.input.value.trim().length>=3)suggest(field);});
    field.input.addEventListener('keydown',e=>{if(e.key==='Escape')hide(field);if(e.key==='Enter'){e.preventDefault();const first=field.box.querySelector('.maps-suggestion');if(first&&field.box.classList.contains('is-open'))first.click();else if(field===fields[0])destination.focus();else showPlace();}});
  });
