@@ -65,8 +65,8 @@
    if(field.controller)field.controller.abort();field.controller=new AbortController();
    field.box.innerHTML='<div class="maps-suggestion"><span>جارٍ البحث عن الأماكن...</span></div>';field.box.classList.add('is-open');
    try{
-     const params=new URLSearchParams({q,lat:'30.23',lon:'31.47'});
-     const res=await fetch('/api/places?'+params.toString(),{signal:field.controller.signal,headers:{Accept:'application/json'}});
+     const params=new URLSearchParams({q,lat:'30.23',lon:'31.47',limit:'8'});
+     const res=await fetch('https://photon.komoot.io/api/?'+params.toString(),{signal:field.controller.signal,headers:{Accept:'application/json'}});
      if(!res.ok)throw new Error('تعذر تحميل الاقتراحات');
      const data=await res.json();renderSuggestions(field,data.features||[]);
    }catch(e){if(e.name!=='AbortError'){field.box.innerHTML='<div class="maps-suggestion"><span>تعذر تحميل الاقتراحات الآن. يمكنك كتابة العنوان كاملًا.</span></div>';field.box.classList.add('is-open');}}
