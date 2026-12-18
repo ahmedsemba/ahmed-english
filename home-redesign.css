@@ -65,13 +65,3 @@ html.theme-light .home-hero{border-color:#c6d9eb;box-shadow:0 10px 26px rgba(15,
  .home-four-entry-grid .home-entry-admin .home-entry-action{font-size:9px!important}
 }
 
-
-/* اختصار خرائط Google في الصفحة الرئيسية */
-.home-map-shortcut{width:min(100% - 28px,1120px);margin:-10px auto 24px;display:flex;justify-content:flex-start}
-.home-map-shortcut .home-entry-map{width:calc(50% - 7px);min-height:125px;padding:15px 17px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;border:1px solid var(--border-color);border-radius:16px;background:var(--bg-surface);color:var(--text-main);text-decoration:none;box-shadow:var(--shadow-sm)}
-.home-map-shortcut .home-entry-map .home-entry-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:rgba(20,184,166,.13);font-size:21px}
-.home-map-shortcut .home-entry-map strong{font-size:15px;font-weight:900}
-.home-map-shortcut .home-entry-map .home-entry-desc{font-size:11px;color:var(--text-muted)}
-.home-map-shortcut .home-entry-map .home-entry-action{font-size:10px;color:var(--accent-teal-light);font-weight:900}
-.home-map-shortcut .home-entry-map:hover{border-color:var(--accent-teal);background:var(--bg-card-hover)}
-@media(max-width:600px){.home-map-shortcut{width:calc(100% - 22px);margin:-7px auto 20px}.home-map-shortcut .home-entry-map{width:100%;min-height:0;padding:13px 15px}}
