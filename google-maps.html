@@ -37,7 +37,7 @@
 </div>
 <div class="maps-tools"><button class="maps-btn maps-btn-soft" type="button" id="useMyLocation">📍 استخدم موقعي الحالي</button><button class="maps-btn maps-btn-main" type="button" id="searchPlace">🔎 عرض المكان على الخريطة</button><button class="maps-btn maps-btn-route" type="button" id="showRoute">🚀 ابدأ الرحلة واعرض الطريق</button></div>
 <div class="maps-status" id="mapsStatus" aria-live="polite"></div>
-<p class="maps-note">اكتب مكان الانطلاق والوجهة واختر كل مكان من الاقتراحات. عند بدء الرحلة سيظهر مسار الاتجاهات داخل الخريطة، ويمكنك فتح الملاحة الكاملة في تطبيق Google Maps. تحديد الموقع يحتاج السماح للمتصفح بالوصول إلى موقعك.</p>
+<p class="maps-note">اكتب مكان الانطلاق والوجهة واختر من الاقتراحات، أو اكتب العنوان كاملًا إذا لم تظهر اقتراحات. عند بدء الرحلة سيظهر مسار الاتجاهات داخل الخريطة، ويمكنك فتح الملاحة الكاملة في تطبيق Google Maps. تحديد الموقع يحتاج السماح للمتصفح بالوصول إلى موقعك.</p>
 </section>
 <section class="maps-panel maps-map-panel"><div class="maps-map-title">🗺️ معاينة الخريطة</div><iframe class="maps-frame" id="googleMapFrame" title="خريطة Google" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?output=embed&q=Obour%20City%2C%20Egypt"></iframe></section>
 </main>
@@ -65,8 +65,8 @@
    if(field.controller)field.controller.abort();field.controller=new AbortController();
    field.box.innerHTML='<div class="maps-suggestion"><span>جارٍ البحث عن الأماكن...</span></div>';field.box.classList.add('is-open');
    try{
-     const url='https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&lat=30.1&lon=31.3&limit=7&lang=ar';
-     const res=await fetch(url,{signal:field.controller.signal,headers:{Accept:'application/json'}});
+     const params=new URLSearchParams({q,lat:'30.23',lon:'31.47'});
+     const res=await fetch('/api/places?'+params.toString(),{signal:field.controller.signal,headers:{Accept:'application/json'}});
      if(!res.ok)throw new Error('تعذر تحميل الاقتراحات');
      const data=await res.json();renderSuggestions(field,data.features||[]);
    }catch(e){if(e.name!=='AbortError'){field.box.innerHTML='<div class="maps-suggestion"><span>تعذر تحميل الاقتراحات الآن. يمكنك كتابة العنوان كاملًا.</span></div>';field.box.classList.add('is-open');}}
@@ -77,7 +77,7 @@
    field.input.addEventListener('keydown',e=>{if(e.key==='Escape')hide(field);if(e.key==='Enter'){e.preventDefault();const first=field.box.querySelector('.maps-suggestion');if(first&&field.box.classList.contains('is-open'))first.click();else if(field===fields[0])destination.focus();else showPlace();}});
  });
  document.addEventListener('click',e=>fields.forEach(f=>{if(!f.input.parentElement.contains(e.target))hide(f);}));
- function point(field){if(field.selected){const [lon,lat]=field.selected.geometry.coordinates;return lat+','+lon;}if(field.coordinates)return field.coordinates;return '';}
+ function point(field){if(field.selected){const [lon,lat]=field.selected.geometry.coordinates;return lat+','+lon;}if(field.coordinates)return field.coordinates;return field.input.value.trim();}
  function showPlace(){
    const place=point(fields[1]);if(!place){say('اكتب الوجهة أولًا واختر المكان من الاقتراحات.');destination.focus();return false;}
    frame.src='https://www.google.com/maps?output=embed&q='+encodeURIComponent(place);
