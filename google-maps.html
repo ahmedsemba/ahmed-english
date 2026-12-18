@@ -1,113 +1,49 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>خرائط Google | منصة مستر أحمد السيد</title><meta name="theme-color" content="#102a43">
+<html lang="ar" dir="rtl"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ابحث عن مكان | منصة مستر أحمد السيد</title><meta name="theme-color" content="#102a43">
 <link rel="stylesheet" href="app.css"><link rel="stylesheet" href="home-layout.css"><link rel="stylesheet" href="section-directory.css">
 <style>
-.maps-page{width:min(100% - 22px,1050px);margin:20px auto 32px}
-.maps-hero{position:relative;overflow:hidden;padding:25px 20px;margin-bottom:17px;border-radius:22px;background:linear-gradient(130deg,#0d2947,#164b70 70%,#087e83);color:#fff;text-align:center;box-shadow:0 12px 28px #0002}
-.maps-hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff20;border-radius:50%;left:-60px;top:-110px}
-.maps-hero-icon{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 10px;border-radius:18px;background:#ffffff1c;font-size:30px}
-.maps-hero h1{margin:0 0 7px;color:#fff;font-size:25px;font-weight:900}.maps-hero p{margin:0;color:#d8edf4;font-size:13px;line-height:1.9}
-.maps-panel{padding:19px;border:1px solid var(--border-color);border-radius:20px;background:var(--bg-surface);box-shadow:var(--shadow-sm);margin-bottom:15px}
-.maps-panel-title{display:flex;align-items:center;gap:9px;margin:0 0 15px;color:var(--text-main);font-size:17px;font-weight:900}
-.maps-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.maps-field{position:relative;min-width:0}.maps-field label{display:block;margin:0 0 7px;color:var(--text-main);font-size:13px;font-weight:900}
-.maps-input-wrap{position:relative}.maps-input{width:100%;height:49px;padding:10px 42px 10px 12px;border:1px solid var(--border-color);border-radius:13px;background:var(--bg-surface-alt);color:var(--text-main);font:inherit;font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s}
-.maps-input:focus{border-color:#16b8ad;box-shadow:0 0 0 3px #16b8ad22}.maps-field-icon{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:17px;pointer-events:none}
-.maps-suggestions{display:none;position:absolute;z-index:20;top:calc(100% + 5px);right:0;left:0;max-height:260px;overflow:auto;border:1px solid var(--border-color);border-radius:13px;background:var(--bg-surface);box-shadow:0 12px 30px #0003}
-.maps-suggestions.is-open{display:block}.maps-suggestion{display:flex;gap:10px;align-items:flex-start;width:100%;padding:11px 12px;border:0;border-bottom:1px solid var(--border-color);background:transparent;color:var(--text-main);text-align:right;font:inherit;cursor:pointer}.maps-suggestion:last-child{border-bottom:0}.maps-suggestion:hover,.maps-suggestion:focus{background:var(--bg-surface-alt);outline:none}.maps-suggestion-icon{font-size:17px}.maps-suggestion strong{display:block;font-size:13px}.maps-suggestion small{display:block;margin-top:3px;color:var(--text-muted);font-size:11px;line-height:1.5}
-.maps-tools{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.maps-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 16px;border:1px solid transparent;border-radius:12px;font:inherit;font-size:13px;font-weight:900;cursor:pointer;text-decoration:none;transition:transform .15s,filter .15s}.maps-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}.maps-btn-main{background:#14b8a6;color:#073b3b}.maps-btn-soft{background:var(--bg-surface-alt);border-color:var(--border-color);color:var(--text-main)}.maps-btn-route{background:#1d70b7;color:white}
-.maps-status{min-height:22px;margin:10px 2px 0;color:var(--text-muted);font-size:12px;line-height:1.7}.maps-note{margin:9px 0 0;color:var(--text-muted);font-size:11px;line-height:1.8}
-.maps-map-panel{padding:9px;overflow:hidden}.maps-map-title{padding:5px 8px 11px;color:var(--text-main);font-size:14px;font-weight:900}.maps-frame{display:block;width:100%;height:470px;border:0;border-radius:14px;background:var(--bg-surface-alt)}
-@media(max-width:650px){.maps-page{margin:12px auto 22px}.maps-hero{padding:21px 15px;border-radius:17px}.maps-hero h1{font-size:21px}.maps-panel{padding:14px;border-radius:16px}.maps-fields{grid-template-columns:1fr;gap:12px}.maps-tools .maps-btn{flex:1 1 100%}.maps-frame{height:390px}}
-</style>
-<script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light')})();</script>
-</head>
-<body>
-<div class="site-top-bar"><a href="index.html" class="top-back-btn">← العودة للرئيسية</a><span class="top-page-badge">خرائط Google</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
-<main class="maps-page">
-<section class="maps-hero"><div class="maps-hero-icon">📍</div><h1>خطّط رحلتك بسهولة</h1><p>اكتب مكان الانطلاق والوجهة، واختر من الاقتراحات للوصول إلى المكان الصحيح.<br>يمكنك أيضًا استخدام موقعك الحالي كنقطة بداية.</p></section>
-<section class="maps-panel" aria-label="البحث عن الأماكن والاتجاهات">
-<h2 class="maps-panel-title">🧭 حدد رحلتك</h2>
-<div class="maps-fields">
-<div class="maps-field"><label for="mapsOrigin">مكان الانطلاق</label><div class="maps-input-wrap"><span class="maps-field-icon">🟢</span><input class="maps-input" id="mapsOrigin" type="text" autocomplete="off" placeholder="اكتب مكان البداية أو اختر موقعك"><div class="maps-suggestions" id="originSuggestions" role="listbox"></div></div></div>
-<div class="maps-field"><label for="mapsDestination">الوجهة التي تريد الذهاب إليها</label><div class="maps-input-wrap"><span class="maps-field-icon">🔴</span><input class="maps-input" id="mapsDestination" type="text" autocomplete="off" placeholder="ابحث عن اسم المكان أو العنوان"><div class="maps-suggestions" id="destinationSuggestions" role="listbox"></div></div></div>
-</div>
-<div class="maps-tools"><button class="maps-btn maps-btn-soft" type="button" id="useMyLocation">📍 استخدم موقعي الحالي</button><button class="maps-btn maps-btn-main" type="button" id="searchPlace">🔎 عرض المكان على الخريطة</button><button class="maps-btn maps-btn-route" type="button" id="showRoute">🚀 ابدأ الرحلة واعرض الطريق</button></div>
-<div class="maps-status" id="mapsStatus" aria-live="polite"></div>
-<p class="maps-note">اكتب مكان الانطلاق والوجهة واختر من الاقتراحات، أو اكتب العنوان كاملًا إذا لم تظهر اقتراحات. عند بدء الرحلة سيظهر مسار الاتجاهات داخل الخريطة، ويمكنك فتح الملاحة الكاملة في تطبيق Google Maps. تحديد الموقع يحتاج السماح للمتصفح بالوصول إلى موقعك.</p>
-</section>
-<section class="maps-panel maps-map-panel"><div class="maps-map-title">🗺️ معاينة الخريطة</div><iframe class="maps-frame" id="googleMapFrame" title="خريطة Google" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?output=embed&q=Obour%20City%2C%20Egypt"></iframe></section>
-</main>
-<footer style="text-align:center;padding:18px;color:var(--text-muted);font-size:12px">خرائط Google · منصة مستر أحمد السيد | English & More</footer>
-<script type="module" src="platform.js"></script>
+.place-page{width:min(100% - 22px,980px);margin:18px auto 30px}.place-hero{padding:24px 18px;margin-bottom:16px;border-radius:21px;background:linear-gradient(130deg,#102a43,#174c70 72%,#07877f);color:#fff;text-align:center}.place-hero-icon{font-size:36px}.place-hero h1{margin:8px 0;color:#fff;font-size:25px}.place-hero p{margin:0;color:#e0f2f4;font-size:13px;line-height:1.9}.place-panel{padding:17px;border:1px solid var(--border-color);border-radius:19px;background:var(--bg-surface);box-shadow:var(--shadow-sm)}.place-label{display:block;margin-bottom:9px;font-weight:900;color:var(--text-main)}.place-search-row{display:flex;gap:9px}.place-search-input{flex:1;min-width:0;height:54px;padding:10px 15px;border:1px solid var(--border-color);border-radius:14px;background:var(--bg-surface-alt);color:var(--text-main);font:inherit;font-size:15px;outline:none}.place-search-input:focus{border-color:#14b8a6;box-shadow:0 0 0 3px #14b8a622}.place-search-btn,.place-open-btn{min-height:48px;padding:10px 16px;border:0;border-radius:13px;font:inherit;font-weight:900;cursor:pointer}.place-search-btn{background:#14b8a6;color:#073b3b}.place-status{min-height:24px;margin:10px 2px 0;color:var(--text-muted);font-size:12px;line-height:1.8}.place-result{display:none;margin-top:12px;padding:13px;border:1px solid var(--border-color);border-radius:13px;background:var(--bg-surface-alt)}.place-result strong{display:block;color:var(--text-main);font-size:15px}.place-result span{display:block;margin-top:4px;color:var(--text-muted);font-size:12px}.place-map-title{margin:17px 3px 9px;font-weight:900;color:var(--text-main)}.place-map{display:block;width:100%;height:460px;border:0;border-radius:15px;background:var(--bg-surface-alt)}.place-open-btn{display:inline-flex;align-items:center;justify-content:center;margin-top:12px;background:#246eb3;color:#fff;text-decoration:none}.place-note{margin:12px 2px 0;color:var(--text-muted);font-size:11px;line-height:1.8}@media(max-width:600px){.place-page{margin:12px auto 22px}.place-hero{padding:21px 14px}.place-hero h1{font-size:21px}.place-panel{padding:13px}.place-search-row{flex-direction:column}.place-search-btn{width:100%}.place-map{height:390px}}
+</style><script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light')})();</script></head>
+<body><div class="site-top-bar"><a href="index.html" class="top-back-btn">← العودة للرئيسية</a><span class="top-page-badge">ابحث عن مكان</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
+<main class="place-page"><section class="place-hero"><div class="place-hero-icon">📍</div><h1>ابحث عن أي مكان بسهولة</h1><p>اكتب اسم المكان أو العنوان بالعربية، واختر المكان الصحيح من اقتراحات Google Maps.</p></section>
+<section class="place-panel" aria-label="البحث عن مكان"><label class="place-label" for="placeSearch">اسم المكان أو العنوان</label>
+<div class="place-search-row"><input id="placeSearch" class="place-search-input" type="search" placeholder="مثلاً: مستشفى عين شمس التخصصي" autocomplete="off"><button id="placeSearchButton" class="place-search-btn" type="button">🔎 ابحث</button></div>
+<div class="place-status" id="placeStatus" role="status" aria-live="polite">اكتب اسم المكان، ثم اختره من اقتراحات البحث.</div>
+<div class="place-result" id="placeResult"><strong id="placeName"></strong><span id="placeAddress"></span></div>
+<div class="place-map-title">🗺️ موقع المكان على الخريطة</div>
+<iframe id="placeMap" class="place-map" title="خريطة Google" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?output=embed&q=Obour%20City%2C%20Egypt"></iframe>
+<a id="openGoogleMaps" class="place-open-btn" href="https://www.google.com/maps" target="_blank" rel="noopener">افتح المكان في Google Maps ↗</a>
+<p class="place-note">يمكنك البحث وفتح المكان مباشرة على Google Maps. اقتراحات Google التلقائية تحتاج مفتاح Google Places API مفعّلًا ومقيّدًا بنطاق المنصة.</p></section></main>
+<footer style="text-align:center;padding:18px;color:var(--text-muted);font-size:12px">منصة مستر أحمد السيد | English & More</footer>
+<script src="google-maps-config.js"></script><script type="module" src="platform.js"></script>
 <script>
 (function(){
- const origin=document.getElementById('mapsOrigin'),destination=document.getElementById('mapsDestination'),frame=document.getElementById('googleMapFrame'),status=document.getElementById('mapsStatus');
- const fields=[{input:origin,box:document.getElementById('originSuggestions'),selected:null,timer:null,controller:null},{input:destination,box:document.getElementById('destinationSuggestions'),selected:null,timer:null,controller:null}];
- let currentCoordinates='';
- const say=m=>status.textContent=m;
- const hide=field=>{field.box.classList.remove('is-open');field.box.innerHTML='';};
- const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- function labelOf(p){const a=p.properties||{},parts=[a.name,a.street,a.housenumber,a.district,a.city||a.locality,a.state,a.country].filter(Boolean);return [...new Set(parts)].join('، ')||'مكان على الخريطة';}
- function choose(field,place){field.selected=place;field.input.value=labelOf(place);hide(field);say('تم اختيار '+field.input.value);}
- function renderSuggestions(field,features){
-   field.box.innerHTML='';
-   if(!features.length){field.box.innerHTML='<div class="maps-suggestion"><span>لا توجد اقتراحات مطابقة.</span></div>';field.box.classList.add('is-open');return;}
-   features.slice(0,7).forEach(place=>{const b=document.createElement('button');b.type='button';b.className='maps-suggestion';b.innerHTML='<span class="maps-suggestion-icon">📍</span><span><strong>'+esc(place.properties.name||labelOf(place))+'</strong><small>'+esc(labelOf(place))+'</small></span>';b.addEventListener('click',()=>choose(field,place));field.box.appendChild(b);});
-   field.box.classList.add('is-open');
+ const input=document.getElementById('placeSearch'),status=document.getElementById('placeStatus'),frame=document.getElementById('placeMap'),open=document.getElementById('openGoogleMaps'),result=document.getElementById('placeResult'),nameEl=document.getElementById('placeName'),addressEl=document.getElementById('placeAddress');
+ function showPlace(place){
+  const name=place.name||input.value.trim(),address=place.formatted_address||place.vicinity||'';
+  nameEl.textContent=name;addressEl.textContent=address;result.style.display='block';
+  const loc=place.geometry&&place.geometry.location,query=loc?loc.lat()+','+loc.lng():(address||name);
+  frame.src='https://www.google.com/maps?output=embed&q='+encodeURIComponent(query);
+  open.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address||name)+(place.place_id?'&query_place_id='+encodeURIComponent(place.place_id):'');
+  status.textContent='تم تحديد المكان وعرضه على الخريطة.';
  }
- async function suggest(field){
-   const q=field.input.value.trim();field.selected=null;
-   if(q.length<3){hide(field);return;}
-   if(field.controller)field.controller.abort();field.controller=new AbortController();
-   field.box.innerHTML='<div class="maps-suggestion"><span>جارٍ البحث عن الأماكن...</span></div>';field.box.classList.add('is-open');
-   try{
-     const params=new URLSearchParams({q,lat:'30.23',lon:'31.47',limit:'8'});
-     const res=await fetch('https://photon.komoot.io/api/?'+params.toString(),{signal:field.controller.signal,headers:{Accept:'application/json'}});
-     if(!res.ok)throw new Error('تعذر تحميل الاقتراحات');
-     const data=await res.json();renderSuggestions(field,data.features||[]);
-   }catch(e){if(e.name!=='AbortError'){field.box.innerHTML='<div class="maps-suggestion"><span>تعذر تحميل الاقتراحات الآن. يمكنك كتابة العنوان كاملًا.</span></div>';field.box.classList.add('is-open');}}
+ function searchTyped(){
+  const q=input.value.trim();if(!q){status.textContent='اكتب اسم المكان أولاً.';input.focus();return;}
+  result.style.display='none';frame.src='https://www.google.com/maps?output=embed&q='+encodeURIComponent(q);open.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+  status.textContent='تم عرض بحث المكان على الخريطة. يمكنك فتح Google Maps لرؤية النتائج واختيار المكان الدقيق.';
  }
- fields.forEach(field=>{
-   field.input.addEventListener('input',()=>{clearTimeout(field.timer);field.selected=null;field.coordinates='';field.timer=setTimeout(()=>suggest(field),350);});
-   field.input.addEventListener('focus',()=>{if(field.input.value.trim().length>=3)suggest(field);});
-   field.input.addEventListener('keydown',e=>{if(e.key==='Escape')hide(field);if(e.key==='Enter'){e.preventDefault();const first=field.box.querySelector('.maps-suggestion');if(first&&field.box.classList.contains('is-open'))first.click();else if(field===fields[0])destination.focus();else showPlace();}});
- });
- document.addEventListener('click',e=>fields.forEach(f=>{if(!f.input.parentElement.contains(e.target))hide(f);}));
- function point(field){if(field.selected){const [lon,lat]=field.selected.geometry.coordinates;return lat+','+lon;}if(field.coordinates)return field.coordinates;return field.input.value.trim();}
- function showPlace(){
-   const place=point(fields[1]);if(!place){say('اكتب الوجهة أولًا واختر المكان من الاقتراحات.');destination.focus();return false;}
-   frame.src='https://www.google.com/maps?output=embed&q='+encodeURIComponent(place);
-   say('تم عرض الوجهة على الخريطة.');return true;
+ document.getElementById('placeSearchButton').addEventListener('click',searchTyped);
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchTyped();}});
+ const key=window.GOOGLE_MAPS_API_KEY||'';
+ if(!key){status.textContent='البحث على الخريطة جاهز. لتفعيل الاقتراحات الفورية من Google نحتاج مفتاح Google Maps API.';return;}
+ function initGooglePlaces(){
+  if(!window.google?.maps?.places?.Autocomplete){status.textContent='تعذر تحميل اقتراحات Google. تأكد من تفعيل Maps JavaScript API وPlaces API.';return;}
+  const autocomplete=new google.maps.places.Autocomplete(input,{componentRestrictions:{country:'eg'},fields:['place_id','name','formatted_address','geometry'],types:['establishment','geocode']});
+  autocomplete.addListener('place_changed',()=>{const p=autocomplete.getPlace();if(p.geometry)showPlace(p);});
+  status.textContent='ابدأ الكتابة واختر المكان من اقتراحات Google Maps.';
  }
- document.getElementById('searchPlace').addEventListener('click',showPlace);
- document.getElementById('useMyLocation').addEventListener('click',()=>{
-   if(!navigator.geolocation){say('تحديد الموقع غير مدعوم في هذا المتصفح.');return;}
-   say('جارٍ تحديد موقعك الحالي...');
-   navigator.geolocation.getCurrentPosition(pos=>{
-     currentCoordinates=pos.coords.latitude+','+pos.coords.longitude;origin.value='موقعي الحالي';fields[0].selected=null;fields[0].coordinates=currentCoordinates;
-     frame.src='https://www.google.com/maps?output=embed&q='+encodeURIComponent(currentCoordinates);
-     say('تم تحديد موقعك الحالي كنقطة انطلاق. اكتب وجهتك ثم اعرض الطريق.');
-   },err=>say(err.code===1?'لم تسمح بالوصول إلى موقعك. يمكنك كتابة مكان الانطلاق يدويًا.':'تعذر تحديد موقعك الآن. حاول مرة أخرى أو اكتب مكانك يدويًا.'),{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
- });
- document.getElementById('showRoute').addEventListener('click',()=>{
-   const start=point(fields[0])||currentCoordinates;
-   const end=point(fields[1]);
-   if(!start){say('حدد مكان الانطلاق أولًا، أو اضغط «استخدم موقعي الحالي»، ثم اختره من الاقتراحات.');origin.focus();return;}
-   if(!end){say('حدد الوجهة أولًا واخترها من قائمة الاقتراحات.');destination.focus();return;}
-   const params=new URLSearchParams({output:'embed',saddr:start,daddr:end,dirflg:'d'});
-   frame.src='https://www.google.com/maps?'+params.toString();
-   say('جارٍ عرض الطريق بين نقطة الانطلاق والوجهة داخل الخريطة. لبدء الملاحة التفصيلية اضغط فتح Google Maps.');
-   let open=document.getElementById('openGoogleNavigation');
-   if(!open){
-     open=document.createElement('a');open.id='openGoogleNavigation';open.className='maps-btn maps-btn-soft';open.target='_blank';open.rel='noopener';open.textContent='🗺️ فتح الملاحة في Google Maps';
-     document.querySelector('.maps-tools').appendChild(open);
-   }
-   open.href='https://www.google.com/maps/dir/?'+new URLSearchParams({api:'1',origin:start,destination:end,travelmode:'driving'}).toString();
- });
+ const s=document.createElement('script');s.src='https://maps.googleapis.com/maps/api/js?key='+encodeURIComponent(key)+'&libraries=places&language=ar&region=EG&callback=initGooglePlaces';s.async=true;s.defer=true;window.initGooglePlaces=initGooglePlaces;s.onerror=()=>status.textContent='تعذر تحميل اقتراحات Google Maps.';document.head.appendChild(s);
 })();
-</script>
-</body></html>
+</script></body></html>
