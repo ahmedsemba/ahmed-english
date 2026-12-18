@@ -1,25 +1,25 @@
 {
   "source_name": "المرشد للدواجن",
   "source_url": "https://www.elmorshdledwagn.com/prices/l2",
-  "checked_at": "2026-12-17T15:13:51+02:00",
-  "checked_date": "2026-12-17",
-  "data_date": "2026-12-17",
+  "checked_at": "2026-12-18T14:53:01+02:00",
+  "checked_date": "2026-12-18",
+  "data_date": "2026-12-18",
   "items": [
     {
       "name": "اللحم الابيض",
-      "indicator": "▼",
+      "indicator": "▲",
       "price": 61.0,
       "price_label": "سعر السوق"
     },
     {
       "name": "اللحم الساسو",
-      "indicator": "■",
-      "max_price": 91.0,
-      "min_price": 90.0
+      "indicator": "▼",
+      "max_price": 89.0,
+      "min_price": 88.0
     },
     {
       "name": "معلن شركات الكتاكيت",
-      "indicator": "▼",
+      "indicator": "■",
       "max_price": 20.0,
       "min_price": 11.0
     },
