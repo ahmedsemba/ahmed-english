@@ -1,97 +1,104 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>خرائط Google | منصة مستر أحمد السيد</title>
-<meta name="theme-color" content="#102a43">
-<link rel="stylesheet" href="app.css">
-<link rel="stylesheet" href="home-layout.css">
-<link rel="stylesheet" href="section-directory.css">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خرائط Google | منصة مستر أحمد السيد</title><meta name="theme-color" content="#102a43">
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="home-layout.css"><link rel="stylesheet" href="section-directory.css">
 <style>
-.maps-page{width:min(100% - 22px,1000px);margin:18px auto 30px}
-.maps-intro,.maps-search-card,.maps-frame-card{background:var(--bg-surface);border:1px solid var(--border-color);border-radius:18px;box-shadow:var(--shadow-sm);padding:17px;margin-bottom:14px}
-.maps-intro{text-align:center}.maps-intro .pin{font-size:35px}.maps-intro h1{margin:5px 0;color:var(--text-main);font-size:23px}.maps-intro p{margin:0;color:var(--text-muted);font-size:13px}
-.maps-search-card label{display:block;margin:0 0 6px;font-weight:800;font-size:13px}
-.maps-search-card input{width:100%;min-height:46px;margin-bottom:12px;padding:10px 12px;border:1px solid var(--border-color);border-radius:11px;background:var(--bg-surface-alt);color:var(--text-main);font:inherit}
-.maps-actions{display:flex;flex-wrap:wrap;gap:9px}
-.maps-btn{border:0;border-radius:11px;padding:11px 15px;font:inherit;font-size:13px;font-weight:900;cursor:pointer;text-decoration:none;text-align:center}
-.maps-btn-primary{background:var(--accent-teal);color:#042f2e}.maps-btn-secondary{background:var(--bg-surface-alt);color:var(--text-main);border:1px solid var(--border-color)}
-.maps-hint{font-size:11px;color:var(--text-muted);margin:10px 0 0;line-height:1.8}
-.maps-frame-card{padding:8px;overflow:hidden}.maps-frame-head{padding:5px 8px 10px;font-size:13px;font-weight:900;color:var(--text-main)}
-.maps-frame{display:block;width:100%;height:430px;border:0;border-radius:12px;background:var(--bg-surface-alt)}
-.maps-status{font-size:12px;color:var(--accent-teal-light);margin:8px 2px 0;min-height:22px}
-@media(max-width:600px){.maps-page{margin:12px auto 22px}.maps-intro,.maps-search-card{padding:14px;border-radius:15px}.maps-intro h1{font-size:20px}.maps-frame{height:360px}.maps-actions .maps-btn{flex:1 1 100%}}
+.maps-page{width:min(100% - 22px,1050px);margin:20px auto 32px}
+.maps-hero{position:relative;overflow:hidden;padding:25px 20px;margin-bottom:17px;border-radius:22px;background:linear-gradient(130deg,#0d2947,#164b70 70%,#087e83);color:#fff;text-align:center;box-shadow:0 12px 28px #0002}
+.maps-hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff20;border-radius:50%;left:-60px;top:-110px}
+.maps-hero-icon{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 10px;border-radius:18px;background:#ffffff1c;font-size:30px}
+.maps-hero h1{margin:0 0 7px;color:#fff;font-size:25px;font-weight:900}.maps-hero p{margin:0;color:#d8edf4;font-size:13px;line-height:1.9}
+.maps-panel{padding:19px;border:1px solid var(--border-color);border-radius:20px;background:var(--bg-surface);box-shadow:var(--shadow-sm);margin-bottom:15px}
+.maps-panel-title{display:flex;align-items:center;gap:9px;margin:0 0 15px;color:var(--text-main);font-size:17px;font-weight:900}
+.maps-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.maps-field{position:relative;min-width:0}.maps-field label{display:block;margin:0 0 7px;color:var(--text-main);font-size:13px;font-weight:900}
+.maps-input-wrap{position:relative}.maps-input{width:100%;height:49px;padding:10px 42px 10px 12px;border:1px solid var(--border-color);border-radius:13px;background:var(--bg-surface-alt);color:var(--text-main);font:inherit;font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s}
+.maps-input:focus{border-color:#16b8ad;box-shadow:0 0 0 3px #16b8ad22}.maps-field-icon{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:17px;pointer-events:none}
+.maps-suggestions{display:none;position:absolute;z-index:20;top:calc(100% + 5px);right:0;left:0;max-height:260px;overflow:auto;border:1px solid var(--border-color);border-radius:13px;background:var(--bg-surface);box-shadow:0 12px 30px #0003}
+.maps-suggestions.is-open{display:block}.maps-suggestion{display:flex;gap:10px;align-items:flex-start;width:100%;padding:11px 12px;border:0;border-bottom:1px solid var(--border-color);background:transparent;color:var(--text-main);text-align:right;font:inherit;cursor:pointer}.maps-suggestion:last-child{border-bottom:0}.maps-suggestion:hover,.maps-suggestion:focus{background:var(--bg-surface-alt);outline:none}.maps-suggestion-icon{font-size:17px}.maps-suggestion strong{display:block;font-size:13px}.maps-suggestion small{display:block;margin-top:3px;color:var(--text-muted);font-size:11px;line-height:1.5}
+.maps-tools{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}.maps-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 16px;border:1px solid transparent;border-radius:12px;font:inherit;font-size:13px;font-weight:900;cursor:pointer;text-decoration:none;transition:transform .15s,filter .15s}.maps-btn:hover{filter:brightness(1.05);transform:translateY(-1px)}.maps-btn-main{background:#14b8a6;color:#073b3b}.maps-btn-soft{background:var(--bg-surface-alt);border-color:var(--border-color);color:var(--text-main)}.maps-btn-route{background:#1d70b7;color:white}
+.maps-status{min-height:22px;margin:10px 2px 0;color:var(--text-muted);font-size:12px;line-height:1.7}.maps-note{margin:9px 0 0;color:var(--text-muted);font-size:11px;line-height:1.8}
+.maps-map-panel{padding:9px;overflow:hidden}.maps-map-title{padding:5px 8px 11px;color:var(--text-main);font-size:14px;font-weight:900}.maps-frame{display:block;width:100%;height:470px;border:0;border-radius:14px;background:var(--bg-surface-alt)}
+@media(max-width:650px){.maps-page{margin:12px auto 22px}.maps-hero{padding:21px 15px;border-radius:17px}.maps-hero h1{font-size:21px}.maps-panel{padding:14px;border-radius:16px}.maps-fields{grid-template-columns:1fr;gap:12px}.maps-tools .maps-btn{flex:1 1 100%}.maps-frame{height:390px}}
 </style>
 <script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light')})();</script>
 </head>
 <body>
-<div class="site-top-bar">
-<a href="index.html" class="top-back-btn">← العودة للرئيسية</a>
-<span class="top-page-badge">خرائط Google</span>
-<div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div>
-</div>
+<div class="site-top-bar"><a href="index.html" class="top-back-btn">← العودة للرئيسية</a><span class="top-page-badge">خرائط Google</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
 <main class="maps-page">
-<section class="maps-intro"><div class="pin">📍</div><h1>إلى أين تريد الذهاب؟</h1><p>ابحث عن المكان الذي تريد الوصول إليه، وحدد نقطة البداية أو استخدم موقعك الحالي.</p></section>
-<section class="maps-search-card" aria-label="البحث عن وجهة">
-<label for="mapsOrigin">مكان الانطلاق (اختياري)</label>
-<input id="mapsOrigin" type="text" placeholder="اكتب مكانك أو اضغط على موقعي الحالي">
-<label for="mapsDestination">المكان الذي تريد الذهاب إليه</label>
-<input id="mapsDestination" type="search" placeholder="مثال: مطار القاهرة أو مول مصر" required>
-<div class="maps-actions">
-<button class="maps-btn maps-btn-secondary" type="button" id="useMyLocation">📍 استخدم موقعي الحالي</button>
-<button class="maps-btn maps-btn-primary" type="button" id="searchPlace">🔎 ابحث عن المكان</button>
-<button class="maps-btn maps-btn-primary" type="button" id="showRoute">🚗 اعرض أفضل طريق</button>
+<section class="maps-hero"><div class="maps-hero-icon">📍</div><h1>خطّط رحلتك بسهولة</h1><p>اكتب مكان الانطلاق والوجهة، واختر من الاقتراحات للوصول إلى المكان الصحيح.<br>يمكنك أيضًا استخدام موقعك الحالي كنقطة بداية.</p></section>
+<section class="maps-panel" aria-label="البحث عن الأماكن والاتجاهات">
+<h2 class="maps-panel-title">🧭 حدد رحلتك</h2>
+<div class="maps-fields">
+<div class="maps-field"><label for="mapsOrigin">مكان الانطلاق</label><div class="maps-input-wrap"><span class="maps-field-icon">🟢</span><input class="maps-input" id="mapsOrigin" type="text" autocomplete="off" placeholder="اكتب مكان البداية أو اختر موقعك"><div class="maps-suggestions" id="originSuggestions" role="listbox"></div></div></div>
+<div class="maps-field"><label for="mapsDestination">الوجهة التي تريد الذهاب إليها</label><div class="maps-input-wrap"><span class="maps-field-icon">🔴</span><input class="maps-input" id="mapsDestination" type="text" autocomplete="off" placeholder="ابحث عن اسم المكان أو العنوان"><div class="maps-suggestions" id="destinationSuggestions" role="listbox"></div></div></div>
 </div>
-<p class="maps-hint">عند عرض الطريق، ستفتح خرائط Google لتحديد المسارات والوقت المتوقع وحالة المرور المباشرة حسب البيانات المتاحة. قد يطلب المتصفح إذن الوصول إلى موقعك.</p>
+<div class="maps-tools"><button class="maps-btn maps-btn-soft" type="button" id="useMyLocation">📍 استخدم موقعي الحالي</button><button class="maps-btn maps-btn-main" type="button" id="searchPlace">🔎 عرض المكان على الخريطة</button><button class="maps-btn maps-btn-route" type="button" id="showRoute">🚗 اعرض الطريق على Google Maps</button></div>
 <div class="maps-status" id="mapsStatus" aria-live="polite"></div>
+<p class="maps-note">ستظهر اقتراحات الأماكن أثناء الكتابة. بيانات الاقتراحات من OpenStreetMap عبر Photon، أما الملاحة واختيار المسار والوقت المتوقع وحالة المرور فتتم على خرائط Google. تحديد الموقع يحتاج السماح للمتصفح بالوصول إلى موقعك.</p>
 </section>
-<section class="maps-frame-card">
-<div class="maps-frame-head">الخريطة</div>
-<iframe class="maps-frame" id="googleMapFrame" title="خريطة Google" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?output=embed&q=Obour%20City%2C%20Egypt"></iframe>
-</section>
+<section class="maps-panel maps-map-panel"><div class="maps-map-title">🗺️ معاينة الخريطة</div><iframe class="maps-frame" id="googleMapFrame" title="خريطة Google" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?output=embed&q=Obour%20City%2C%20Egypt"></iframe></section>
 </main>
 <footer style="text-align:center;padding:18px;color:var(--text-muted);font-size:12px">خرائط Google · منصة مستر أحمد السيد | English & More</footer>
 <script type="module" src="platform.js"></script>
 <script>
 (function(){
- const origin=document.getElementById('mapsOrigin');
- const destination=document.getElementById('mapsDestination');
- const frame=document.getElementById('googleMapFrame');
- const status=document.getElementById('mapsStatus');
+ const origin=document.getElementById('mapsOrigin'),destination=document.getElementById('mapsDestination'),frame=document.getElementById('googleMapFrame'),status=document.getElementById('mapsStatus');
+ const fields=[{input:origin,box:document.getElementById('originSuggestions'),selected:null,timer:null,controller:null},{input:destination,box:document.getElementById('destinationSuggestions'),selected:null,timer:null,controller:null}];
  let currentCoordinates='';
- function say(message){status.textContent=message;}
- function findPlace(){
-   const place=destination.value.trim();
-   if(!place){say('اكتب اسم المكان الذي تريد البحث عنه أولاً.');destination.focus();return false;}
-   frame.src='https://www.google.com/maps?output=embed&q='+encodeURIComponent(place);
-   say('تم عرض المكان على الخريطة. يمكنك الآن طلب الطريق إليه.');
-   return true;
+ const say=m=>status.textContent=m;
+ const hide=field=>{field.box.classList.remove('is-open');field.box.innerHTML='';};
+ const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function labelOf(p){const a=p.properties||{},parts=[a.name,a.street,a.housenumber,a.district,a.city||a.locality,a.state,a.country].filter(Boolean);return [...new Set(parts)].join('، ')||'مكان على الخريطة';}
+ function choose(field,place){field.selected=place;field.input.value=labelOf(place);hide(field);say('تم اختيار '+field.input.value);}
+ function renderSuggestions(field,features){
+   field.box.innerHTML='';
+   if(!features.length){field.box.innerHTML='<div class="maps-suggestion"><span>لا توجد اقتراحات مطابقة.</span></div>';field.box.classList.add('is-open');return;}
+   features.slice(0,7).forEach(place=>{const b=document.createElement('button');b.type='button';b.className='maps-suggestion';b.innerHTML='<span class="maps-suggestion-icon">📍</span><span><strong>'+esc(place.properties.name||labelOf(place))+'</strong><small>'+esc(labelOf(place))+'</small></span>';b.addEventListener('click',()=>choose(field,place));field.box.appendChild(b);});
+   field.box.classList.add('is-open');
  }
- document.getElementById('searchPlace').addEventListener('click',findPlace);
- document.getElementById('useMyLocation').addEventListener('click',function(){
+ async function suggest(field){
+   const q=field.input.value.trim();field.selected=null;
+   if(q.length<3){hide(field);return;}
+   if(field.controller)field.controller.abort();field.controller=new AbortController();
+   field.box.innerHTML='<div class="maps-suggestion"><span>جارٍ البحث عن الأماكن...</span></div>';field.box.classList.add('is-open');
+   try{
+     const url='https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&lat=30.1&lon=31.3&limit=7&lang=ar';
+     const res=await fetch(url,{signal:field.controller.signal,headers:{Accept:'application/json'}});
+     if(!res.ok)throw new Error('تعذر تحميل الاقتراحات');
+     const data=await res.json();renderSuggestions(field,data.features||[]);
+   }catch(e){if(e.name!=='AbortError'){field.box.innerHTML='<div class="maps-suggestion"><span>تعذر تحميل الاقتراحات الآن. يمكنك كتابة العنوان كاملًا.</span></div>';field.box.classList.add('is-open');}}
+ }
+ fields.forEach(field=>{
+   field.input.addEventListener('input',()=>{clearTimeout(field.timer);field.selected=null;field.timer=setTimeout(()=>suggest(field),350);});
+   field.input.addEventListener('focus',()=>{if(field.input.value.trim().length>=3)suggest(field);});
+   field.input.addEventListener('keydown',e=>{if(e.key==='Escape')hide(field);if(e.key==='Enter'){e.preventDefault();const first=field.box.querySelector('.maps-suggestion');if(first&&field.box.classList.contains('is-open'))first.click();else if(field===fields[0])destination.focus();else showPlace();}});
+ });
+ document.addEventListener('click',e=>fields.forEach(f=>{if(!f.input.parentElement.contains(e.target))hide(f);}));
+ function point(field){if(field.selected){const [lon,lat]=field.selected.geometry.coordinates;return lat+','+lon;}return field.input.value.trim();}
+ function showPlace(){
+   const place=point(fields[1]);if(!place){say('اكتب الوجهة أولًا واختر المكان من الاقتراحات.');destination.focus();return false;}
+   frame.src='https://www.google.com/maps?output=embed&q='+encodeURIComponent(place);
+   say('تم عرض الوجهة على الخريطة.');return true;
+ }
+ document.getElementById('searchPlace').addEventListener('click',showPlace);
+ document.getElementById('useMyLocation').addEventListener('click',()=>{
    if(!navigator.geolocation){say('تحديد الموقع غير مدعوم في هذا المتصفح.');return;}
    say('جارٍ تحديد موقعك الحالي...');
-   navigator.geolocation.getCurrentPosition(function(position){
-     currentCoordinates=position.coords.latitude+','+position.coords.longitude;
-     origin.value=currentCoordinates;
+   navigator.geolocation.getCurrentPosition(pos=>{
+     currentCoordinates=pos.coords.latitude+','+pos.coords.longitude;origin.value='موقعي الحالي';fields[0].selected=null;fields[0].coordinates=currentCoordinates;
      frame.src='https://www.google.com/maps?output=embed&q='+encodeURIComponent(currentCoordinates);
-     say('تم تحديد موقعك الحالي. اكتب الوجهة ثم اضغط «اعرض أفضل طريق».');
-   },function(error){
-     const messages={1:'لم تسمح بالوصول إلى الموقع. يمكنك كتابة مكان الانطلاق يدويًا.',2:'تعذر تحديد موقعك الآن. حاول مرة أخرى أو اكتب مكانك يدويًا.',3:'انتهت مهلة تحديد الموقع. حاول مرة أخرى.'};
-     say(messages[error.code]||'تعذر تحديد الموقع. اكتب مكان الانطلاق يدويًا.');
-   },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+     say('تم تحديد موقعك الحالي كنقطة انطلاق. اكتب وجهتك ثم اعرض الطريق.');
+   },err=>say(err.code===1?'لم تسمح بالوصول إلى موقعك. يمكنك كتابة مكان الانطلاق يدويًا.':'تعذر تحديد موقعك الآن. حاول مرة أخرى أو اكتب مكانك يدويًا.'),{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
  });
- document.getElementById('showRoute').addEventListener('click',function(){
-   if(!findPlace())return;
-   const params=new URLSearchParams({api:'1',destination:destination.value.trim(),travelmode:'driving'});
-   const start=origin.value.trim()||currentCoordinates;
-   if(start)params.set('origin',start);
+ document.getElementById('showRoute').addEventListener('click',()=>{
+   const end=point(fields[1]);if(!end){say('اكتب الوجهة أولًا واخترها من الاقتراحات.');destination.focus();return;}
+   const start=fields[0].coordinates||point(fields[0])||currentCoordinates;
+   const params=new URLSearchParams({api:'1',destination:end,travelmode:'driving'});if(start)params.set('origin',start);
    window.location.href='https://www.google.com/maps/dir/?'+params.toString();
  });
- destination.addEventListener('keydown',event=>{if(event.key==='Enter')findPlace();});
- origin.addEventListener('keydown',event=>{if(event.key==='Enter')destination.focus();});
 })();
 </script>
-</body>
-</html>
+</body></html>
