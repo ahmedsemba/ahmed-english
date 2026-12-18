@@ -26,7 +26,6 @@ export async function onRequest(context) {
   upstreamUrl.searchParams.set("lat", String(lat));
   upstreamUrl.searchParams.set("lon", String(lon));
   upstreamUrl.searchParams.set("limit", "8");
-  upstreamUrl.searchParams.set("lang", "ar");
 
   try {
     const upstream = await fetch(upstreamUrl.toString(), {
