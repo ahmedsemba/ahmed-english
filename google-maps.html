@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خرائط Google | منصة مستر أحمد السيد</title>
+<meta name="theme-color" content="#102a43">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="home-layout.css">
+<link rel="stylesheet" href="section-directory.css">
+<style>
+.maps-page{width:min(100% - 22px,1000px);margin:18px auto 30px}
+.maps-intro,.maps-search-card,.maps-frame-card{background:var(--bg-surface);border:1px solid var(--border-color);border-radius:18px;box-shadow:var(--shadow-sm);padding:17px;margin-bottom:14px}
+.maps-intro{text-align:center}.maps-intro .pin{font-size:35px}.maps-intro h1{margin:5px 0;color:var(--text-main);font-size:23px}.maps-intro p{margin:0;color:var(--text-muted);font-size:13px}
+.maps-search-card label{display:block;margin:0 0 6px;font-weight:800;font-size:13px}
+.maps-search-card input{width:100%;min-height:46px;margin-bottom:12px;padding:10px 12px;border:1px solid var(--border-color);border-radius:11px;background:var(--bg-surface-alt);color:var(--text-main);font:inherit}
+.maps-actions{display:flex;flex-wrap:wrap;gap:9px}
+.maps-btn{border:0;border-radius:11px;padding:11px 15px;font:inherit;font-size:13px;font-weight:900;cursor:pointer;text-decoration:none;text-align:center}
+.maps-btn-primary{background:var(--accent-teal);color:#042f2e}.maps-btn-secondary{background:var(--bg-surface-alt);color:var(--text-main);border:1px solid var(--border-color)}
+.maps-hint{font-size:11px;color:var(--text-muted);margin:10px 0 0;line-height:1.8}
+.maps-frame-card{padding:8px;overflow:hidden}.maps-frame-head{padding:5px 8px 10px;font-size:13px;font-weight:900;color:var(--text-main)}
+.maps-frame{display:block;width:100%;height:430px;border:0;border-radius:12px;background:var(--bg-surface-alt)}
+.maps-status{font-size:12px;color:var(--accent-teal-light);margin:8px 2px 0;min-height:22px}
+@media(max-width:600px){.maps-page{margin:12px auto 22px}.maps-intro,.maps-search-card{padding:14px;border-radius:15px}.maps-intro h1{font-size:20px}.maps-frame{height:360px}.maps-actions .maps-btn{flex:1 1 100%}}
+</style>
+<script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light')})();</script>
+</head>
+<body>
+<div class="site-top-bar">
+<a href="index.html" class="top-back-btn">← العودة للرئيسية</a>
+<span class="top-page-badge">خرائط Google</span>
+<div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div>
+</div>
+<main class="maps-page">
+<section class="maps-intro"><div class="pin">📍</div><h1>إلى أين تريد الذهاب؟</h1><p>ابحث عن المكان الذي تريد الوصول إليه، وحدد نقطة البداية أو استخدم موقعك الحالي.</p></section>
+<section class="maps-search-card" aria-label="البحث عن وجهة">
+<label for="mapsOrigin">مكان الانطلاق (اختياري)</label>
+<input id="mapsOrigin" type="text" placeholder="اكتب مكانك أو اضغط على موقعي الحالي">
+<label for="mapsDestination">المكان الذي تريد الذهاب إليه</label>
+<input id="mapsDestination" type="search" placeholder="مثال: مطار القاهرة أو مول مصر" required>
+<div class="maps-actions">
+<button class="maps-btn maps-btn-secondary" type="button" id="useMyLocation">📍 استخدم موقعي الحالي</button>
+<button class="maps-btn maps-btn-primary" type="button" id="searchPlace">🔎 ابحث عن المكان</button>
+<button class="maps-btn maps-btn-primary" type="button" id="showRoute">🚗 اعرض أفضل طريق</button>
+</div>
+<p class="maps-hint">عند عرض الطريق، ستفتح خرائط Google لتحديد المسارات والوقت المتوقع وحالة المرور المباشرة حسب البيانات المتاحة. قد يطلب المتصفح إذن الوصول إلى موقعك.</p>
+<div class="maps-status" id="mapsStatus" aria-live="polite"></div>
+</section>
+<section class="maps-frame-card">
+<div class="maps-frame-head">الخريطة</div>
+<iframe class="maps-frame" id="googleMapFrame" title="خريطة Google" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?output=embed&q=Obour%20City%2C%20Egypt"></iframe>
+</section>
+</main>
+<footer style="text-align:center;padding:18px;color:var(--text-muted);font-size:12px">خرائط Google · منصة مستر أحمد السيد | English & More</footer>
+<script type="module" src="platform.js"></script>
+<script>
+(function(){
+ const origin=document.getElementById('mapsOrigin');
+ const destination=document.getElementById('mapsDestination');
+ const frame=document.getElementById('googleMapFrame');
+ const status=document.getElementById('mapsStatus');
+ let currentCoordinates='';
+ function say(message){status.textContent=message;}
+ function findPlace(){
+   const place=destination.value.trim();
+   if(!place){say('اكتب اسم المكان الذي تريد البحث عنه أولاً.');destination.focus();return false;}
+   frame.src='https://www.google.com/maps?output=embed&q='+encodeURIComponent(place);
+   say('تم عرض المكان على الخريطة. يمكنك الآن طلب الطريق إليه.');
+   return true;
+ }
+ document.getElementById('searchPlace').addEventListener('click',findPlace);
+ document.getElementById('useMyLocation').addEventListener('click',function(){
+   if(!navigator.geolocation){say('تحديد الموقع غير مدعوم في هذا المتصفح.');return;}
+   say('جارٍ تحديد موقعك الحالي...');
+   navigator.geolocation.getCurrentPosition(function(position){
+     currentCoordinates=position.coords.latitude+','+position.coords.longitude;
+     origin.value=currentCoordinates;
+     frame.src='https://www.google.com/maps?output=embed&q='+encodeURIComponent(currentCoordinates);
+     say('تم تحديد موقعك الحالي. اكتب الوجهة ثم اضغط «اعرض أفضل طريق».');
+   },function(error){
+     const messages={1:'لم تسمح بالوصول إلى الموقع. يمكنك كتابة مكان الانطلاق يدويًا.',2:'تعذر تحديد موقعك الآن. حاول مرة أخرى أو اكتب مكانك يدويًا.',3:'انتهت مهلة تحديد الموقع. حاول مرة أخرى.'};
+     say(messages[error.code]||'تعذر تحديد الموقع. اكتب مكان الانطلاق يدويًا.');
+   },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+ });
+ document.getElementById('showRoute').addEventListener('click',function(){
+   if(!findPlace())return;
+   const params=new URLSearchParams({api:'1',destination:destination.value.trim(),travelmode:'driving'});
+   const start=origin.value.trim()||currentCoordinates;
+   if(start)params.set('origin',start);
+   window.location.href='https://www.google.com/maps/dir/?'+params.toString();
+ });
+ destination.addEventListener('keydown',event=>{if(event.key==='Enter')findPlace();});
+ origin.addEventListener('keydown',event=>{if(event.key==='Enter')destination.focus();});
+})();
+</script>
+</body>
+</html>
