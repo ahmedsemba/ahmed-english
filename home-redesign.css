@@ -65,3 +65,33 @@ html.theme-light .home-hero{border-color:#c6d9eb;box-shadow:0 10px 26px rgba(15,
  .home-four-entry-grid .home-entry-admin .home-entry-action{font-size:9px!important}
 }
 
+
+
+/* تحسينات طلب المستخدم - 18 ديسمبر 2026 */
+.home-hero{padding:clamp(17px,3vw,27px) clamp(16px,3vw,26px)}
+.home-hero-eyebrow{font-size:10px;margin-bottom:7px;padding:4px 11px}
+.home-hero h1{font-size:clamp(21px,4vw,30px)}
+.home-hero h2{font-size:clamp(15px,2.8vw,19px);margin-bottom:7px}
+.home-hero p{font-size:12px;line-height:1.8}
+.home-mission{padding:clamp(15px,3vw,22px);margin:20px auto 16px}
+.home-mission h2{font-size:20px}
+.home-mission h3{font-size:16px;margin-bottom:10px}
+.home-mission p{font-size:11px;line-height:1.8;margin-bottom:8px}
+.home-mission-message{margin-top:12px;padding:11px 13px}
+.home-mission-message strong{font-size:12px;margin-bottom:4px}
+.home-mission-message blockquote{font-size:13px;line-height:1.7}
+.home-four-entry-grid .home-entry-card{align-items:center;text-align:center}
+.home-four-entry-grid .home-entry-card strong,.home-four-entry-grid .home-entry-desc,.home-four-entry-grid .home-entry-action{text-align:center;width:100%}
+.home-four-entry-grid .home-entry-icon{margin-inline:auto}
+.home-four-entry-grid .home-entry-admin{align-items:center!important;text-align:center!important}
+@media(max-width:600px){
+ .home-hero{padding:18px 14px}
+ .home-hero h1{font-size:22px}
+ .home-hero h2{font-size:15px}
+ .home-hero p{font-size:11px}
+ .home-mission{padding:15px 13px}
+ .home-mission h2{font-size:18px}
+ .home-mission h3{font-size:15px}
+ .home-mission p{font-size:11px}
+ .home-mission-message blockquote{font-size:12px}
+}
