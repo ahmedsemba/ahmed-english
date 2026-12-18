@@ -35,9 +35,9 @@
 <div class="maps-field"><label for="mapsOrigin">مكان الانطلاق</label><div class="maps-input-wrap"><span class="maps-field-icon">🟢</span><input class="maps-input" id="mapsOrigin" type="text" autocomplete="off" placeholder="اكتب مكان البداية أو اختر موقعك"><div class="maps-suggestions" id="originSuggestions" role="listbox"></div></div></div>
 <div class="maps-field"><label for="mapsDestination">الوجهة التي تريد الذهاب إليها</label><div class="maps-input-wrap"><span class="maps-field-icon">🔴</span><input class="maps-input" id="mapsDestination" type="text" autocomplete="off" placeholder="ابحث عن اسم المكان أو العنوان"><div class="maps-suggestions" id="destinationSuggestions" role="listbox"></div></div></div>
 </div>
-<div class="maps-tools"><button class="maps-btn maps-btn-soft" type="button" id="useMyLocation">📍 استخدم موقعي الحالي</button><button class="maps-btn maps-btn-main" type="button" id="searchPlace">🔎 عرض المكان على الخريطة</button><button class="maps-btn maps-btn-route" type="button" id="showRoute">🚗 اعرض الطريق على Google Maps</button></div>
+<div class="maps-tools"><button class="maps-btn maps-btn-soft" type="button" id="useMyLocation">📍 استخدم موقعي الحالي</button><button class="maps-btn maps-btn-main" type="button" id="searchPlace">🔎 عرض المكان على الخريطة</button><button class="maps-btn maps-btn-route" type="button" id="showRoute">🚀 ابدأ الرحلة واعرض الطريق</button></div>
 <div class="maps-status" id="mapsStatus" aria-live="polite"></div>
-<p class="maps-note">ستظهر اقتراحات الأماكن أثناء الكتابة. بيانات الاقتراحات من OpenStreetMap عبر Photon، أما الملاحة واختيار المسار والوقت المتوقع وحالة المرور فتتم على خرائط Google. تحديد الموقع يحتاج السماح للمتصفح بالوصول إلى موقعك.</p>
+<p class="maps-note">اكتب مكان الانطلاق والوجهة واختر كل مكان من الاقتراحات. عند بدء الرحلة سيظهر مسار الاتجاهات داخل الخريطة، ويمكنك فتح الملاحة الكاملة في تطبيق Google Maps. تحديد الموقع يحتاج السماح للمتصفح بالوصول إلى موقعك.</p>
 </section>
 <section class="maps-panel maps-map-panel"><div class="maps-map-title">🗺️ معاينة الخريطة</div><iframe class="maps-frame" id="googleMapFrame" title="خريطة Google" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?output=embed&q=Obour%20City%2C%20Egypt"></iframe></section>
 </main>
@@ -77,7 +77,7 @@
    field.input.addEventListener('keydown',e=>{if(e.key==='Escape')hide(field);if(e.key==='Enter'){e.preventDefault();const first=field.box.querySelector('.maps-suggestion');if(first&&field.box.classList.contains('is-open'))first.click();else if(field===fields[0])destination.focus();else showPlace();}});
  });
  document.addEventListener('click',e=>fields.forEach(f=>{if(!f.input.parentElement.contains(e.target))hide(f);}));
- function point(field){if(field.selected){const [lon,lat]=field.selected.geometry.coordinates;return lat+','+lon;}return field.input.value.trim();}
+ function point(field){if(field.selected){const [lon,lat]=field.selected.geometry.coordinates;return lat+','+lon;}if(field.coordinates)return field.coordinates;return '';}
  function showPlace(){
    const place=point(fields[1]);if(!place){say('اكتب الوجهة أولًا واختر المكان من الاقتراحات.');destination.focus();return false;}
    frame.src='https://www.google.com/maps?output=embed&q='+encodeURIComponent(place);
@@ -94,10 +94,19 @@
    },err=>say(err.code===1?'لم تسمح بالوصول إلى موقعك. يمكنك كتابة مكان الانطلاق يدويًا.':'تعذر تحديد موقعك الآن. حاول مرة أخرى أو اكتب مكانك يدويًا.'),{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
  });
  document.getElementById('showRoute').addEventListener('click',()=>{
-   const end=point(fields[1]);if(!end){say('اكتب الوجهة أولًا واخترها من الاقتراحات.');destination.focus();return;}
-   const start=fields[0].coordinates||point(fields[0])||currentCoordinates;
-   const params=new URLSearchParams({api:'1',destination:end,travelmode:'driving'});if(start)params.set('origin',start);
-   window.location.href='https://www.google.com/maps/dir/?'+params.toString();
+   const start=point(fields[0])||currentCoordinates;
+   const end=point(fields[1]);
+   if(!start){say('حدد مكان الانطلاق أولًا، أو اضغط «استخدم موقعي الحالي»، ثم اختره من الاقتراحات.');origin.focus();return;}
+   if(!end){say('حدد الوجهة أولًا واخترها من قائمة الاقتراحات.');destination.focus();return;}
+   const params=new URLSearchParams({output:'embed',saddr:start,daddr:end,dirflg:'d'});
+   frame.src='https://www.google.com/maps?'+params.toString();
+   say('جارٍ عرض الطريق بين نقطة الانطلاق والوجهة داخل الخريطة. لبدء الملاحة التفصيلية اضغط فتح Google Maps.');
+   let open=document.getElementById('openGoogleNavigation');
+   if(!open){
+     open=document.createElement('a');open.id='openGoogleNavigation';open.className='maps-btn maps-btn-soft';open.target='_blank';open.rel='noopener';open.textContent='🗺️ فتح الملاحة في Google Maps';
+     document.querySelector('.maps-tools').appendChild(open);
+   }
+   open.href='https://www.google.com/maps/dir/?'+new URLSearchParams({api:'1',origin:start,destination:end,travelmode:'driving'}).toString();
  });
 })();
 </script>
