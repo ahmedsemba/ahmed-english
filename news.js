@@ -12,7 +12,7 @@ function render(items,updated){
   return '<article class="news-card">'+
    '<h3>'+escapeHtml(item.title_ar)+'</h3>'+
    (item.summary_ar?'<p>'+escapeHtml(item.summary_ar)+'</p>':'')+
-   (articleUrl?'<div class="news-card-actions"><a href="'+escapeHtml(articleUrl)+'" target="_blank" rel="noopener noreferrer">قراءة الخبر من اليوم السابع ↗</a></div>':'')+
+   (articleUrl?'<div class="news-card-actions"><a href="'+escapeHtml(articleUrl)+'" rel="noopener noreferrer">قراءة الخبر من اليوم السابع ↗</a></div>':'')+
    '</article>';
  }).join('');
  root.innerHTML='<div class="news-heading"><div><span class="news-eyebrow">آخر الأخبار العاجلة</span><h2>📰 أخبار اليوم</h2><p>أحدث الأخبار وملخصاتها داخل المنصة</p></div><span class="news-updated">'+(updated?'آخر تحديث: '+escapeHtml(updated):'')+'</span></div>'+
