@@ -82,7 +82,7 @@
   document.addEventListener("click", function (event) {
     if (event.target && event.target.closest && event.target.closest(".word-day-audio")) return;
     const target = event.target && event.target.closest
-      ? event.target.closest("button, .tab, .subTab, .gradeTab, .page-nav a, .home-action, .platform-back-button, a[href$='.html']")
+      ? event.target.closest(".tab, .subTab, .gradeTab, [role='tab'], [data-tab], button[class*='tab'], button[onclick*='Tab'], button[onclick*='tab'], .page-nav a, .home-action, .platform-back-button, a[href$='.html']")
       : null;
     if (!target || target.disabled || target.getAttribute("aria-disabled") === "true") return;
     playClick();
