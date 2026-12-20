@@ -3,6 +3,16 @@
  * تشمل: Firebase Auth, Firestore, Firebase Storage, إدارة الطلاب والواجبات والحصص.
  */
 
+// تحميل صوت النقر الموحد على عناصر التنقل فقط، مع إبقاء أصوات الاختبارات والنطق مستقلة.
+(function loadPlatformClickSound() {
+  if (window.__platformClickSoundLoaded) return;
+  window.__platformClickSoundLoaded = true;
+  const script = document.createElement("script");
+  script.src = "audio-feedback.js?v=20261220-click1";
+  script.defer = true;
+  document.head.appendChild(script);
+})();
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { 
   getFirestore, collection, addDoc, getDocs, getDoc, doc, updateDoc, setDoc, deleteDoc, 
