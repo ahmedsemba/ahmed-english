@@ -1,9 +1,9 @@
 {
   "source_name": "المرشد للدواجن",
   "source_url": "https://www.elmorshdledwagn.com/prices/l2",
-  "checked_at": "2026-12-19T14:18:27+02:00",
-  "checked_date": "2026-12-19",
-  "data_date": "2026-12-19",
+  "checked_at": "2026-12-20T14:26:07+02:00",
+  "checked_date": "2026-12-20",
+  "data_date": "2026-12-20",
   "items": [
     {
       "name": "اللحم الابيض",
@@ -13,21 +13,21 @@
     },
     {
       "name": "اللحم الساسو",
-      "indicator": "▼",
-      "max_price": 88.0,
-      "min_price": 87.0
+      "indicator": "■",
+      "max_price": 91.0,
+      "min_price": 90.0
     },
     {
       "name": "معلن شركات الكتاكيت",
       "indicator": "■",
-      "max_price": 20.0,
-      "min_price": 11.0
+      "max_price": 17.0,
+      "min_price": 12.0
     },
     {
       "name": "كتكوت أبيض(قطعان)",
-      "indicator": "■",
-      "max_price": 8.5,
-      "min_price": 8.0
+      "indicator": "▲",
+      "max_price": 10.5,
+      "min_price": 10.0
     },
     {
       "name": "كتكوت ساسو بيور",
@@ -103,7 +103,7 @@
     },
     {
       "name": "امهات هبرد كبير",
-      "indicator": "▼",
+      "indicator": "■",
       "max_price": 47.0,
       "note": "الحد الأدنى غير محدد بالمصدر"
     },
