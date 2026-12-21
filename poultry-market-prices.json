@@ -1,45 +1,45 @@
 {
   "source_name": "المرشد للدواجن",
   "source_url": "https://www.elmorshdledwagn.com/prices/l2",
-  "checked_at": "2026-12-20T14:26:07+02:00",
-  "checked_date": "2026-12-20",
-  "data_date": "2026-12-20",
+  "checked_at": "2026-12-21T17:32:03+02:00",
+  "checked_date": "2026-12-21",
+  "data_date": "2026-12-21",
   "items": [
     {
       "name": "اللحم الابيض",
-      "indicator": "▼",
+      "indicator": "▲",
       "price": 64.0,
       "price_label": "سعر السوق"
     },
     {
       "name": "اللحم الساسو",
-      "indicator": "■",
-      "max_price": 91.0,
-      "min_price": 90.0
+      "indicator": "▲",
+      "max_price": 96.0,
+      "min_price": 95.0
     },
     {
       "name": "معلن شركات الكتاكيت",
-      "indicator": "■",
-      "max_price": 17.0,
-      "min_price": 12.0
+      "indicator": "▲",
+      "max_price": 19.0,
+      "min_price": 14.0
     },
     {
       "name": "كتكوت أبيض(قطعان)",
-      "indicator": "▲",
-      "max_price": 10.5,
-      "min_price": 10.0
+      "indicator": "■",
+      "max_price": 12.5,
+      "min_price": 12.0
     },
     {
       "name": "كتكوت ساسو بيور",
       "indicator": "■",
-      "max_price": 19.0,
-      "min_price": 18.0
+      "max_price": 13.0,
+      "min_price": 12.0
     },
     {
       "name": "كتكوت ساسو",
       "indicator": "■",
-      "max_price": 18.0,
-      "min_price": 17.0
+      "max_price": 12.0,
+      "min_price": 11.0
     },
     {
       "name": "بيض ابيض",
@@ -62,44 +62,44 @@
     {
       "name": "بط مسكوفي 1يوم",
       "indicator": "■",
-      "max_price": 41.0,
-      "min_price": 40.0
+      "max_price": 19.0,
+      "min_price": 18.0
     },
     {
       "name": "بط فرنساوي بيور",
       "indicator": "■",
-      "max_price": 27.0,
-      "min_price": 26.0
+      "max_price": 12.5,
+      "min_price": 12.0
     },
     {
       "name": "كتكوت بلدي مشعر",
       "indicator": "■",
-      "max_price": 9.5,
-      "min_price": 8.5
+      "max_price": 4.5,
+      "min_price": 4.0
     },
     {
       "name": "كتكوت هجين",
       "indicator": "■",
-      "max_price": 13.0,
-      "min_price": 12.0
+      "max_price": 7.0,
+      "min_price": 6.0
     },
     {
       "name": "كتكوت جيل ثاني",
       "indicator": "■",
-      "max_price": 16.0,
-      "min_price": 15.0
+      "max_price": 9.0,
+      "min_price": 8.0
     },
     {
       "name": "كتكوت روزي بيور",
       "indicator": "■",
-      "max_price": 14.0,
-      "min_price": 13.0
+      "max_price": 7.0,
+      "min_price": 6.0
     },
     {
       "name": "بط مولار محلي",
       "indicator": "■",
-      "max_price": 43.0,
-      "min_price": 42.0
+      "max_price": 25.0,
+      "min_price": 24.0
     },
     {
       "name": "امهات هبرد كبير",
