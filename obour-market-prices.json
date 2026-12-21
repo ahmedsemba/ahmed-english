@@ -1,13 +1,13 @@
 {
   "source_name": "سوق العبور الرسمي",
   "source_url": "http://www.oboormarket.org.eg/prices_today.aspx",
-  "updated_at": "2026-12-20T13:43:35+02:00",
-  "update_date": "2026-12-20",
+  "updated_at": "2026-12-21T16:27:04+02:00",
+  "update_date": "2026-12-21",
   "vegetables": [
     {
       "name": "طماطم",
-      "min_price": 12.0,
-      "max_price": 20.0,
+      "min_price": 12.5,
+      "max_price": 17.5,
       "package": "قفص - تكنة بلاستيك - صندوق خشب",
       "unit": "كيلو",
       "chart_url": "chart.aspx?items=طماطم",
@@ -24,7 +24,7 @@
     },
     {
       "name": "بصل أبيض",
-      "min_price": 17.0,
+      "min_price": 18.0,
       "max_price": 23.0,
       "package": "جوال",
       "unit": "كيلو",
@@ -33,8 +33,8 @@
     },
     {
       "name": "بصل أحمر",
-      "min_price": 17.0,
-      "max_price": 21.0,
+      "min_price": 18.0,
+      "max_price": 20.0,
       "package": "جوال",
       "unit": "كيلو",
       "chart_url": "chart.aspx?items=بصل أحمر",
@@ -42,8 +42,8 @@
     },
     {
       "name": "كوسة",
-      "min_price": 20.0,
-      "max_price": 40.0,
+      "min_price": 15.0,
+      "max_price": 35.0,
       "package": "قفص",
       "unit": "كيلو",
       "chart_url": "chart.aspx?items=كوسة",
@@ -60,8 +60,8 @@
     },
     {
       "name": "فاصوليا",
-      "min_price": 15.0,
-      "max_price": 25.0,
+      "min_price": 18.0,
+      "max_price": 28.0,
       "package": "جوال - تكنة بلاستيك",
       "unit": "كيلو",
       "chart_url": "chart.aspx?items=فاصوليا",
@@ -69,7 +69,7 @@
     },
     {
       "name": "باذنجان بلدي",
-      "min_price": 13.0,
+      "min_price": 14.0,
       "max_price": 17.0,
       "package": "شوال - كرتونة",
       "unit": "كيلو",
@@ -78,8 +78,8 @@
     },
     {
       "name": "باذنجان رومي",
-      "min_price": 4.0,
-      "max_price": 10.0,
+      "min_price": 7.0,
+      "max_price": 11.0,
       "package": "شوال - قفص - كرتونه",
       "unit": "كيلو",
       "chart_url": "chart.aspx?items=باذنجان رومي",
@@ -87,7 +87,7 @@
     },
     {
       "name": "باذنجان ابيض",
-      "min_price": 10.0,
+      "min_price": 14.0,
       "max_price": 20.0,
       "package": "شوال - قفص",
       "unit": "كيلو",
@@ -96,7 +96,7 @@
     },
     {
       "name": "فلفل رومي بلدى",
-      "min_price": 11.0,
+      "min_price": 12.0,
       "max_price": 15.0,
       "package": "شوال - قفص",
       "unit": "كيلو",
@@ -105,7 +105,7 @@
     },
     {
       "name": "فلفل رومى صوب",
-      "min_price": 11.0,
+      "min_price": 12.0,
       "max_price": 15.0,
       "package": "قفص - كرتونة",
       "unit": "كيلو",
@@ -114,8 +114,8 @@
     },
     {
       "name": "فلفل حامى بلدي",
-      "min_price": 7.0,
-      "max_price": 10.0,
+      "min_price": 12.0,
+      "max_price": 15.0,
       "package": "شوال - قفص",
       "unit": "كيلو",
       "chart_url": "chart.aspx?items=فلفل حامى بلدي",
@@ -123,8 +123,8 @@
     },
     {
       "name": "فلفـل حامـى صـوب",
-      "min_price": 7.0,
-      "max_price": 10.0,
+      "min_price": 12.0,
+      "max_price": 15.0,
       "package": "قفص - كرتونة",
       "unit": "كيلو",
       "chart_url": "chart.aspx?items= فلفـل حامـى صـوب ",
@@ -150,8 +150,8 @@
     },
     {
       "name": "خيار صوب",
-      "min_price": 15.0,
-      "max_price": 25.0,
+      "min_price": 18.0,
+      "max_price": 22.0,
       "package": "قفص",
       "unit": "كيلو",
       "chart_url": "chart.aspx?items=خيار صوب",
@@ -160,7 +160,7 @@
     {
       "name": "خيار بلدى",
       "min_price": 12.0,
-      "max_price": 17.0,
+      "max_price": 16.0,
       "package": "شوال",
       "unit": "كيلو",
       "chart_url": "chart.aspx?items=خيار بلدى",
@@ -168,8 +168,8 @@
     },
     {
       "name": "بامية",
-      "min_price": 50.0,
-      "max_price": 65.0,
+      "min_price": 60.0,
+      "max_price": 80.0,
       "package": "مقطف خوص",
       "unit": "كيلو",
       "chart_url": "chart.aspx?items=بامية",
@@ -177,7 +177,7 @@
     },
     {
       "name": "بسلة",
-      "min_price": 25.0,
+      "min_price": 30.0,
       "max_price": 40.0,
       "package": "شوال",
       "unit": "كيلو",
@@ -196,7 +196,7 @@
     {
       "name": "قلقاس",
       "min_price": 9.0,
-      "max_price": 13.0,
+      "max_price": 12.0,
       "package": "شوال",
       "unit": "كيلو",
       "chart_url": "chart.aspx?items=قلقاس",
@@ -205,7 +205,7 @@
     {
       "name": "بطاطا",
       "min_price": 4.0,
-      "max_price": 14.0,
+      "max_price": 12.0,
       "package": "قفص - كرتونة - جوال",
       "unit": "كيلو",
       "chart_url": "chart.aspx?items=بطاطا",
@@ -339,8 +339,8 @@
     },
     {
       "name": "بروكلى",
-      "min_price": 15.0,
-      "max_price": 25.0,
+      "min_price": 17.0,
+      "max_price": 23.0,
       "package": "قفص",
       "unit": "كيلو",
       "chart_url": "chart.aspx?items=بروكلى",
@@ -530,7 +530,7 @@
     },
     {
       "name": "يوسفى",
-      "min_price": 12.0,
+      "min_price": 10.0,
       "max_price": 20.0,
       "package": "قفص",
       "unit": "كيلو",
@@ -566,8 +566,8 @@
     },
     {
       "name": "ليمون بلدى",
-      "min_price": 18.0,
-      "max_price": 30.0,
+      "min_price": 17.0,
+      "max_price": 27.0,
       "package": "شوال - قفص",
       "unit": "كيلو",
       "chart_url": "chart.aspx?items=ليمون بلدى",
@@ -584,8 +584,8 @@
     },
     {
       "name": "عنب رومى احمر",
-      "min_price": 25.0,
-      "max_price": 27.0,
+      "min_price": 20.0,
+      "max_price": 25.0,
       "package": "تكنا بلاستيك",
       "unit": "كيلو",
       "chart_url": "chart.aspx?items=عنب رومى احمر",
@@ -639,7 +639,7 @@
     {
       "name": "بلح سمانى",
       "min_price": 15.0,
-      "max_price": 23.0,
+      "max_price": 25.0,
       "package": "تكنه بلاستيك - كرتونه",
       "unit": "كيلو",
       "chart_url": "chart.aspx?items=بلح سمانى",
@@ -693,7 +693,7 @@
     {
       "name": "جوافة",
       "min_price": 8.0,
-      "max_price": 18.0,
+      "max_price": 16.0,
       "package": "كرتونة - تكنة بلاستيك",
       "unit": "كيلو",
       "chart_url": "chart.aspx?items=جوافة",
@@ -710,8 +710,8 @@
     },
     {
       "name": "فراوله",
-      "min_price": 17.0,
-      "max_price": 21.0,
+      "min_price": 20.0,
+      "max_price": 30.0,
       "package": "طبق - تكنة بلاستيك",
       "unit": "كيلو",
       "chart_url": "chart.aspx?items=فراوله",
@@ -720,7 +720,7 @@
     {
       "name": "كانتلوب",
       "min_price": 12.0,
-      "max_price": 22.0,
+      "max_price": 20.0,
       "package": "كرتونة بالوزن",
       "unit": "كيلو",
       "chart_url": "chart.aspx?items=كانتلوب",
