@@ -107,7 +107,7 @@
  places.forEach((p,i)=>{const a=new Option(p.flag+' '+p.name,i),b=new Option(p.flag+' '+p.name,i);from.add(a);to.add(b);});
  from.value='0';to.value='14';
  const map=L.map('flightMap',{worldCopyJump:true,minZoom:2}).setView([25,35],2);
- L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap © CARTO',subdomains:'abcd',maxZoom:19}).addTo(map);
+ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',subdomains:'abc',maxZoom:19}).addTo(map);
  let routeLine=null,trailLine=null,plane=null,progress=0,elapsed=0,totalSeconds=900,running=false,lastTick=0,raf=0,audioCtx=null,osc=null,gain=null,followPlane=true,lastCameraMove=0;
  const $=id=>document.getElementById(id),fmt=s=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
  const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
