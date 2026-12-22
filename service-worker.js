@@ -1,4 +1,4 @@
-const CACHE_NAME = "ahmed-english-pwa-v1";
+const CACHE_NAME = "ahmed-english-pwa-v2";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -6,7 +6,17 @@ const CORE_FILES = [
   "./offline.html",
   "./app.css",
   "./logo.svg",
-  "./brand-app-icon.webp"
+  "./brand-app-icon.webp",
+  "./games.html",
+  "./games.css",
+  "./classic-game.html",
+  "./games.js?v=separate-pages-1",
+  "./game-extra.html",
+  "./game-extra.css",
+  "./game-extra.js?v=separate-pages-1",
+  "./calculator.html",
+  "./calculator.css",
+  "./calculator.js"
 ];
 
 self.addEventListener("install", event => {
