@@ -1,15 +1,26 @@
 {
+  "id": "./",
   "name": "منصة مستر أحمد السيد | English & More",
   "short_name": "English & More",
   "description": "تعليم الإنجليزية وخدمات المعرفة والحياة اليومية",
-  "start_url": "./",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#0f172a",
   "theme_color": "#102a43",
+  "categories": ["education", "learning"],
   "icons": [
     {
-      "src": "logo.svg?v=logo-20261208",
+      "src": "brand-app-icon.webp",
+      "sizes": "any",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
