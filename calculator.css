@@ -1,8 +1,8 @@
 /* Calculator: lock the page to the visible phone viewport; no vertical scrolling */
-html:has(body[data-page="calculator"]){height:100%;overflow:hidden}
+html:has(body[data-page="calculator"]){height:var(--calc-vh,100dvh);min-height:0;overflow:hidden;overscroll-behavior:none}
 body[data-page="calculator"]{
-  position:fixed;inset:0;width:100%;height:100vh;height:100dvh;
-  min-height:0;margin:0;padding:0;overflow:hidden;
+  position:fixed;inset:0;width:100%;height:var(--calc-vh,100dvh);max-height:var(--calc-vh,100dvh);
+  min-height:0;max-height:var(--calc-vh,100dvh);margin:0;padding:0;overflow:hidden;overscroll-behavior:none;
   display:flex;flex-direction:column;box-sizing:border-box;
 }
 body[data-page="calculator"] *{box-sizing:border-box}
