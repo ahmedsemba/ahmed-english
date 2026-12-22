@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الآلة الحاسبة | منصة مستر أحمد السيد</title><link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png"><meta name="theme-color" content="#102a43"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="calculator.css"><script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light')})();</script></head>
 <body data-page="calculator"><div class="site-top-bar"><a href="index.html" class="top-back-btn">← العودة للرئيسية</a><span class="top-page-badge">🧮 الآلة الحاسبة العلمية</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
-<main class="container calc-container"><header class="calc-hero"><div>🧮</div><h1>الآلة الحاسبة العلمية</h1><p>عمليات حسابية وعلمية وهندسية في مكان واحد</p></header>
+<main class="container calc-container">
 <section class="calc-shell"><div class="calc-display"><div class="calc-mode"><button id="angleMode" type="button">DEG</button><span id="calcHistory">جاهزة للحساب</span></div><div id="calcExpression" class="calc-expression" aria-live="polite"></div><output id="calcResult" class="calc-result">0</output></div>
 <div class="calc-keys" id="calcKeys">
 <button class="key utility" data-action="clear">AC</button><button class="key utility" data-action="delete">DEL</button><button class="key utility" data-value="(">(</button><button class="key utility" data-value=")">)</button><button class="key operator" data-value="÷">÷</button>
