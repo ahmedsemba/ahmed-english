@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102a43">
+<title>مساحة مذاكرتي | منصة مستر أحمد السيد</title>
+<link rel="stylesheet" href="app.css?v=20261212-ui1">
+<style>
+:root{--study-blue:#1686cf;--study-navy:#102a43}
+.study-wrap{width:min(100% - 24px,1050px);margin:22px auto 40px}
+.study-hero{padding:25px;border-radius:20px;background:linear-gradient(125deg,#102a43,#145b87);color:#fff;box-shadow:0 12px 30px #102a4322}
+.study-hero h1{margin:0 0 8px;font-size:clamp(23px,4vw,32px)}.study-hero p{margin:0;color:#e0f2ff;line-height:1.8}
+.study-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:16px;margin-top:16px}
+.study-card{background:var(--bg-surface,#fff);border:1px solid var(--border-color,#dce4ec);border-radius:17px;padding:18px;box-shadow:0 5px 18px #102a4310;min-width:0}
+.study-card h2{font-size:19px;margin:0 0 14px;color:var(--text-primary,#102a43)}
+.study-add{display:flex;gap:8px;margin-bottom:13px}.study-add input{flex:1;min-width:0}
+.study-wrap input,.study-wrap select{font:inherit;border:1px solid var(--border-color,#ccd7e2);border-radius:10px;padding:11px;background:var(--bg-card,var(--bg-surface,#fff));color:var(--text-primary,inherit)}
+.study-btn{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:#147fc0;color:white;font-weight:800;cursor:pointer}.study-btn.secondary{background:#e8f2f9;color:#14537b}.study-btn:disabled{opacity:.45;cursor:not-allowed}
+.study-tasks{display:grid;gap:8px}.study-task{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid var(--border-color,#e0e7ef);border-radius:11px}.study-task input{width:19px;height:19px;accent-color:#1686cf}.study-task span{flex:1;overflow-wrap:anywhere}.study-task.done span{text-decoration:line-through;opacity:.58}.study-delete{border:0;background:transparent;color:#bd5360;font-size:18px;cursor:pointer;padding:4px 8px}
+.study-empty{padding:18px;text-align:center;color:var(--text-muted,#728096);background:var(--bg-card,#f5f8fb);border-radius:12px}
+.study-progress{height:9px;border-radius:99px;background:var(--border-color,#e5ebf1);overflow:hidden;margin:9px 0}.study-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#18a3a0,#1686cf);transition:width .25s}
+.study-stats{display:flex;justify-content:space-between;gap:8px;color:var(--text-muted,#667);font-size:13px}
+.timer-face{text-align:center;padding:12px 5px 17px}.timer-time{font-size:clamp(48px,10vw,70px);font-weight:900;letter-spacing:2px;color:var(--study-blue);font-variant-numeric:tabular-nums;direction:ltr}.timer-state{color:var(--text-muted,#667);font-size:14px;margin-top:3px}.timer-options{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:10px 0 15px}.timer-options button{border:1px solid var(--border-color,#ccd7e2);background:transparent;color:var(--text-primary,inherit);border-radius:9px;padding:8px 13px;font:inherit;cursor:pointer}.timer-options button.active{background:#e3f3ff;border-color:#1686cf;color:#075b92;font-weight:800}.timer-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.timer-note{font-size:12px;color:var(--text-muted,#728096);line-height:1.7;margin:14px 0 0;text-align:center}
+.study-back{display:inline-block;margin-bottom:12px;color:var(--text-primary,inherit);text-decoration:none;font-weight:800}
+@media(max-width:720px){.study-grid{grid-template-columns:1fr}.study-hero{padding:20px}.study-card{padding:15px}.study-add{flex-wrap:wrap}.study-add input{flex-basis:100%}}
+</style>
+</head>
+<body data-page="study-space">
+<main class="study-wrap">
+<a class="study-back" href="index.html">← العودة للصفحة الرئيسية</a>
+<section class="study-hero">
+<div style="font-size:28px;margin-bottom:8px">📚 ⏱️</div>
+<h1>مساحة مذاكرتي</h1>
+<p>نظّم مهامك، ركّز في وقتك، وخطوة صغيرة كل يوم تقرّبك من هدفك.</p>
+</section>
+<div class="study-grid">
+<section class="study-card">
+<h2>📝 خطة مذاكرتي اليوم</h2>
+<form class="study-add" id="taskForm">
+<input id="taskInput" type="text" maxlength="90" placeholder="اكتب مهمة مذاكرة جديدة..." autocomplete="off" required>
+<button class="study-btn" type="submit">＋ إضافة مهمة</button>
+</form>
+<div class="study-stats"><span id="taskCount">0 مهام</span><strong id="taskPercent">0% مكتمل</strong></div>
+<div class="study-progress" aria-label="نسبة إنجاز المهام"><span id="taskProgress"></span></div>
+<div class="study-tasks" id="taskList" aria-live="polite"></div>
+<p class="timer-note">مهامك محفوظة على هذا الجهاز والمتصفح تلقائيًا. يمكنك تغييرها أو حذفها في أي وقت.</p>
+</section>
+<section class="study-card">
+<h2>🎯 مؤقت التركيز</h2>
+<div class="timer-face">
+<div class="timer-time" id="timerDisplay">25:00</div>
+<div class="timer-state" id="timerState" aria-live="polite">جاهز لجلسة مذاكرة جديدة</div>
+</div>
+<div class="timer-options" aria-label="اختيار مدة التركيز">
+<button type="button" data-minutes="15">15 دقيقة</button>
+<button type="button" data-minutes="25" class="active">25 دقيقة</button>
+<button type="button" data-minutes="45">45 دقيقة</button>
+</div>
+<div class="timer-actions">
+<button type="button" class="study-btn" id="timerStart">ابدأ التركيز</button>
+<button type="button" class="study-btn secondary" id="timerPause" disabled>إيقاف مؤقت</button>
+<button type="button" class="study-btn secondary" id="timerReset">إعادة</button>
+</div>
+<p class="timer-note">عند انتهاء الوقت ستسمع تنبيهًا وتظهر لك رسالة. خذ استراحة قصيرة ثم ابدأ جلسة جديدة.</p>
+</section>
+</div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const dayKey=new Date().toLocaleDateString('en-CA');
+const storageKey='ahmedEnglishStudyPlan_v1';
+let tasks=[];
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||'null');if(saved&&saved.day===dayKey&&Array.isArray(saved.tasks))tasks=saved.tasks;}catch(_){}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify({day:dayKey,tasks}));}catch(_){}}
+function renderTasks(){
+ const list=$('taskList');list.replaceChildren();
+ const done=tasks.filter(t=>t.done).length,total=tasks.length,pct=total?Math.round(done/total*100):0;
+ $('taskCount').textContent=total+' مهام';$('taskPercent').textContent=pct+'% مكتمل';$('taskProgress').style.width=pct+'%';
+ if(!total){const empty=document.createElement('div');empty.className='study-empty';empty.textContent='ابدأ بإضافة أول مهمة مذاكرة ليومك 🌟';list.append(empty);return;}
+ tasks.forEach(task=>{
+  const row=document.createElement('div');row.className='study-task'+(task.done?' done':'');
+  const check=document.createElement('input');check.type='checkbox';check.checked=!!task.done;check.setAttribute('aria-label','إنجاز المهمة');check.addEventListener('change',()=>{task.done=check.checked;save();renderTasks();});
+  const label=document.createElement('span');label.textContent=task.text;
+  const del=document.createElement('button');del.type='button';del.className='study-delete';del.textContent='×';del.title='حذف المهمة';del.setAttribute('aria-label','حذف '+task.text);del.addEventListener('click',()=>{tasks=tasks.filter(t=>t.id!==task.id);save();renderTasks();});
+  row.append(check,label,del);list.append(row);
+ });
+}
+$('taskForm').addEventListener('submit',e=>{e.preventDefault();const value=$('taskInput').value.trim();if(!value)return;tasks.push({id:Date.now()+Math.random(),text:value,done:false});$('taskInput').value='';save();renderTasks();$('taskInput').focus();});
+renderTasks();
+let selectedMinutes=25,remaining=selectedMinutes*60,interval=null,running=false;
+function showTime(){const m=Math.floor(remaining/60),s=remaining%60;$('timerDisplay').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
+function setState(message){$('timerState').textContent=message;}
+function setButtons(){ $('timerStart').textContent=running?'جارٍ التركيز':'استئناف / ابدأ';$('timerStart').disabled=running;$('timerPause').disabled=!running;}
+function beep(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const ctx=new C();[0,.28,.56].forEach((delay)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.value=880;gain.gain.setValueAtTime(.001,ctx.currentTime+delay);gain.gain.exponentialRampToValueAtTime(.16,ctx.currentTime+delay+.02);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+delay+.2);osc.connect(gain);gain.connect(ctx.destination);osc.start(ctx.currentTime+delay);osc.stop(ctx.currentTime+delay+.22);});setTimeout(()=>ctx.close(),1200);}catch(_){}}
+function stop(){if(interval){clearInterval(interval);interval=null;}running=false;setButtons();}
+function complete(){stop();remaining=0;showTime();setState('أحسنت! انتهت جلسة التركيز. خذ استراحة قصيرة 👏');beep();$('timerStart').textContent='ابدأ جلسة جديدة';}
+function tick(){remaining=Math.max(0,remaining-1);showTime();if(remaining===0)complete();}
+function start(){if(running)return;if(remaining<=0)remaining=selectedMinutes*60;running=true;setState('ركز في مهمتك، أنت تستطيع!');setButtons();interval=setInterval(tick,1000);}
+function reset(){stop();remaining=selectedMinutes*60;showTime();setState('تمت إعادة المؤقت، جاهز؟');}
+$('timerStart').addEventListener('click',start);
+$('timerPause').addEventListener('click',()=>{stop();setState('تم إيقاف الجلسة مؤقتًا. يمكنك الاستكمال وقتما تريد.');});
+$('timerReset').addEventListener('click',reset);
+document.querySelectorAll('[data-minutes]').forEach(btn=>btn.addEventListener('click',()=>{if(running)return;selectedMinutes=Number(btn.dataset.minutes);document.querySelectorAll('[data-minutes]').forEach(b=>b.classList.toggle('active',b===btn));reset();}));
+showTime();setButtons();
+})();
+</script>
+</body>
+</html>
