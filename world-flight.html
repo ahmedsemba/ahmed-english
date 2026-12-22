@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رحلتي حول العالم ✈️ | منصة مستر أحمد السيد</title>
+<meta name="theme-color" content="#102a43">
+<link rel="stylesheet" href="app.css"><link rel="stylesheet" href="home-layout.css"><link rel="stylesheet" href="section-directory.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+.flight-page{width:min(100% - 22px,1250px);margin:18px auto 30px}
+.flight-hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px 28px;margin-bottom:15px;border:1px solid #2878c7;border-radius:20px;background:linear-gradient(115deg,#063b83,#087ac7 55%,#0b315e);color:white;box-shadow:0 12px 30px #001a3c55}
+.flight-hero h1{margin:0 0 5px;color:white;font-size:clamp(23px,4vw,34px);font-weight:950}.flight-hero p{margin:0;color:#e0f2ff;font-size:13px;line-height:1.8}.flight-hero .plane-art{font-size:clamp(52px,9vw,90px);filter:drop-shadow(0 8px 9px #001c4b88);transform:rotate(-8deg)}
+.flight-layout{display:grid;grid-template-columns:250px minmax(0,1fr) 235px;gap:12px;align-items:stretch}
+.flight-panel{min-width:0;padding:16px;border:1px solid var(--border-color);border-radius:18px;background:var(--bg-surface);box-shadow:var(--shadow-sm)}
+.flight-panel h2{margin:0 0 13px;color:var(--text-main);font-size:16px;font-weight:900}
+.flight-field{margin-bottom:13px}.flight-field label{display:block;margin-bottom:6px;color:var(--text-main);font-size:12px;font-weight:900}
+.flight-field select{width:100%;min-height:45px;padding:8px 10px;border:1px solid var(--border-color);border-radius:11px;background:var(--bg-surface-alt);color:var(--text-main);font:inherit;font-size:13px}
+.flight-btn{width:100%;min-height:47px;margin-top:8px;padding:10px 12px;border:0;border-radius:12px;background:linear-gradient(135deg,#08bd82,#04a96e);color:white;font:inherit;font-size:14px;font-weight:950;cursor:pointer;box-shadow:0 5px 14px #009e7040}
+.flight-btn.secondary{background:var(--bg-surface-alt);border:1px solid var(--border-color);color:var(--text-main);box-shadow:none}
+.flight-btn:disabled{opacity:.45;cursor:not-allowed}
+.flight-map-panel{position:relative;overflow:hidden;padding:8px;background:#071c37}
+#flightMap{height:490px;width:100%;border-radius:13px;background:#09294a}
+.leaflet-container{font-family:inherit}.leaflet-control-attribution{font-size:9px!important}
+.flight-map-overlay{position:absolute;z-index:500;top:18px;left:18px;padding:9px 12px;border:1px solid #4c9fe5;border-radius:11px;background:#061d3be8;color:white;font-size:12px;font-weight:900;pointer-events:none}
+.flight-status{text-align:center;margin:0 0 13px;padding:9px;border-radius:11px;background:#078b5a;color:white;font-size:13px;font-weight:900}
+.flight-progress-ring{display:grid;place-items:center;width:145px;height:145px;margin:14px auto;border:9px solid #168bd5;border-right-color:#27d4ff;border-radius:50%;background:radial-gradient(circle,#0b315d,#071b38);color:white;text-align:center}
+.flight-progress-ring strong{display:block;font-size:28px;line-height:1.2}.flight-progress-ring span{font-size:11px;color:#cceaff}
+.flight-stat{display:flex;justify-content:space-between;gap:8px;margin:8px 0;padding:10px;border:1px solid var(--border-color);border-radius:11px;background:var(--bg-surface-alt);font-size:12px;color:var(--text-main)}
+.flight-stat strong{font-variant-numeric:tabular-nums}
+.flight-audio{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;color:var(--text-main);font-size:13px;font-weight:800}
+.flight-audio input{width:20px;height:20px;accent-color:#0aa8ed}
+.flight-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.flight-fact{padding:12px;border:1px solid var(--border-color);border-radius:14px;background:var(--bg-surface);text-align:center;color:var(--text-main)}
+.flight-fact span{display:block;margin-bottom:5px;font-size:22px}.flight-fact small{display:block;color:var(--text-muted);font-size:11px}.flight-fact strong{display:block;margin-top:4px;font-size:14px}
+.flight-hint{margin:12px 2px 0;color:var(--text-muted);font-size:11px;line-height:1.8}
+.plane-marker{font-size:30px;filter:drop-shadow(0 2px 4px #001);line-height:1}
+@media(max-width:900px){.flight-layout{grid-template-columns:1fr 1fr}.flight-map-panel{grid-column:1/-1;grid-row:1}.flight-map-panel #flightMap{height:420px}.flight-panel:last-child{grid-column:1/-1}}
+@media(max-width:580px){.flight-page{margin:11px auto 22px}.flight-hero{padding:18px 16px;border-radius:16px}.flight-hero p{font-size:11px}.flight-layout{grid-template-columns:1fr}.flight-map-panel{grid-column:auto;grid-row:auto}.flight-map-panel #flightMap{height:350px}.flight-panel:last-child{grid-column:auto}.flight-facts{grid-template-columns:1fr 1fr}.flight-fact:last-child{grid-column:1/-1}}
+</style>
+<script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light')})();</script>
+</head>
+<body>
+<div class="site-top-bar"><a href="index.html" class="top-back-btn">← العودة للرئيسية</a><span class="top-page-badge">رحلتي حول العالم ✈️</span><div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div></div>
+<main class="flight-page">
+<section class="flight-hero"><div><h1>رحلتي حول العالم ✈️</h1><p>اختر بلد المغادرة وبلد الوصول، وانطلق في رحلة افتراضية حول العالم.<br>شاهد الطائرة تتحرك على المسار بينما تذاكر أو تستمتع بالرحلة.</p></div><div class="plane-art" aria-hidden="true">✈️</div></section>
+<section class="flight-layout">
+<aside class="flight-panel">
+<h2>🧭 خطّط لرحلتك</h2>
+<div class="flight-field"><label for="flightFrom">بلد المغادرة</label><select id="flightFrom"></select></div>
+<div class="flight-field"><label for="flightTo">بلد الوصول</label><select id="flightTo"></select></div>
+<div class="flight-field"><label for="flightDuration">مدة الرحلة الافتراضية</label><select id="flightDuration"><option value="5">5 دقائق</option><option value="15" selected>15 دقيقة</option><option value="30">30 دقيقة</option><option value="60">ساعة كاملة</option></select></div>
+<button class="flight-btn" id="startFlight">▶ انطلق الآن</button>
+<button class="flight-btn secondary" id="pauseFlight" disabled>⏸ إيقاف مؤقت</button>
+<button class="flight-btn secondary" id="resetFlight">↺ رحلة جديدة</button>
+<p class="flight-hint">هذه محاكاة تعليمية وترفيهية؛ مدة الرحلة قابلة للتغيير وليست موعدًا حقيقيًا لرحلة جوية.</p>
+</aside>
+<section class="flight-panel flight-map-panel">
+<div class="flight-map-overlay" id="mapRouteLabel">🌍 اختر وجهتك لعرض المسار</div>
+<div id="flightMap" aria-label="خريطة العالم ومسار الطائرة"></div>
+</section>
+<aside class="flight-panel">
+<div class="flight-status" id="flightStatus">✈️ الطائرة على أرض المطار</div>
+<h2>📊 حالة الرحلة</h2>
+<div class="flight-progress-ring"><div><strong id="flightPercent">0%</strong><span>من الرحلة</span></div></div>
+<div class="flight-stat"><span>الوقت المنقضي</span><strong id="flightElapsed">00:00</strong></div>
+<div class="flight-stat"><span>الوقت المتبقي</span><strong id="flightRemaining">15:00</strong></div>
+<div class="flight-stat"><span>المسافة الكلية</span><strong id="flightDistance">—</strong></div>
+<div class="flight-stat"><span>السرعة الافتراضية</span><strong>850 كم/س</strong></div>
+<label class="flight-audio"><span>🔊 صوت الطائرة</span><input id="flightSound" type="checkbox" checked></label>
+</aside>
+</section>
+<section class="flight-facts">
+<div class="flight-fact"><span>🌐</span><small>المسافة بين البلدين</small><strong id="factDistance">—</strong></div>
+<div class="flight-fact"><span>🧭</span><small>اتجاه الرحلة</small><strong id="factBearing">—</strong></div>
+<div class="flight-fact"><span>📍</span><small>موقع الطائرة الحالي</small><strong id="factPosition">بانتظار الإقلاع</strong></div>
+</section>
+</main>
+<footer style="text-align:center;padding:18px;color:var(--text-muted);font-size:12px">رحلتي حول العالم · منصة مستر أحمد السيد | English & More</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="platform.js"></script>
+<script>
+(function(){
+ const places=[
+ {name:'مصر — القاهرة',flag:'🇪🇬',lat:30.0444,lon:31.2357},
+ {name:'السعودية — الرياض',flag:'🇸🇦',lat:24.7136,lon:46.6753},
+ {name:'الإمارات — دبي',flag:'🇦🇪',lat:25.2048,lon:55.2708},
+ {name:'المغرب — الدار البيضاء',flag:'🇲🇦',lat:33.5731,lon:-7.5898},
+ {name:'تركيا — إسطنبول',flag:'🇹🇷',lat:41.0082,lon:28.9784},
+ {name:'فرنسا — باريس',flag:'🇫🇷',lat:48.8566,lon:2.3522},
+ {name:'المملكة المتحدة — لندن',flag:'🇬🇧',lat:51.5072,lon:-0.1276},
+ {name:'إيطاليا — روما',flag:'🇮🇹',lat:41.9028,lon:12.4964},
+ {name:'ألمانيا — برلين',flag:'🇩🇪',lat:52.52,lon:13.405},
+ {name:'إسبانيا — مدريد',flag:'🇪🇸',lat:40.4168,lon:-3.7038},
+ {name:'الولايات المتحدة — نيويورك',flag:'🇺🇸',lat:40.7128,lon:-74.006},
+ {name:'كندا — تورونتو',flag:'🇨🇦',lat:43.6532,lon:-79.3832},
+ {name:'البرازيل — ريو دي جانيرو',flag:'🇧🇷',lat:-22.9068,lon:-43.1729},
+ {name:'الأرجنتين — بوينس آيرس',flag:'🇦🇷',lat:-34.6037,lon:-58.3816},
+ {name:'اليابان — طوكيو',flag:'🇯🇵',lat:35.6762,lon:139.6503},
+ {name:'الصين — بكين',flag:'🇨🇳',lat:39.9042,lon:116.4074},
+ {name:'الهند — نيودلهي',flag:'🇮🇳',lat:28.6139,lon:77.209},
+ {name:'تايلاند — بانكوك',flag:'🇹🇭',lat:13.7563,lon:100.5018},
+ {name:'أستراليا — سيدني',flag:'🇦🇺',lat:-33.8688,lon:151.2093},
+ {name:'جنوب أفريقيا — كيب تاون',flag:'🇿🇦',lat:-33.9249,lon:18.4241}
+ ];
+ const from=document.getElementById('flightFrom'),to=document.getElementById('flightTo'),duration=document.getElementById('flightDuration');
+ places.forEach((p,i)=>{const a=new Option(p.flag+' '+p.name,i),b=new Option(p.flag+' '+p.name,i);from.add(a);to.add(b);});
+ from.value='0';to.value='14';
+ const map=L.map('flightMap',{worldCopyJump:true,minZoom:2}).setView([25,35],2);
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap © CARTO',subdomains:'abcd',maxZoom:19}).addTo(map);
+ let routeLine=null,trailLine=null,plane=null,progress=0,elapsed=0,totalSeconds=900,running=false,lastTick=0,raf=0,audioCtx=null,osc=null,gain=null;
+ const $=id=>document.getElementById(id),fmt=s=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
+ const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
+ function distance(a,b){const dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon),x=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;return 6371*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));}
+ function bearing(a,b){const y=Math.sin(rad(b.lon-a.lon))*Math.cos(rad(b.lat)),x=Math.cos(rad(a.lat))*Math.sin(rad(b.lat))-Math.sin(rad(a.lat))*Math.cos(rad(b.lat))*Math.cos(rad(b.lon-a.lon));return (deg(Math.atan2(y,x))+360)%360;}
+ function interpolate(a,b,t){const lat=rad(a.lat),lon=rad(a.lon),lat2=rad(b.lat),lon2=rad(b.lon),d=2*Math.asin(Math.sqrt(Math.sin((lat2-lat)/2)**2+Math.cos(lat)*Math.cos(lat2)*Math.sin((lon2-lon)/2)**2));if(!d)return [a.lat,a.lon];const A=Math.sin((1-t)*d)/Math.sin(d),B=Math.sin(t*d)/Math.sin(d),x=A*Math.cos(lat)*Math.cos(lon)+B*Math.cos(lat2)*Math.cos(lon2),y=A*Math.cos(lat)*Math.sin(lon)+B*Math.cos(lat2)*Math.sin(lon2),z=A*Math.sin(lat)+B*Math.sin(lat2);return [deg(Math.atan2(z,Math.sqrt(x*x+y*y))),deg(Math.atan2(y,x))];}
+ function selected(){return {a:places[+from.value],b:places[+to.value]};}
+ function soundStart(){if(!$('flightSound').checked)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();osc=audioCtx.createOscillator();gain=audioCtx.createGain();osc.type='sawtooth';osc.frequency.value=72;gain.gain.value=.018;osc.connect(gain);gain.connect(audioCtx.destination);osc.start();}catch(e){}}
+ function soundStop(){try{if(gain&&audioCtx){gain.gain.setTargetAtTime(0,audioCtx.currentTime,.12);osc.stop(audioCtx.currentTime+.5);}}catch(e){}osc=null;gain=null;}
+ function drawRoute(fit){const {a,b}=selected();if(a===b){$('flightStatus').textContent='اختر بلدين مختلفين لبدء الرحلة.';return false;}const km=distance(a,b),bearingValue=bearing(a,b);const coords=Array.from({length:81},(_,i)=>interpolate(a,b,i/80));if(routeLine)map.removeLayer(routeLine);if(trailLine)map.removeLayer(trailLine);if(plane)map.removeLayer(plane);routeLine=L.polyline(coords,{color:'#31baff',weight:4,dashArray:'9 9',opacity:.9}).addTo(map);trailLine=L.polyline([],{color:'#ffd54a',weight:5,opacity:.95}).addTo(map);plane=L.marker(coords[0],{icon:L.divIcon({className:'',html:'<div class="plane-marker">✈️</div>',iconSize:[38,38],iconAnchor:[19,19]})}).addTo(map);if(fit)map.fitBounds(routeLine.getBounds().pad(.22));$('mapRouteLabel').textContent=a.flag+' '+a.name.split(' — ')[0]+'  ← ✈️ →  '+b.flag+' '+b.name.split(' — ')[0];$('flightDistance').textContent=Math.round(km).toLocaleString('en-US')+' كم';$('factDistance').textContent=Math.round(km).toLocaleString('en-US')+' كم';$('factBearing').textContent=Math.round(bearingValue)+'°';return coords;}
+ let route=drawRoute(true);
+ function update(){const pct=Math.min(1,elapsed/totalSeconds),idx=Math.min(80,Math.floor(pct*80)),point=route[idx];$('flightPercent').textContent=Math.floor(pct*100)+'%';$('flightElapsed').textContent=fmt(elapsed);$('flightRemaining').textContent=fmt(totalSeconds-elapsed);$('factPosition').textContent=progress>=1?'وصلت الطائرة 🎉':(pct===0?'بانتظار الإقلاع':Math.abs(point[0]).toFixed(1)+'° ، '+Math.abs(point[1]).toFixed(1)+'°');if(plane)plane.setLatLng(point);if(trailLine)trailLine.setLatLngs(route.slice(0,idx+1));if(pct>=1){running=false;cancelAnimationFrame(raf);soundStop();$('flightStatus').textContent='🎉 وصلت الطائرة إلى وجهتها بسلام!';$('pauseFlight').disabled=true;$('startFlight').disabled=false;$('startFlight').textContent='↻ ابدأ رحلة جديدة';} }
+ function tick(ts){if(!running)return;if(!lastTick)lastTick=ts;const delta=(ts-lastTick)/1000;lastTick=ts;elapsed=Math.min(totalSeconds,elapsed+delta);progress=elapsed/totalSeconds;update();if(running)raf=requestAnimationFrame(tick);}
+ function start(){if(running)return;if(progress>=1)reset();if(!route)route=drawRoute(true);if(!route)return;running=true;lastTick=0;$('flightStatus').textContent='🛫 الطائرة في الجو الآن';$('startFlight').disabled=true;$('pauseFlight').disabled=false;$('pauseFlight').textContent='⏸ إيقاف مؤقت';soundStart();raf=requestAnimationFrame(tick);}
+ function pause(){if(!running)return;running=false;cancelAnimationFrame(raf);soundStop();$('flightStatus').textContent='⏸ الرحلة متوقفة مؤقتًا';$('startFlight').disabled=false;$('startFlight').textContent='▶ استكمال الرحلة';$('pauseFlight').disabled=true;}
+ function reset(){running=false;cancelAnimationFrame(raf);soundStop();elapsed=0;progress=0;totalSeconds=Number(duration.value)*60;lastTick=0;route=drawRoute(true);$('flightStatus').textContent='✈️ الطائرة على أرض المطار';$('startFlight').disabled=false;$('startFlight').textContent='▶ انطلق الآن';$('pauseFlight').disabled=true;$('flightPercent').textContent='0%';$('flightElapsed').textContent='00:00';$('flightRemaining').textContent=fmt(totalSeconds);$('factPosition').textContent='بانتظار الإقلاع';$('flightDistance').textContent='—';}
+ $('startFlight').addEventListener('click',start);$('pauseFlight').addEventListener('click',pause);$('resetFlight').addEventListener('click',reset);
+ [from,to].forEach(el=>el.addEventListener('change',reset));duration.addEventListener('change',()=>{if(!running)reset();});
+ $('flightSound').addEventListener('change',()=>{if(!$('flightSound').checked)soundStop();else if(running)soundStart();});
+ update();setTimeout(()=>map.invalidateSize(),250);
+})();
+</script>
+</body></html>
