@@ -13,6 +13,30 @@
   document.head.appendChild(script);
 })();
 
+// زر Backspace للرجوع داخل صفحات المنصة، دون التأثير على الكتابة في الحقول.
+(function enableBackspaceNavigation() {
+  if (window.__platformBackspaceNavigation) return;
+  window.__platformBackspaceNavigation = true;
+  document.addEventListener("keydown", function (event) {
+    if (event.key !== "Backspace" || event.altKey || event.ctrlKey || event.metaKey) return;
+    const target = event.target;
+    const editable = target && (
+      target.isContentEditable ||
+      target.closest && target.closest("input, textarea, select, [contenteditable='true'], [role='textbox']")
+    );
+    if (editable) return;
+    event.preventDefault();
+    const referrer = document.referrer;
+    let cameFromPlatform = false;
+    try { cameFromPlatform = !!referrer && new URL(referrer).origin === location.origin; } catch (e) {}
+    if (cameFromPlatform && history.length > 1) {
+      history.back();
+    } else if (!/(^|\\/)index\\.html?$/.test(location.pathname)) {
+      location.href = "index.html";
+    }
+  });
+})();
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { 
   getFirestore, collection, addDoc, getDocs, getDoc, doc, updateDoc, setDoc, deleteDoc, 
