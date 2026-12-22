@@ -13,4 +13,17 @@
 <button class="key" data-value="1">1</button><button class="key" data-value="2">2</button><button class="key" data-value="3">3</button><button class="key" data-value="0">0</button><button class="key utility" data-action="memory-clear">MC</button>
 <button class="key" data-value=".">.</button><button class="key" data-value="00">00</button><button class="key function" data-value="±">±</button><button class="key equals" data-action="equals">=</button><button class="key utility" data-action="copy">نسخ</button>
 </div><div class="calc-foot"><span>يمكنك استخدام لوحة مفاتيح الكمبيوتر أيضًا</span><button type="button" id="clearHistory">مسح السجل</button></div><ol id="calcLog" class="calc-log" aria-label="سجل العمليات"></ol></section></main>
-<script type="module" src="platform.js"></script><script src="calculator.js" defer></script></body></html>
+<script>
+(function(){
+  function setCalcViewport(){
+    var h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+    document.documentElement.style.setProperty('--calc-vh', h + 'px');
+    document.documentElement.style.height = h + 'px';
+    document.body.style.height = h + 'px';
+  }
+  setCalcViewport();
+  window.addEventListener('resize', setCalcViewport, {passive:true});
+  window.addEventListener('orientationchange', setCalcViewport, {passive:true});
+  if(window.visualViewport) window.visualViewport.addEventListener('resize', setCalcViewport, {passive:true});
+})();
+</script>\n<script type="module" src="platform.js"></script><script src="calculator.js" defer></script></body></html>
