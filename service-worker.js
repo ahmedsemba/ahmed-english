@@ -1,36 +1,69 @@
-const CACHE_NAME = "ahmed-english-pwa-v2";
+const CACHE_NAME = "ahmed-english-pwa-v3";
 const CORE_FILES = [
   "./",
   "./index.html",
-  "./study-space.html",
   "./offline.html",
+  "./manifest.json",
   "./app.css",
   "./logo.svg",
+  "./logo.png",
   "./brand-app-icon.webp",
+
+  // Homepage styles and scripts
+  "./assistant-bot.css",
+  "./home-info.css",
+  "./home-services.css",
+  "./home-services-modal.css",
+  "./home-layout.css",
+  "./home-redesign.css",
+  "./section-directory.css",
+  "./daily-life.css",
+  "./visitor-counter.js",
+  "./platform.js",
+  "./daily-learning.js",
+  "./word-of-day.js",
+  "./home-info.js",
+  "./daily-life.js",
+  "./audio-feedback.js",
+  "./assistant-bot-data.js",
+  "./assistant-bot.js",
+
+  // Offline study, games and calculator
+  "./study-space.html",
   "./games.html",
   "./games.css",
   "./classic-game.html",
-  "./games.js?v=separate-pages-1",
+  "./games.js",
   "./game-extra.html",
   "./game-extra.css",
-  "./game-extra.js?v=separate-pages-1",
+  "./game-extra.js",
   "./calculator.html",
   "./calculator.css",
   "./calculator.js"
 ];
 
 self.addEventListener("install", event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(CORE_FILES))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    // A single unavailable optional file must not prevent the whole app shell
+    // from being installed for offline use.
+    await Promise.all(CORE_FILES.map(path =>
+      cache.add(path).catch(error => {
+        console.warn("Offline cache skipped:", path, error);
+        return null;
+      })
+    ));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key.startsWith("ahmed-english-pwa-") && key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(keys => Promise.all(
+        keys.filter(key => key.startsWith("ahmed-english-pwa-") && key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      ))
       .then(() => self.clients.claim())
   );
 });
@@ -43,33 +76,49 @@ self.addEventListener("fetch", event => {
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === "navigate") {
-    event.respondWith(
-      fetch(request)
-        .then(response => {
-          if (response && response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(async () => {
-          const cached = await caches.match(request);
-          return cached || await caches.match("./offline.html") || await caches.match("./index.html");
-        })
-    );
+    event.respondWith((async () => {
+      try {
+        const response = await fetch(request);
+        if (response && response.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
+        }
+        return response;
+      } catch (error) {
+        // Ignore URL version parameters when looking up a previously saved page.
+        const cached = await caches.match(request, { ignoreSearch: true });
+        if (cached) return cached;
+
+        const offlinePage = await caches.match("./offline.html", { ignoreSearch: true });
+        if (offlinePage) return offlinePage;
+
+        const homePage = await caches.match("./index.html", { ignoreSearch: true });
+        if (homePage) return homePage;
+
+        return new Response("أنت غير متصل بالإنترنت. افتح المنصة مرة أخرى بعد الاتصال لتحميل ملفاتها.", {
+          status: 503,
+          headers: { "Content-Type": "text/plain; charset=utf-8" }
+        });
+      }
+    })());
     return;
   }
 
-  event.respondWith(
-    caches.match(request).then(cached => {
-      const network = fetch(request).then(response => {
-        if (response && response.ok && (response.type === "basic" || response.type === "default")) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-        }
-        return response;
-      }).catch(() => cached);
-      return cached || network;
-    })
-  );
+  event.respondWith((async () => {
+    // Query strings are often used only for cache-busting; the saved local
+    // file should still be available when offline.
+    const cached = await caches.match(request, { ignoreSearch: true });
+    if (cached) return cached;
+
+    try {
+      const response = await fetch(request);
+      if (response && response.ok && (response.type === "basic" || response.type === "default")) {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(request, response.clone());
+      }
+      return response;
+    } catch (error) {
+      return new Response("", { status: 504, statusText: "Offline resource unavailable" });
+    }
+  })());
 });
