@@ -19,7 +19,7 @@
     try { cameFromPlatform = !!referrer && new URL(referrer).origin === location.origin; } catch (e) {}
     if (cameFromPlatform && history.length > 1) {
       history.back();
-    } else if (!/(^|\\/)index\\.html?$/.test(location.pathname)) {
+    } else if (location.pathname !== "/" && !location.pathname.endsWith("/index.html") && !location.pathname.endsWith("/index.htm")) {
       location.href = "index.html";
     }
   });
