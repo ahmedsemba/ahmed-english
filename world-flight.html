@@ -139,12 +139,12 @@
  {name:'نيجيريا — لاغوس',flag:'🇳🇬',lat:6.5244,lon:3.3792},
  {name:'غانا — أكرا',flag:'🇬🇭',lat:5.6037,lon:-0.187},
  {name:'السنغال — داكار',flag:'🇸🇳',lat:14.7167,lon:-17.4677}
-;
+ ];
  const from=document.getElementById('flightFrom'),to=document.getElementById('flightTo'),duration=document.getElementById('flightDuration');
  places.forEach((p,i)=>{const a=new Option(p.flag+' '+p.name,i),b=new Option(p.flag+' '+p.name,i);from.add(a);to.add(b);});
- from.value='0';to.value='14';
+ from.value='0';to.value='38';
  const map=L.map('flightMap',{worldCopyJump:true,minZoom:2}).setView([25,35],2);
- const streetLayer=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',subdomains:'abc',maxZoom:19});const terrainLayer=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors, SRTM | © OpenTopoMap (CC-BY-SA)',subdomains:'abc',maxZoom:17});streetLayer.addTo(map);L.control.layers({'خريطة الشوارع':streetLayer,'التضاريس والجبال':terrainLayer},null,{position:'topleft',collapsed:false}).addTo(map);
+ const streetLayer=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',subdomains:'abc',maxZoom:19});const terrainLayer=L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors, SRTM | © OpenTopoMap (CC-BY-SA)',subdomains:'abc',maxZoom:17});streetLayer.addTo(map);L.control.layers({'خريطة الشوارع':streetLayer,'التضاريس والجبال':terrainLayer},null,{position:'bottomleft',collapsed:true}).addTo(map);
  let routeLine=null,trailLine=null,plane=null,progress=0,elapsed=0,totalSeconds=900,running=false,lastTick=0,raf=0,audioCtx=null,osc=null,gain=null,followPlane=true,lastCameraMove=0,speedMultiplier=3;
  const $=id=>document.getElementById(id),fmt=s=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');};
  const rad=d=>d*Math.PI/180,deg=r=>r*180/Math.PI;
