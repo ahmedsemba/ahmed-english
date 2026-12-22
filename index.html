@@ -261,5 +261,15 @@
   <script src="audio-feedback.js" defer></script>
   <script src="assistant-bot-data.js" defer></script>
   <script src="assistant-bot.js" defer></script>
+  <script>
+    // Register the PWA worker so the home page and selected study tools can work offline.
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./service-worker.js').catch(function (error) {
+          console.warn('تعذر تفعيل وضع العمل دون إنترنت:', error);
+        });
+      });
+    }
+  </script>
 </body>
 </html>
