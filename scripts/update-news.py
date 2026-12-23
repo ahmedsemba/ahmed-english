@@ -6,7 +6,7 @@ import re
 import time
 import urllib.request
 import urllib.error
-import xml.etree.ElementTree as ET
+import feedparser
 from datetime import datetime
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -24,14 +24,10 @@ def clean_text(value):
 
 
 def parse_feed(xml_data):
-    # Some responses contain more than one RSS root element. Wrapping the
-    # document fragments in one root lets us safely read all item elements.
-    xml_text = xml_data.decode("utf-8-sig", errors="replace")
-    xml_text = re.sub(r"<\?xml[^>]*\?>", "", xml_text, flags=re.IGNORECASE)
-    xml_text = re.sub(r"<!DOCTYPE[^>]*>", "", xml_text, flags=re.IGNORECASE)
-    # Remove characters forbidden by XML 1.0; some RSS descriptions contain them.
-    xml_text = re.sub(r"[\x00-\x08\x0B\x0C\x0E-\x1F\uD800-\uDFFF\uFFFE\uFFFF]", "", xml_text)
-    return ET.fromstring("<feed-wrapper>" + xml_text + "</feed-wrapper>")
+    # feedparser is deliberately tolerant of imperfect RSS/XML responses.
+    # Some Youm7 descriptions contain malformed markup that breaks strict XML parsers.
+    parsed = feedparser.parse(xml_data)
+    return parsed.entries
 
 
 def cairo_label(value):
@@ -62,11 +58,11 @@ def main():
 
     root = parse_feed(xml_data)
     items = []
-    for item in root.findall(".//item"):
-        title = clean_text(item.findtext("title"))
-        link = (item.findtext("link") or "").strip()
-        description = clean_text(item.findtext("description"))
-        pub_date = (item.findtext("pubDate") or "").strip()
+    for item in root:
+        title = clean_text(item.get("title", ""))
+        link = (item.get("link") or "").strip()
+        description = clean_text(item.get("summary", item.get("description", "")))
+        pub_date = (item.get("published") or item.get("updated") or "").strip()
         if not title or not link.startswith(("https://www.youm7.com/", "http://www.youm7.com/", "https://youm7.com/")):
             continue
         items.append({
