@@ -57,6 +57,7 @@ def main():
             time.sleep(5 * (attempt + 1))
 
     root = parse_feed(xml_data)
+    print("RSS diagnostic:", {"entries": len(root), "first_entries": [{"keys": list(x.keys()), "link": x.get("link"), "title": x.get("title")} for x in root[:5]]})
     items = []
     for item in root:
         title = clean_text(item.get("title", ""))
@@ -77,7 +78,7 @@ def main():
             break
 
     if not items:
-        raise RuntimeError("The RSS feed returned no usable news items; keeping the previous file.")
+        raise RuntimeError("The RSS feed returned no usable news items; keeping the previous file. Parsed entries: " + str(len(root)))
 
     now = datetime.now(CAIRO)
     updated = now.isoformat(timespec="seconds")
