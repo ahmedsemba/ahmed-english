@@ -30,7 +30,7 @@ def parse_feed(xml_data):
     xml_text = re.sub(r"<\?xml[^>]*\?>", "", xml_text, flags=re.IGNORECASE)
     xml_text = re.sub(r"<!DOCTYPE[^>]*>", "", xml_text, flags=re.IGNORECASE)
     # Remove characters forbidden by XML 1.0; some RSS descriptions contain them.
-    xml_text = re.sub(r"[\\x00-\\x08\\x0B\\x0C\\x0E-\\x1F\\uD800-\\uDFFF\\uFFFE\\uFFFF]", "", xml_text)
+    xml_text = re.sub(r"[\x00-\x08\x0B\x0C\x0E-\x1F\uD800-\uDFFF\uFFFE\uFFFF]", "", xml_text)
     return ET.fromstring("<feed-wrapper>" + xml_text + "</feed-wrapper>")
 
 
