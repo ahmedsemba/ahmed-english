@@ -20,7 +20,7 @@ CAIRO = ZoneInfo("Africa/Cairo")
 def clean_text(value):
     value = html.unescape(value or "")
     value = re.sub(r"<[^>]+>", " ", value)
-    return re.sub(r"\\s+", " ", value).strip()
+    return re.sub(r"\s+", " ", value).strip()
 
 
 class Youm7NewsParser(HTMLParser):
@@ -126,7 +126,7 @@ def main():
         "source_url": SOURCE_URL,
         "items": items,
     }
-    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Updated {len(items)} Youm7 articles at {updated_label}")
 
 
