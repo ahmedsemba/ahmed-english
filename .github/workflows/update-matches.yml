@@ -6,8 +6,7 @@ on:
       - "scripts/update_matches.py"
       - ".github/workflows/update-matches.yml"
   schedule:
-    # Retry every three hours. The script checks the published Cairo date and
-    # calls API-Football only until today's data is successfully published.
+    # Refresh every three hours so live scores and fixture statuses stay current.
     - cron: "17 */3 * * *"
   workflow_dispatch:
 permissions:
@@ -29,7 +28,6 @@ jobs:
       - name: Fetch and filter today's important matches
         env:
           API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-          ONLY_IF_STALE: ${{ github.event_name != 'workflow_dispatch' }}
         run: python scripts/update_matches.py
       - name: Publish matches data
         run: |
