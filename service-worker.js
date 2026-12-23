@@ -1,4 +1,4 @@
-const CACHE_NAME = "ahmed-english-pwa-v3";
+const CACHE_NAME = "ahmed-english-pwa-v4";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -85,7 +85,6 @@ self.addEventListener("fetch", event => {
         }
         return response;
       } catch (error) {
-        // Ignore URL version parameters when looking up a previously saved page.
         const cached = await caches.match(request, { ignoreSearch: true });
         if (cached) return cached;
 
@@ -105,15 +104,32 @@ self.addEventListener("fetch", event => {
   }
 
   event.respondWith((async () => {
-    // Query strings are often used only for cache-busting; the saved local
-    // file should still be available when offline.
+    const cache = await caches.open(CACHE_NAME);
+
+    // Frequently refreshed JSON data (news, matches, market prices, etc.)
+    // must try the network first. Keep the last successful copy as an
+    // offline fallback so the PWA still works without an internet connection.
+    if (/\.json$/i.test(url.pathname)) {
+      try {
+        const response = await fetch(request);
+        if (response && response.ok) {
+          await cache.put(request, response.clone());
+        }
+        return response;
+      } catch (error) {
+        const cached = await caches.match(request, { ignoreSearch: true });
+        if (cached) return cached;
+        return new Response("", { status: 504, statusText: "Offline data unavailable" });
+      }
+    }
+
+    // Static app files remain cache-first for fast loading and offline use.
     const cached = await caches.match(request, { ignoreSearch: true });
     if (cached) return cached;
 
     try {
       const response = await fetch(request);
       if (response && response.ok && (response.type === "basic" || response.type === "default")) {
-        const cache = await caches.open(CACHE_NAME);
         await cache.put(request, response.clone());
       }
       return response;
