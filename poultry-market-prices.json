@@ -1,25 +1,25 @@
 {
   "source_name": "المرشد للدواجن",
   "source_url": "https://www.elmorshdledwagn.com/prices/l2",
-  "checked_at": "2026-12-23T15:54:31+02:00",
-  "checked_date": "2026-12-23",
-  "data_date": "2026-12-23",
+  "checked_at": "2026-12-24T15:58:17+02:00",
+  "checked_date": "2026-12-24",
+  "data_date": "2026-12-24",
   "items": [
     {
       "name": "اللحم الابيض",
-      "indicator": "▲",
+      "indicator": "▼",
       "price": 64.0,
       "price_label": "سعر السوق"
     },
     {
       "name": "اللحم الساسو",
-      "indicator": "■",
-      "max_price": 96.0,
-      "min_price": 95.0
+      "indicator": "▼",
+      "max_price": 94.0,
+      "min_price": 93.0
     },
     {
       "name": "معلن شركات الكتاكيت",
-      "indicator": "▲",
+      "indicator": "■",
       "max_price": 20.0,
       "min_price": 15.0
     },
@@ -43,15 +43,15 @@
     },
     {
       "name": "بيض ابيض",
-      "indicator": "■",
-      "max_price": 111.0,
-      "min_price": 108.0
+      "indicator": "▼",
+      "max_price": 108.0,
+      "min_price": 104.0
     },
     {
       "name": "بيض احمر",
-      "indicator": "■",
-      "max_price": 121.0,
-      "min_price": 118.0
+      "indicator": "▼",
+      "max_price": 115.0,
+      "min_price": 112.0
     },
     {
       "name": "بيض بلدي",
@@ -104,7 +104,7 @@
     {
       "name": "امهات هبرد كبير",
       "indicator": "▲",
-      "max_price": 48.0,
+      "max_price": 50.0,
       "note": "الحد الأدنى غير محدد بالمصدر"
     },
     {
