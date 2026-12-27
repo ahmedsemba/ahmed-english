@@ -105,7 +105,7 @@ def request_fixtures(day):
             with urllib.request.urlopen(request, timeout=35) as response:
                 data = json.loads(response.read().decode("utf-8"))
             if data.get("errors"):
-                raise RuntimeError("API-Football returned an API error; details withheld.")
+                raise RuntimeError("API-Football error category: " + ", ".join(str(k) for k in (data["errors"] if isinstance(data["errors"], dict) else ["unknown"])))
             fixtures = data.get("response")
             if not isinstance(fixtures, list):
                 raise RuntimeError("Unexpected fixtures response format.")
