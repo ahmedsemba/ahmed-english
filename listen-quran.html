@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>استمع إلى القرآن الكريم</title><link rel="stylesheet" href="app.css"><style>
+main.listen{max-width:650px;margin:32px auto;padding:20px} .listen section{padding:24px;border:1px solid #55778d;border-radius:20px;background:#142f46;color:#fff} .listen h1{font-size:1.8rem} .listen label{display:block;margin:18px 0 8px} .listen select,.listen audio{width:100%;box-sizing:border-box} .listen select,.listen button{padding:12px;border-radius:10px;font:inherit} .listen audio{margin-top:20px} .listen a{color:inherit} 
+</style></head><body><div class="site-top-bar"><a class="top-back-btn" href="index.html">← الرئيسية</a></div>
+<main class="listen"><section><h1>🎧 استمع إلى القرآن الكريم</h1><p>اختر القارئ والسورة ثم اضغط تشغيل.</p>
+<label for="reader">اسم الشيخ</label><select id="reader" disabled><option>جار تحميل القراء…</option></select>
+<label for="surah">اسم السورة</label><select id="surah" disabled><option>جار التحميل…</option></select>
+<audio id="audio" controls preload="none"></audio><p id="status" role="status"></p><button id="retry" hidden>إعادة تحميل القائمة</button>
+<p>تحتاج التلاوات إلى اتصال بالإنترنت. المصدر: <a href="https://mp3quran.net/" target="_blank" rel="noopener">MP3Quran</a></p></section></main>
+<script>
+const reader=document.getElementById('reader'),surah=document.getElementById('surah'),audio=document.getElementById('audio'),status=document.getElementById('status'),retry=document.getElementById('retry');
+let readers=[],suras=[];
+async function get(path){const r=await fetch('https://www.mp3quran.net/api/v3/'+path+'?language=ar');if(!r.ok)throw Error();return r.json()}
+function option(sel,value,label){const o=document.createElement('option');o.value=value;o.textContent=label;sel.append(o)}
+function update(){audio.pause();audio.removeAttribute('src');audio.load();const r=readers[Number(reader.value)];if(!r)return;const m=r.moshaf.find(m=>m.server&&String(m.surah_list).split(',').map(Number).includes(Number(surah.value)));if(!m){status.textContent='هذه السورة غير متاحة بهذا الصوت.';return}audio.src=m.server.replace(/\/?$/,'/')+String(surah.value).padStart(3,'0')+'.mp3';status.textContent='اضغط تشغيل في المشغل للاستماع.'}
+async function load(){retry.hidden=true;status.textContent='جار تحميل القوائم…';try{const [a,b]=await Promise.all([get('reciters'),get('suwar')]);readers=a.reciters.filter(x=>x.moshaf&&x.moshaf.some(m=>m.server&&m.surah_list));suras=b.suwar;if(!readers.length||!suras.length)throw Error();reader.replaceChildren();surah.replaceChildren();readers.forEach((r,i)=>option(reader,i,r.name));suras.forEach(s=>option(surah,s.id,s.name));reader.disabled=surah.disabled=false;update()}catch(e){status.textContent='تعذر تحميل القوائم. تحقق من الإنترنت وحاول مجددًا.';retry.hidden=false}}
+reader.onchange=surah.onchange=update;audio.onerror=()=>{if(audio.getAttribute('src'))status.textContent='تعذر تشغيل التلاوة. جرّب مرة أخرى أو اختر قارئًا آخر.'};retry.onclick=load;load();
+</script></body></html>
