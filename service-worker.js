@@ -1,4 +1,4 @@
-const CACHE_NAME = "ahmed-english-pwa-v5";
+const CACHE_NAME = "ahmed-english-pwa-v6";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -28,6 +28,7 @@ const CORE_FILES = [
   "./assistant-bot-data.js",
   "./assistant-bot.js",
   "./matches-today.js",
+  "./matches-today.json",
 
   // Offline study, games and calculator
   "./study-space.html",
