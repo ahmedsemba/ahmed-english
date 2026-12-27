@@ -1,12 +1,10 @@
-name: Update important matches of the day
-# Curated senior competitions only.
+name: Update today's football matches from FilGoal
 on:
   push:
     paths:
       - "scripts/update_matches.py"
       - ".github/workflows/update-matches.yml"
   schedule:
-    # Refresh every three hours so live scores and fixture statuses stay current.
     - cron: "17 */3 * * *"
   workflow_dispatch:
 permissions:
@@ -25,9 +23,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Fetch and filter today's important matches
-        env:
-          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+      - name: Fetch today's fixtures from FilGoal
         run: python scripts/update_matches.py
       - name: Publish matches data
         run: |
@@ -38,6 +34,6 @@ jobs:
             echo "No matches data changes."
             exit 0
           fi
-          git commit -m "Update important matches of the day"
+          git commit -m "Update today's football matches from FilGoal"
           git pull --rebase --autostash origin main
           git push origin HEAD:main
