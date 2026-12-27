@@ -1,10 +1,10 @@
 {
   "date": "2026-12-27",
-  "updated_at": "2026-12-27T10:48:30+02:00",
-  "updated_label": "2026-12-27 10:48 بتوقيت القاهرة",
+  "updated_at": "2026-12-27T11:03:54+02:00",
+  "updated_label": "2026-12-27 11:03 بتوقيت القاهرة",
   "source": "FilGoal",
   "source_url": "https://www.filgoal.com/matches?date=2026-12-27",
-  "total_checked": 5,
+  "broadcaster_source": "Kooora",
   "count": 5,
   "items": [
     {
@@ -13,7 +13,7 @@
       "timestamp": 1798380000,
       "status": "NS",
       "status_long": "لم تبدأ",
-      "elapsed": 48,
+      "elapsed": 63,
       "home": "كوفنتري سيتي",
       "away": "تشيلسي",
       "home_logo": "https://semedia.filgoal.com/Photos/Team/Medium/821.png",
@@ -24,7 +24,8 @@
       "country": "",
       "league_logo": "",
       "round": "الأسبوع 17",
-      "venue": ""
+      "venue": "",
+      "broadcasters": []
     },
     {
       "id": 375980,
@@ -32,7 +33,7 @@
       "timestamp": 1798383600,
       "status": "NS",
       "status_long": "لم تبدأ",
-      "elapsed": -11,
+      "elapsed": 3,
       "home": "الشرقية إنبي",
       "away": "البنك الأهلي",
       "home_logo": "https://semedia.filgoal.com/Photos/Team/Medium/150.png",
@@ -43,7 +44,8 @@
       "country": "",
       "league_logo": "",
       "round": "الأسبوع 13",
-      "venue": ""
+      "venue": "",
+      "broadcasters": []
     },
     {
       "id": 377101,
@@ -51,7 +53,7 @@
       "timestamp": 1798389000,
       "status": "NS",
       "status_long": "لم تبدأ",
-      "elapsed": -101,
+      "elapsed": -86,
       "home": "مانشستر يونايتد",
       "away": "نوتنجهام فورست",
       "home_logo": "https://semedia.filgoal.com/Photos/Team/Medium/95.png",
@@ -62,7 +64,8 @@
       "country": "",
       "league_logo": "",
       "round": "الأسبوع 17",
-      "venue": ""
+      "venue": "",
+      "broadcasters": []
     },
     {
       "id": 375983,
@@ -70,7 +73,7 @@
       "timestamp": 1798394400,
       "status": "NS",
       "status_long": "لم تبدأ",
-      "elapsed": -191,
+      "elapsed": -176,
       "home": "بيراميدز",
       "away": "الزمالك",
       "home_logo": "https://semedia.filgoal.com/Photos/Team/Medium/1451.png",
@@ -81,7 +84,8 @@
       "country": "",
       "league_logo": "",
       "round": "الأسبوع 13",
-      "venue": ""
+      "venue": "",
+      "broadcasters": []
     },
     {
       "id": 377096,
@@ -89,7 +93,7 @@
       "timestamp": 1798398000,
       "status": "NS",
       "status_long": "لم تبدأ",
-      "elapsed": -251,
+      "elapsed": -236,
       "home": "كريستال بالاس",
       "away": "أرسنال",
       "home_logo": "https://semedia.filgoal.com/Photos/Team/Medium/299.png",
@@ -100,7 +104,8 @@
       "country": "",
       "league_logo": "",
       "round": "الأسبوع 17",
-      "venue": ""
+      "venue": "",
+      "broadcasters": []
     }
   ]
 }
