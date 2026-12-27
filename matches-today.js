@@ -85,7 +85,7 @@ function render(data) {
       '<div class="match-center"><div class="match-time"><strong>' + esc(cairoTime(item.date)) + '</strong><span>' + esc(statusText(item)) + '</span></div><div class="match-result">' + score(item) + '</div></div>' +
       '<div class="match-team match-away">' + (item.away_logo ? '<img src="' + esc(item.away_logo) + '" alt="" loading="lazy">' : '') + '<strong>' + esc(teamName(item.away)) + '</strong></div>' +
       (item.round ? '<div class="match-round">' + esc(item.round) + '</div>' : '') +
-      '<div class="match-broadcaster" style="grid-column:1/-1;text-align:center;font-size:.82rem;margin-top:5px;color:var(--text-secondary,#64748b)">📺 <strong>الناقل:</strong> ' +
+      '<div class="match-broadcaster">📺 <strong>الناقل:</strong> ' +
       ((Array.isArray(item.broadcasters) && item.broadcasters.length) ? item.broadcasters.map(ch => {
         const name = esc(ch.name || '');
         const url = String(ch.url || '');
