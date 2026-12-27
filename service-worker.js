@@ -1,4 +1,4 @@
-const CACHE_NAME = "ahmed-english-pwa-v6";
+const CACHE_NAME = "ahmed-english-pwa-v7";
 const CORE_FILES = [
   "./",
   "./index.html",
