@@ -60,11 +60,11 @@ def main():
     fixtures = fetch_today(day)
     try:
         kooora_matches = fetch_kooora_broadcasters()
-        print(f\"Loaded broadcaster details for {len(kooora_matches)} Kooora match cards.\")
+        print(f"Loaded broadcaster details for {len(kooora_matches)} Kooora match cards.")
     except Exception as exc:
         # Fixtures remain available even if the separate broadcaster source is temporarily down.
         kooora_matches = []
-        print(f\"Warning: broadcaster source unavailable: {exc}\")
+        print(f"Warning: broadcaster source unavailable: {exc}")
     items = []
 
     for fixture in fixtures:
