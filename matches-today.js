@@ -89,7 +89,7 @@ function render(data) {
       ((Array.isArray(item.broadcasters) && item.broadcasters.length) ? item.broadcasters.map(ch => {
         const name = esc(ch.name || '');
         const url = String(ch.url || '');
-        return /^https?:\\/\\//i.test(url) ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + name + '</a>' : name;
+        return (url.startsWith('https://') || url.startsWith('http://')) ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + name + '</a>' : name;
       }).join(' / ') : 'غير محدد من المصدر') + '</div>' +
     '</article>').join('') + '</section>';
   }).join('');
@@ -97,7 +97,7 @@ function render(data) {
   root.innerHTML = '<div class="news-heading"><div><span class="news-eyebrow">TODAY\'S IMPORTANT FOOTBALL MATCHES</span><h2>⚽ مباريات اليوم</h2><p>' + esc(dayLabel) + ' · المواعيد بتوقيت القاهرة</p></div><span class="news-updated">' + (data.updated_label ? 'آخر تحديث: ' + esc(data.updated_label) : '') + '</span></div>' +
     '<div class="matches-summary"><strong>' + items.length + '</strong> مباراة اليوم</div>' +
     (sections || '<p class="news-empty">لا توجد مباريات من البطولات المختارة اليوم. تابعنا غدًا لمعرفة المواجهات القادمة.</p>') +
-    '<p class="sports-news-source">مصدر البيانات: <a href="https://www.filgoal.com/matches" target="_blank" rel="noopener noreferrer">في الجول</a></p>';
+    '<p class="sports-news-source">مصدر المباريات: <a href="https://www.filgoal.com/matches" target="_blank" rel="noopener noreferrer">في الجول</a> · مصدر القنوات الناقلة: <a href="https://www.kooora.com/كرة-القدم/مباريات-اليوم" target="_blank" rel="noopener noreferrer">كووورة</a></p>';
 }
 async function load() {
   try {
