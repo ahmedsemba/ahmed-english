@@ -1,7 +1,7 @@
 {
   "date": "2026-12-27",
-  "updated_at": "2026-12-27T11:03:54+02:00",
-  "updated_label": "2026-12-27 11:03 بتوقيت القاهرة",
+  "updated_at": "2026-12-27T11:18:33+02:00",
+  "updated_label": "2026-12-27 11:18 بتوقيت القاهرة",
   "source": "FilGoal",
   "source_url": "https://www.filgoal.com/matches?date=2026-12-27",
   "broadcaster_source": "Kooora",
@@ -13,7 +13,7 @@
       "timestamp": 1798380000,
       "status": "NS",
       "status_long": "لم تبدأ",
-      "elapsed": 63,
+      "elapsed": 78,
       "home": "كوفنتري سيتي",
       "away": "تشيلسي",
       "home_logo": "https://semedia.filgoal.com/Photos/Team/Medium/821.png",
@@ -25,7 +25,48 @@
       "league_logo": "",
       "round": "الأسبوع 17",
       "venue": "",
-      "broadcasters": []
+      "broadcasters": [
+        {
+          "name": "beIN Sports Mena 1",
+          "url": "https://connect.bein.com/live/65"
+        },
+        {
+          "name": "beIN Sports ENG 1",
+          "url": "https://connect.bein.com/live/59"
+        },
+        {
+          "name": "beIN SPORTS CONNECT",
+          "url": "https://connect.beinsports.com/"
+        },
+        {
+          "name": "TOD TV",
+          "url": "https://www.tod.tv/ar/sports"
+        },
+        {
+          "name": "Supersport Premiere League",
+          "url": "https://supersport.com/"
+        },
+        {
+          "name": "SuperSport Máximo 1",
+          "url": "https://supersport.com/"
+        },
+        {
+          "name": "SuperSport Máximo 2",
+          "url": "https://supersport.com/"
+        },
+        {
+          "name": "DAZN Spain",
+          "url": "https://www.dazn.com/en-ES/welcome"
+        },
+        {
+          "name": "DStv Now",
+          "url": "https://www.google.com/goto?url=CAESTQHrOzAV-AUA39HOgvX5sMdTNTR4uWZ3XGz84F37kt9AElnum4e4db8hc4d-niU5g0t_6X4DhYGY_rvRRx3nTIc0Qj0Dag0rhB03rE_Z"
+        },
+        {
+          "name": "Disney+ Premium",
+          "url": "https://www.disneyplus.com/en-eg/welcome/filter-plans"
+        }
+      ]
     },
     {
       "id": 375980,
@@ -33,7 +74,7 @@
       "timestamp": 1798383600,
       "status": "NS",
       "status_long": "لم تبدأ",
-      "elapsed": 3,
+      "elapsed": 18,
       "home": "الشرقية إنبي",
       "away": "البنك الأهلي",
       "home_logo": "https://semedia.filgoal.com/Photos/Team/Medium/150.png",
@@ -45,7 +86,12 @@
       "league_logo": "",
       "round": "الأسبوع 13",
       "venue": "",
-      "broadcasters": []
+      "broadcasters": [
+        {
+          "name": "On Sport",
+          "url": "https://www.facebook.com/OnTimeSports?locale=ar_AR"
+        }
+      ]
     },
     {
       "id": 377101,
@@ -53,7 +99,7 @@
       "timestamp": 1798389000,
       "status": "NS",
       "status_long": "لم تبدأ",
-      "elapsed": -86,
+      "elapsed": -71,
       "home": "مانشستر يونايتد",
       "away": "نوتنجهام فورست",
       "home_logo": "https://semedia.filgoal.com/Photos/Team/Medium/95.png",
@@ -65,7 +111,52 @@
       "league_logo": "",
       "round": "الأسبوع 17",
       "venue": "",
-      "broadcasters": []
+      "broadcasters": [
+        {
+          "name": "beIN Sports Mena 1",
+          "url": "https://connect.bein.com/live/65"
+        },
+        {
+          "name": "beIN Sports ENG 1",
+          "url": "https://connect.bein.com/live/59"
+        },
+        {
+          "name": "beIN SPORTS CONNECT",
+          "url": "https://connect.beinsports.com/"
+        },
+        {
+          "name": "TOD TV",
+          "url": "https://www.tod.tv/ar/sports"
+        },
+        {
+          "name": "Supersport Premiere League",
+          "url": "https://supersport.com/"
+        },
+        {
+          "name": "SuperSport Máximo 1",
+          "url": "https://supersport.com/"
+        },
+        {
+          "name": "SuperSport Máximo 2",
+          "url": "https://supersport.com/"
+        },
+        {
+          "name": "DAZN Spain",
+          "url": "https://www.dazn.com/en-ES/welcome"
+        },
+        {
+          "name": "DStv Now",
+          "url": "https://www.google.com/goto?url=CAESTQHrOzAV-AUA39HOgvX5sMdTNTR4uWZ3XGz84F37kt9AElnum4e4db8hc4d-niU5g0t_6X4DhYGY_rvRRx3nTIc0Qj0Dag0rhB03rE_Z"
+        },
+        {
+          "name": "Disney+ Premium",
+          "url": "https://www.disneyplus.com/en-eg/welcome/filter-plans"
+        },
+        {
+          "name": "Idman TV",
+          "url": "https://idmantv.az/az"
+        }
+      ]
     },
     {
       "id": 375983,
@@ -73,7 +164,7 @@
       "timestamp": 1798394400,
       "status": "NS",
       "status_long": "لم تبدأ",
-      "elapsed": -176,
+      "elapsed": -161,
       "home": "بيراميدز",
       "away": "الزمالك",
       "home_logo": "https://semedia.filgoal.com/Photos/Team/Medium/1451.png",
@@ -85,7 +176,16 @@
       "league_logo": "",
       "round": "الأسبوع 13",
       "venue": "",
-      "broadcasters": []
+      "broadcasters": [
+        {
+          "name": "On Sport",
+          "url": "https://www.facebook.com/OnTimeSports?locale=ar_AR"
+        },
+        {
+          "name": "On Sport Max",
+          "url": "https://www.facebook.com/OnTimeSports?locale=ar_AR"
+        }
+      ]
     },
     {
       "id": 377096,
@@ -93,7 +193,7 @@
       "timestamp": 1798398000,
       "status": "NS",
       "status_long": "لم تبدأ",
-      "elapsed": -236,
+      "elapsed": -221,
       "home": "كريستال بالاس",
       "away": "أرسنال",
       "home_logo": "https://semedia.filgoal.com/Photos/Team/Medium/299.png",
