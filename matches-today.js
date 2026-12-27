@@ -62,7 +62,7 @@ const cairoTime = value => {
   const date = new Date(value);
   return new Intl.DateTimeFormat('ar-EG', {timeZone:'Africa/Cairo', hour:'numeric', minute:'2-digit', hour12:true}).format(date);
 };
-const statusText = item => '';
+const statusText = item => item.status_long || '';
 const score = item => {
   if (item.home_goals === null || item.home_goals === undefined || item.away_goals === null || item.away_goals === undefined) return '<span class="match-vs">VS</span>';
   return '<strong class="match-score">' + esc(item.home_goals) + ' - ' + esc(item.away_goals) + '</strong>';
@@ -89,9 +89,9 @@ function render(data) {
   }).join('');
   const dayLabel = data.date ? new Intl.DateTimeFormat('ar-EG',{dateStyle:'full',timeZone:'Africa/Cairo'}).format(new Date(data.date + 'T12:00:00+02:00')) : '';
   root.innerHTML = '<div class="news-heading"><div><span class="news-eyebrow">TODAY\'S IMPORTANT FOOTBALL MATCHES</span><h2>⚽ مباريات اليوم</h2><p>' + esc(dayLabel) + ' · المواعيد بتوقيت القاهرة</p></div><span class="news-updated">' + (data.updated_label ? 'آخر تحديث: ' + esc(data.updated_label) : '') + '</span></div>' +
-    '<div class="matches-summary"><strong>' + items.length + '</strong> مباراة مهمة اليوم</div>' +
+    '<div class="matches-summary"><strong>' + items.length + '</strong> مباراة اليوم</div>' +
     (sections || '<p class="news-empty">لا توجد مباريات من البطولات المختارة اليوم. تابعنا غدًا لمعرفة المواجهات القادمة.</p>') +
-    '<p class="sports-news-source">مصدر البيانات: <a href="https://www.api-football.com/" target="_blank" rel="noopener noreferrer">API-Football</a></p>';
+    '<p class="sports-news-source">مصدر البيانات: <a href="https://www.filgoal.com/matches" target="_blank" rel="noopener noreferrer">في الجول</a></p>';
 }
 async function load() {
   try {
