@@ -6,6 +6,7 @@ import urllib.request
 from html.parser import HTMLParser
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 CAIRO = ZoneInfo("Africa/Cairo")
@@ -15,6 +16,12 @@ KOOORA_URL = "https://www.kooora.com/كرة-القدم/مباريات-اليوم
 
 
 def get_html(url):
+    request = urllib.request.Request(url, headers={
+        "User-Agent": "Mozilla/5.0 (compatible; AhmedEnglishPlatform/1.0)",
+        "Accept": "text/html,application/xhtml+xml",
+        "Accept-Language": "ar,en;q=0.8",
+    })
+    url = quote(url, safe=":/?=&%")
     request = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 (compatible; AhmedEnglishPlatform/1.0)",
         "Accept": "text/html,application/xhtml+xml",
