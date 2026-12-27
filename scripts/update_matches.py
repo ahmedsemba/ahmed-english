@@ -1,232 +1,267 @@
 #!/usr/bin/env python3
-"""Publish today's FilGoal fixtures enriched with Kooora TV channels."""
+"""Publish every match shown on FilGoal for today, including scores and TV channels."""
 import json
 import re
 import urllib.request
 from html.parser import HTMLParser
 from datetime import datetime
 from pathlib import Path
-from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 CAIRO = ZoneInfo("Africa/Cairo")
 OUT = Path("matches-today.json")
 SOURCE_URL = "https://www.filgoal.com/matches?date={date}"
-KOOORA_URL = "https://www.kooora.com/كرة-القدم/مباريات-اليوم"
+VOID_TAGS = {
+    "area", "base", "br", "col", "embed", "hr", "img", "input",
+    "link", "meta", "param", "source", "track", "wbr"
+}
+
+
+class Node:
+    def __init__(self, tag, attrs=None):
+        self.tag = tag
+        self.attrs = dict(attrs or {})
+        self.children = []
+
+
+class FilGoalTreeParser(HTMLParser):
+    """Build a small tolerant HTML tree so each match card can be read as a unit."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = Node("#")
+        self.stack = [self.root]
+
+    def handle_starttag(self, tag, attrs):
+        node = Node(tag, attrs)
+        self.stack[-1].children.append(node)
+        if tag not in VOID_TAGS:
+            self.stack.append(node)
+
+    def handle_startendtag(self, tag, attrs):
+        self.stack[-1].children.append(Node(tag, attrs))
+
+    def handle_endtag(self, tag):
+        for index in range(len(self.stack) - 1, 0, -1):
+            if self.stack[index].tag == tag:
+                del self.stack[index:]
+                break
+
+    def handle_data(self, data):
+        if data:
+            self.stack[-1].children.append(data)
 
 
 def get_html(url):
     request = urllib.request.Request(url, headers={
-        "User-Agent": "Mozilla/5.0 (compatible; AhmedEnglishPlatform/1.0)",
+        "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                      "(KHTML, like Gecko) Chrome/131.0 Safari/537.36",
         "Accept": "text/html,application/xhtml+xml",
-        "Accept-Language": "ar,en;q=0.8",
-    })
-    url = quote(url, safe=":/?=&%")
-    request = urllib.request.Request(url, headers={
-        "User-Agent": "Mozilla/5.0 (compatible; AhmedEnglishPlatform/1.0)",
-        "Accept": "text/html,application/xhtml+xml",
-        "Accept-Language": "ar,en;q=0.8",
+        "Accept-Language": "ar-EG,ar;q=0.9,en;q=0.8",
+        "Referer": "https://www.filgoal.com/",
     })
     with urllib.request.urlopen(request, timeout=40) as response:
         return response.read().decode("utf-8", errors="replace")
 
 
-def fetch_today(day):
-    html = get_html(SOURCE_URL.format(date=day.isoformat()))
-    marker = "window.sportsEngineData.todayMatches"
-    if marker not in html:
-        raise RuntimeError("FilGoal page did not contain todayMatches data.")
-    match = re.search(
-        r"window\.sportsEngineData\.todayMatches\s*=\s*(\[.*?\])\s*;",
-        html, flags=re.DOTALL
-    )
-    if not match:
-        raise RuntimeError("Could not locate FilGoal todayMatches JSON.")
-    fixtures = json.loads(match.group(1))
-    if not isinstance(fixtures, list):
-        raise RuntimeError("FilGoal returned an unexpected matches format.")
-    return fixtures
+def has_class(node, name):
+    return name in node.attrs.get("class", "").split()
 
 
-class KoooraBroadcastParser(HTMLParser):
-    """Read Kooora match cards, team names and their primary TV channel."""
-    def __init__(self):
-        super().__init__()
-        self.matches = []
-        self.current = None
-        self.div_depth = 0
-        self.capture = None
-        self.text_buffer = []
-        self.channel_url = ""
-
-    def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        classes = (attrs.get("class") or "").split()
-        if tag == "div" and "fco-match-list-item" in classes:
-            if self.current:
-                self._finish_match()
-            self.current = {"teams": [], "channels": []}
-            self.div_depth = 1
-            return
-        if not self.current:
-            return
-        if tag == "div":
-            self.div_depth += 1
-        if tag == "a" and "fco-tv-channel" in classes:
-            self.channel_url = attrs.get("href") or ""
-        if tag == "div" and "fco-team-name" in classes and "fco-full-name" in classes:
-            self.capture = "team"
-            self.text_buffer = []
-        elif tag == "div" and "fco-tv-channel__name" in classes:
-            self.capture = "channel"
-            self.text_buffer = []
-
-    def handle_data(self, data):
-        if self.current and self.capture:
-            self.text_buffer.append(data)
-
-    def handle_endtag(self, tag):
-        if not self.current or tag != "div":
-            return
-        if self.capture:
-            value = " ".join("".join(self.text_buffer).split())
-            if value and self.capture == "team":
-                self.current["teams"].append(value)
-            elif value and self.capture == "channel":
-                if not any(x["name"] == value for x in self.current["channels"]):
-                    self.current["channels"].append({"name": value, "url": self.channel_url})
-                self.channel_url = ""
-            self.capture = None
-            self.text_buffer = []
-        self.div_depth -= 1
-        if self.div_depth <= 0:
-            self._finish_match()
-
-    def _finish_match(self):
-        if self.current:
-            self.matches.append(self.current)
-        self.current = None
-        self.div_depth = 0
-        self.capture = None
+def descendants(node):
+    for child in node.children:
+        if isinstance(child, Node):
+            yield child
+            yield from descendants(child)
 
 
-def fetch_kooora_broadcasters():
-    html = get_html(KOOORA_URL)
-    parser = KoooraBroadcastParser()
-    parser.feed(html)
-    parser.close()
-    if not parser.matches:
-        raise RuntimeError("Kooora returned no match cards.")
-    return parser.matches
+def find_class(node, name):
+    return next((child for child in descendants(node) if has_class(child, name)), None)
 
 
-def normalize_team(name):
-    return " ".join(str(name or "").replace("\u0640", "").split()).strip()
+def find_tag(node, tag):
+    return next((child for child in descendants(node) if child.tag == tag), None)
 
 
-def find_broadcasters(home, away, kooora_matches):
-    aliases = {
-        "كوفنتري سيتي": "كوفينتري سيتي",
-        "نوتنجهام فورست": "نوتنجهام فوريست",
-    }
-    home = aliases.get(normalize_team(home), normalize_team(home))
-    away = aliases.get(normalize_team(away), normalize_team(away))
-    for match in kooora_matches:
-        teams = [normalize_team(x) for x in match.get("teams", [])]
-        if len(teams) < 2:
+def text_content(node):
+    if node is None:
+        return ""
+    parts = []
+    for child in node.children:
+        parts.append(child if isinstance(child, str) else text_content(child))
+    return " ".join(" ".join(parts).split())
+
+
+def document_order(node):
+    for child in node.children:
+        if not isinstance(child, Node):
             continue
-        if (home == teams[0] and away == teams[1]) or (home == teams[1] and away == teams[0]):
-            return match.get("channels", [])
-    return []
+        yield child
+        # A match card is parsed separately; do not visit its nested elements twice.
+        if not has_class(child, "cin_cntnr"):
+            yield from document_order(child)
+
+
+def team_data(side_node):
+    team_node = find_class(side_node, "team-clickable") or side_node
+    name_node = find_tag(team_node, "strong")
+    image_node = find_tag(team_node, "img")
+    return (
+        text_content(name_node),
+        image_node.attrs.get("src", "") if image_node else ""
+    )
+
+
+def parse_score(side_node):
+    score_node = find_tag(side_node, "b")
+    value = text_content(score_node) if score_node else ""
+    if not value or value == "-":
+        return None
+    try:
+        return int(value)
+    except ValueError:
+        return None
+
+
+def parse_kickoff(value, day):
+    match = re.search(r"(\d{1,2})-(\d{1,2})-(\d{4})\s*-\s*(\d{1,2}):(\d{2})", value or "")
+    if not match:
+        raise RuntimeError("FilGoal match card has no readable kickoff date: " + str(value))
+    day_num, month, year, hour, minute = map(int, match.groups())
+    kickoff = datetime(year, month, day_num, hour, minute, tzinfo=CAIRO)
+    if kickoff.date() != day:
+        raise RuntimeError("FilGoal returned a match outside the requested date.")
+    return kickoff
 
 
 def status_code(label):
     value = str(label or "").strip()
     if any(word in value for word in ("انتهت", "نهاية المباراة")):
         return "FT"
-    if "لم تبدأ" in value:
-        return "NS"
     if "تأجل" in value:
         return "PST"
     if "ألغ" in value:
         return "CANC"
     if "استراحة" in value:
         return "HT"
-    if any(word in value for word in ("الشوط", "مباشر", "دقيقة")):
-        return "LIVE"
+    if any(word in value for word in ("لم تبدأ", "بعد قليل", "لم تبدأ بعد")):
+        return "NS"
     return "LIVE" if value else "NS"
+
+
+def parse_card(card, league, day):
+    home_side = find_class(card, "f")
+    away_side = find_class(card, "s")
+    status_node = find_class(card, "m")
+    aux = find_class(card, "match-aux")
+    if not home_side or not away_side or not aux:
+        return None
+
+    link = next(
+        (node.attrs.get("href", "") for node in descendants(card)
+         if node.tag == "a" and re.search(r"/matches/\d+", node.attrs.get("href", ""))),
+        ""
+    )
+    match_id = re.search(r"/matches/(\d+)", link)
+    home, home_logo = team_data(home_side)
+    away, away_logo = team_data(away_side)
+    if not home or not away:
+        return None
+
+    channels = []
+    venue = ""
+    kickoff_text = ""
+    for span in (node for node in descendants(aux) if node.tag == "span"):
+        icon_refs = [
+            child.attrs.get("xlink:href", child.attrs.get("href", ""))
+            for child in descendants(span) if child.tag == "use"
+        ]
+        label = text_content(span)
+        if any("fb_screen" in ref for ref in icon_refs):
+            if label and label not in channels:
+                channels.append(label)
+        elif any("fb_calendar" in ref for ref in icon_refs):
+            kickoff_text = label
+        elif any("fb_field" in ref for ref in icon_refs):
+            venue = label
+
+    kickoff = parse_kickoff(kickoff_text, day)
+    status_label = text_content(status_node)
+    return {
+        "id": int(match_id.group(1)) if match_id else None,
+        "date": kickoff.isoformat(),
+        "timestamp": int(kickoff.timestamp()),
+        "status": status_code(status_label),
+        "status_long": status_label,
+        "elapsed": None,
+        "home": home,
+        "away": away,
+        "home_logo": home_logo,
+        "away_logo": away_logo,
+        "home_goals": parse_score(home_side),
+        "away_goals": parse_score(away_side),
+        "league": league or "مباريات أخرى",
+        "country": "",
+        "league_logo": "",
+        "round": "",
+        "venue": venue,
+        "broadcasters": [{"name": name, "url": ""} for name in channels],
+        "filgoal_url": link,
+    }
+
+
+def fetch_today(day):
+    url = SOURCE_URL.format(date=day.isoformat())
+    html = get_html(url)
+    parser = FilGoalTreeParser()
+    parser.feed(html)
+    parser.close()
+
+    items = []
+    current_league = ""
+    seen_ids = set()
+    for node in document_order(parser.root):
+        if node.tag == "h6":
+            heading = text_content(node)
+            if heading:
+                current_league = heading
+        if has_class(node, "cin_cntnr"):
+            item = parse_card(node, current_league, day)
+            if not item:
+                continue
+            identity = item["id"] or (
+                item["date"], item["home"], item["away"]
+            )
+            if identity in seen_ids:
+                continue
+            seen_ids.add(identity)
+            items.append(item)
+
+    if not items:
+        raise RuntimeError("FilGoal page returned no readable match cards; existing data was preserved.")
+    return url, items
 
 
 def main():
     now = datetime.now(CAIRO)
     day = now.date()
-    fixtures = fetch_today(day)
-    try:
-        kooora_matches = fetch_kooora_broadcasters()
-        print(f"Loaded broadcaster details for {len(kooora_matches)} Kooora match cards.")
-    except Exception as exc:
-        kooora_matches = []
-        print(f"Warning: broadcaster source unavailable: {exc}")
-
-    items = []
-    for fixture in fixtures:
-        raw_date = str(fixture.get("Date") or "")
-        if not raw_date.startswith(day.isoformat()):
-            continue
-        home = str(fixture.get("HomeTeamName") or "").strip()
-        away = str(fixture.get("AwayTeamName") or "").strip()
-        league = str(fixture.get("ChampionshipName") or "").strip()
-        if not home or not away or not league:
-            continue
-        try:
-            local_date = datetime.fromisoformat(raw_date)
-            if local_date.tzinfo is None:
-                local_date = local_date.replace(tzinfo=CAIRO)
-            else:
-                local_date = local_date.astimezone(CAIRO)
-        except ValueError as exc:
-            raise RuntimeError("Invalid FilGoal kickoff time: " + raw_date) from exc
-
-        current = fixture.get("CurrentMatchStatus") or {}
-        status_label = current.get("MatchStatusName") or ""
-        home_id = fixture.get("HomeTeamId")
-        away_id = fixture.get("AwayTeamId")
-        items.append({
-            "id": fixture.get("Id"),
-            "date": local_date.isoformat(),
-            "timestamp": int(local_date.timestamp()),
-            "status": status_code(status_label),
-            "status_long": status_label,
-            "elapsed": (current.get("TimeElapsed") or {}).get("Minutes"),
-            "home": home,
-            "away": away,
-            "home_logo": f"https://semedia.filgoal.com/Photos/Team/Medium/{home_id}.png" if home_id else "",
-            "away_logo": f"https://semedia.filgoal.com/Photos/Team/Medium/{away_id}.png" if away_id else "",
-            "home_goals": fixture.get("HomeScore"),
-            "away_goals": fixture.get("AwayScore"),
-            "league": league,
-            "country": "",
-            "league_logo": "",
-            "round": fixture.get("WeekOrRound") or "",
-            "venue": "",
-            "broadcasters": find_broadcasters(home, away, kooora_matches),
-        })
-
+    source_url, items = fetch_today(day)
     items.sort(key=lambda item: item["date"])
+
     payload = {
         "date": day.isoformat(),
         "updated_at": now.isoformat(timespec="seconds"),
         "updated_label": now.strftime("%Y-%m-%d %H:%M") + " بتوقيت القاهرة",
         "source": "FilGoal",
-        "source_url": SOURCE_URL.format(date=day.isoformat()),
-        "broadcaster_source": "Kooora",
+        "source_url": source_url,
+        "broadcaster_source": "FilGoal",
         "count": len(items),
         "items": items,
     }
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Published {len(items)} fixtures from FilGoal for {day} (Cairo).")
-    for item in items[:30]:
-        channels = ", ".join(x["name"] for x in item["broadcasters"]) or "channel unavailable"
+    channel_count = sum(bool(item["broadcasters"]) for item in items)
+    print(f"Published {len(items)} FilGoal matches for {day} (Cairo); {channel_count} have TV channel data.")
+    for item in items:
+        channels = ", ".join(channel["name"] for channel in item["broadcasters"]) or "لم تُحدد في في الجول"
         print(f"{item['home']} - {item['away']} | {channels}")
 
 
