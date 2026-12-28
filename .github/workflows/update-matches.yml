@@ -1,10 +1,10 @@
-name: Update today's football matches from FilGoal
+name: Update FilGoal matches and previous-day highlights
 on:
   push:
     paths:
       - "scripts/update_matches.py"
   schedule:
-    - cron: "17 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -28,7 +28,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add matches-today.json
+          git add matches-today.json matches-yesterday.json
           if git diff --cached --quiet; then
             echo "No matches data changes."
             exit 0
