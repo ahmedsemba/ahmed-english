@@ -5,10 +5,13 @@ main.listen{max-width:650px;margin:32px auto;padding:20px} .listen section{paddi
 <main class="listen"><section><h1>🎧 استمع إلى القرآن الكريم</h1><p>اختر القارئ والسورة ثم اضغط تشغيل.</p>
 <label for="reader">اسم الشيخ</label><select id="reader" disabled><option>جار تحميل القراء…</option></select>
 <label for="surah">اسم السورة</label><select id="surah" disabled><option>جار التحميل…</option></select>
-<audio id="audio" controls preload="none"></audio><p id="status" role="status"></p><button id="retry" hidden>إعادة تحميل القائمة</button>
+<label class="repeat-option" for="repeatSurah"><input id="repeatSurah" type="checkbox" checked> 🔁 تكرار السورة تلقائيًا</label><audio id="audio" controls preload="none"></audio><p id="status" role="status"></p><button id="retry" hidden>إعادة تحميل القائمة</button>
 <p>تحتاج التلاوات إلى اتصال بالإنترنت. المصدر: <a href="https://mp3quran.net/" target="_blank" rel="noopener">MP3Quran</a></p></section></main>
 <script>
 const reader=document.getElementById('reader'),surah=document.getElementById('surah'),audio=document.getElementById('audio'),status=document.getElementById('status'),retry=document.getElementById('retry');
+audio.loop=true;
+const repeatSurah=document.getElementById('repeatSurah');
+repeatSurah.addEventListener('change',()=>{audio.loop=repeatSurah.checked;status.textContent=repeatSurah.checked?'سيتم تكرار السورة تلقائيًا بعد انتهائها.':'تم إيقاف التكرار التلقائي.'});
 let readers=[],suras=[];
 async function get(path){const r=await fetch('https://www.mp3quran.net/api/v3/'+path+'?language=ar');if(!r.ok)throw Error();return r.json()}
 function option(sel,value,label){const o=document.createElement('option');o.value=value;o.textContent=label;sel.append(o)}
