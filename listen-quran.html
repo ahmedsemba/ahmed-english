@@ -9,7 +9,7 @@ main.listen{max-width:650px;margin:32px auto;padding:20px} .listen section{paddi
 <p>تحتاج التلاوات إلى اتصال بالإنترنت. المصدر: <a href="https://mp3quran.net/" target="_blank" rel="noopener">MP3Quran</a></p></section></main>
 <script>
 const reader=document.getElementById('reader'),surah=document.getElementById('surah'),audio=document.getElementById('audio'),status=document.getElementById('status'),retry=document.getElementById('retry');
-audio.loop=true;
+const repeatSurah=document.getElementById('repeatSurah');\naudio.loop=repeatSurah.checked;
 const repeatSurah=document.getElementById('repeatSurah');
 repeatSurah.addEventListener('change',()=>{audio.loop=repeatSurah.checked;status.textContent=repeatSurah.checked?'سيتم تكرار السورة تلقائيًا بعد انتهائها.':'تم إيقاف التكرار التلقائي.'});
 let readers=[],suras=[];
