@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish every match shown on FilGoal for today, including scores and TV channels."""
+"""Publish FilGoal matches for today and yesterday, including scores and TV channels."""
 import json
 import re
 import urllib.request
