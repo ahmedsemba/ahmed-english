@@ -1,21 +1,35 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>استمع إلى القرآن الكريم</title><link rel="stylesheet" href="app.css"><style>
-main.listen{max-width:650px;margin:32px auto;padding:20px} .listen section{padding:24px;border:1px solid #55778d;border-radius:20px;background:#142f46;color:#fff} .listen h1{font-size:1.8rem} .listen label{display:block;margin:18px 0 8px} .listen select,.listen audio{width:100%;box-sizing:border-box} .listen select,.listen button{padding:12px;border-radius:10px;font:inherit} .listen audio{margin-top:20px} .listen a{color:inherit} 
+main.listen{max-width:650px;margin:32px auto;padding:20px} .listen section{padding:24px;border:1px solid #55778d;border-radius:20px;background:#142f46;color:#fff} .listen h1{font-size:1.8rem} .listen label{display:block;margin:18px 0 8px} .listen select,.listen input,.listen audio{width:100%;box-sizing:border-box} .listen select,.listen input,.listen button{padding:12px;border-radius:10px;font:inherit} .listen input{border:1px solid #7894a8;background:#fff;color:#142f46} .listen input:focus{outline:2px solid #6cb6d8;outline-offset:2px} .listen audio{margin-top:20px} .listen a{color:inherit} 
 </style></head><body><div class="site-top-bar"><a class="top-back-btn" href="index.html">← الرئيسية</a></div>
 <main class="listen"><section><h1>🎧 استمع إلى القرآن الكريم</h1><p>اختر القارئ والسورة ثم اضغط تشغيل.</p>
-<label for="reader">اسم الشيخ</label><select id="reader" disabled><option>جار تحميل القراء…</option></select>
-<label for="surah">اسم السورة</label><select id="surah" disabled><option>جار التحميل…</option></select>
+<label for="readerSearch">بحث باسم الشيخ</label><input id="readerSearch" type="search" placeholder="اكتب أول حرف أو اسم الشيخ..." autocomplete="off" disabled>
+<label for="reader">اختيار الشيخ</label><select id="reader" disabled><option>جار تحميل القراء…</option></select>
+<label for="surahSearch">بحث باسم السورة</label><input id="surahSearch" type="search" placeholder="اكتب أول حرف أو اسم السورة..." autocomplete="off" disabled>
+<label for="surah">اختيار السورة</label><select id="surah" disabled><option>جار التحميل…</option></select>
 <label class="repeat-option" for="repeatSurah"><input id="repeatSurah" type="checkbox" checked> 🔁 تكرار السورة تلقائيًا</label><audio id="audio" controls preload="none"></audio><p id="status" role="status"></p><button id="retry" hidden>إعادة تحميل القائمة</button>
 <p>تحتاج التلاوات إلى اتصال بالإنترنت. المصدر: <a href="https://mp3quran.net/" target="_blank" rel="noopener">MP3Quran</a></p></section></main>
 <script>
-const reader=document.getElementById('reader'),surah=document.getElementById('surah'),audio=document.getElementById('audio'),status=document.getElementById('status'),retry=document.getElementById('retry');
+const reader=document.getElementById('reader'),surah=document.getElementById('surah'),readerSearch=document.getElementById('readerSearch'),surahSearch=document.getElementById('surahSearch'),audio=document.getElementById('audio'),status=document.getElementById('status'),retry=document.getElementById('retry');
 const repeatSurah=document.getElementById('repeatSurah');
 audio.loop=repeatSurah.checked;
 repeatSurah.addEventListener('change',()=>{audio.loop=repeatSurah.checked;status.textContent=repeatSurah.checked?'سيتم تكرار السورة تلقائيًا بعد انتهائها.':'تم إيقاف التكرار التلقائي.'});
 let readers=[],suras=[];
 async function get(path){const r=await fetch('https://www.mp3quran.net/api/v3/'+path+'?language=ar');if(!r.ok)throw Error();return r.json()}
 function option(sel,value,label){const o=document.createElement('option');o.value=value;o.textContent=label;sel.append(o)}
+function filterList(sel,items,query,key,label){
+ const previous=sel.value, q=query.trim().toLocaleLowerCase('ar');
+ const matches=items.map((item,index)=>({item,index})).filter(x=>String(x.item[key]??'').toLocaleLowerCase('ar').includes(q));
+ sel.replaceChildren();
+ matches.forEach(x=>option(sel,x.index,label(x.item)));
+ if(matches.some(x=>String(x.index)===previous))sel.value=previous;
+ else if(matches.length)sel.selectedIndex=0;
+ sel.disabled=matches.length===0;
+ return matches.length;
+}
+function filterReaders(){const n=filterList(reader,readers,readerSearch.value,'name',x=>x.name);if(!n)status.textContent='لا يوجد شيخ بهذا الاسم. جرّب حرفًا آخر.';}
+function filterSuras(){const n=filterList(surah,suras,surahSearch.value,'name',x=>x.name);if(!n)status.textContent='لا توجد سورة بهذا الاسم. جرّب حرفًا آخر.';}
 function update(){audio.pause();audio.removeAttribute('src');audio.load();const r=readers[Number(reader.value)];if(!r)return;const m=r.moshaf.find(m=>m.server&&String(m.surah_list).split(',').map(Number).includes(Number(surah.value)));if(!m){status.textContent='هذه السورة غير متاحة بهذا الصوت.';return}audio.src=m.server.replace(/\/?$/,'/')+String(surah.value).padStart(3,'0')+'.mp3';status.textContent='اضغط تشغيل في المشغل للاستماع.'}
-async function load(){retry.hidden=true;status.textContent='جار تحميل القوائم…';try{const [a,b]=await Promise.all([get('reciters'),get('suwar')]);readers=a.reciters.filter(x=>x.moshaf&&x.moshaf.some(m=>m.server&&m.surah_list));suras=b.suwar;if(!readers.length||!suras.length)throw Error();reader.replaceChildren();surah.replaceChildren();readers.forEach((r,i)=>option(reader,i,r.name));suras.forEach(s=>option(surah,s.id,s.name));reader.disabled=surah.disabled=false;update()}catch(e){status.textContent='تعذر تحميل القوائم. تحقق من الإنترنت وحاول مجددًا.';retry.hidden=false}}
-reader.onchange=surah.onchange=update;audio.onerror=()=>{if(audio.getAttribute('src'))status.textContent='تعذر تشغيل التلاوة. جرّب مرة أخرى أو اختر قارئًا آخر.'};retry.onclick=load;load();
+async function load(){retry.hidden=true;status.textContent='جار تحميل القوائم…';try{const [a,b]=await Promise.all([get('reciters'),get('suwar')]);readers=a.reciters.filter(x=>x.moshaf&&x.moshaf.some(m=>m.server&&m.surah_list));suras=b.suwar;if(!readers.length||!suras.length)throw Error();readerSearch.disabled=surahSearch.disabled=false;readerSearch.value='';surahSearch.value='';filterReaders();filterSuras();update()}catch(e){status.textContent='تعذر تحميل القوائم. تحقق من الإنترنت وحاول مجددًا.';retry.hidden=false}}
+reader.onchange=surah.onchange=update;readerSearch.addEventListener('input',filterReaders);surahSearch.addEventListener('input',filterSuras);audio.onerror=()=>{if(audio.getAttribute('src'))status.textContent='تعذر تشغيل التلاوة. جرّب مرة أخرى أو اختر قارئًا آخر.'};retry.onclick=load;load();
 </script></body></html>
