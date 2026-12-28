@@ -209,7 +209,7 @@ def parse_card(card, league, day):
     }
 
 
-def fetch_today(day):
+def fetch_matches(day):
     url = SOURCE_URL.format(date=day.isoformat())
     html = get_html(url)
     parser = FilGoalTreeParser()
@@ -241,13 +241,9 @@ def fetch_today(day):
     return url, items
 
 
-def main():
-    now = datetime.now(CAIRO)
-    day = now.date()
-    source_url, items = fetch_today(day)
+def make_payload(day, now, source_url, items):
     items.sort(key=lambda item: item["date"])
-
-    payload = {
+    return {
         "date": day.isoformat(),
         "updated_at": now.isoformat(timespec="seconds"),
         "updated_label": now.strftime("%Y-%m-%d %H:%M") + " بتوقيت القاهرة",
@@ -257,13 +253,32 @@ def main():
         "count": len(items),
         "items": items,
     }
-    OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    channel_count = sum(bool(item["broadcasters"]) for item in items)
-    print(f"Published {len(items)} FilGoal matches for {day} (Cairo); {channel_count} have TV channel data.")
-    for item in items:
+
+
+def main():
+    now = datetime.now(CAIRO)
+    today = now.date()
+    source_url, today_items = fetch_matches(today)
+    OUT.write_text(json.dumps(make_payload(today, now, source_url, today_items), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    channel_count = sum(bool(item["broadcasters"]) for item in today_items)
+    print(f"Published {len(today_items)} FilGoal matches for {today} (Cairo); {channel_count} have TV channel data.")
+
+    # Separate previous-day feed for the highlights page; preserve last good data on failure.
+    yesterday = today - timedelta(days=1)
+    yesterday_path = Path("matches-yesterday.json")
+    try:
+        yesterday_url, yesterday_items = fetch_matches(yesterday)
+        payload = make_payload(yesterday, now, yesterday_url, yesterday_items)
+        yesterday_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"Published {len(yesterday_items)} FilGoal matches for yesterday ({yesterday}).")
+    except Exception as error:
+        print(f"Yesterday's feed was not refreshed; preserving last valid file: {error}")
+
+    for item in today_items:
         channels = ", ".join(channel["name"] for channel in item["broadcasters"]) or "لم تُحدد في في الجول"
         print(f"{item['home']} - {item['away']} | {channels}")
 
 
 if __name__ == "__main__":
+    from datetime import timedelta
     main()
