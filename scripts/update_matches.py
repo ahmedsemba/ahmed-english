@@ -186,7 +186,13 @@ def parse_card(card, league, day):
         elif any("fb_field" in ref for ref in icon_refs):
             venue = label
 
-    kickoff = parse_kickoff(kickoff_text, day)
+    # FilGoal may include incomplete cards; skip them instead of aborting the update.
+    if not kickoff_text:
+        return None
+    try:
+        kickoff = parse_kickoff(kickoff_text, day)
+    except RuntimeError:
+        return None
     status_label = text_content(status_node)
     return {
         "id": int(match_id.group(1)) if match_id else None,
