@@ -1,4 +1,4 @@
-const CACHE_NAME = "ahmed-english-pwa-v8";
+const CACHE_NAME = "ahmed-english-pwa-v9";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -10,8 +10,6 @@ const CORE_FILES = [
   "./brand-app-icon.webp",
 
   // Homepage styles and scripts
-  "./assistant-bot.css",
-  "./home-info.css",
   "./home-services.css",
   "./home-services-modal.css",
   "./home-layout.css",
@@ -22,11 +20,8 @@ const CORE_FILES = [
   "./platform.js",
   "./daily-learning.js",
   "./word-of-day.js",
-  "./home-info.js",
   "./daily-life.js",
   "./audio-feedback.js",
-  "./assistant-bot-data.js",
-  "./assistant-bot.js",
   "./matches-today.js",
   "./matches-today.json",
   "./listen-quran.html",
