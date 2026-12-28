@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Publish FilGoal matches for today and yesterday, including scores and TV channels."""
+"""Publish FilGoal matches for today and yesterday, including scores and TV channels.
+The scheduled workflow refreshes both feeds every 15 minutes using Cairo local dates.
+"""
 import json
 import re
 import urllib.request
