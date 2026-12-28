@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملخص مباريات أمس | منصة مستر أحمد السيد</title>
+<meta name="description" content="نتائج مباريات أمس وروابط مشاهدة الأهداف والملخصات.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png">
+<meta name="theme-color" content="#102a43">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="news.css">
+<link rel="stylesheet" href="sports-news.css">
+<link rel="stylesheet" href="yesterday-highlights.css">
+<script>(function(){if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('theme-light');})();</script>
+</head>
+<body data-page="yesterday-highlights">
+<div class="site-top-bar">
+  <a href="news-and-matches.html" class="top-back-btn">← الأخبار والمباريات</a>
+  <span class="top-page-badge">🎬 ملخص مباريات أمس</span>
+  <div class="top-actions"><button type="button" class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️</button></div>
+</div>
+<main class="container" style="max-width:1100px;padding:22px 14px">
+  <section class="daily-news-section" aria-label="ملخص مباريات أمس">
+    <div class="daily-news-inner" id="yesterdayMatches"><p class="news-empty">جارٍ تحميل نتائج مباريات أمس...</p></div>
+  </section>
+</main>
+<script type="module" src="platform.js"></script>
+<script src="yesterday-highlights.js" defer></script>
+</body>
+</html>
