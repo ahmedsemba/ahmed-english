@@ -19,10 +19,10 @@ function fillChoices(list,items,key,label){list.replaceChildren();items.forEach(
 function syncChoice(input,list,sel,items,key,label){
  const value=input.value.trim();
  const index=items.findIndex(item=>label(item)===value);
- if(index>=0){sel.value=String(index);sel.dispatchEvent(new Event('change'));return true;}
+ if(index>=0){sel.selectedIndex=index;sel.dispatchEvent(new Event('change'));return true;}
  if(!value){return false;}
  const matches=items.map((item,index)=>({item,index})).filter(x=>String(x.item[key]??'').toLocaleLowerCase('ar').includes(value.toLocaleLowerCase('ar')));
- if(matches.length===1){input.value=label(matches[0].item);sel.value=String(matches[0].index);sel.dispatchEvent(new Event('change'));return true;}
+ if(matches.length===1){input.value=label(matches[0].item);sel.selectedIndex=matches[0].index;sel.dispatchEvent(new Event('change'));return true;}
  status.textContent=matches.length?'اختر الاسم المطلوب من القائمة المنسدلة.':'لا توجد نتيجة مطابقة، جرّب كتابة جزء آخر من الاسم.';
  return false;
 }
