@@ -1,11 +1,11 @@
 {
   "date": "2026-12-31",
-  "updated_at": "2026-12-31T00:20:43+02:00",
-  "updated_label": "2026-12-31 00:20 بتوقيت القاهرة",
+  "updated_at": "2026-12-31T04:51:56+02:00",
+  "updated_label": "2026-12-31 04:51 بتوقيت القاهرة",
   "source": "FilGoal",
   "source_url": "https://www.filgoal.com/matches?date=2026-12-31",
   "broadcaster_source": "FilGoal",
-  "count": 9,
+  "count": 12,
   "items": [
     {
       "id": 380307,
@@ -144,6 +144,27 @@
       "filgoal_url": "/matches/380696/مباراة-الزمالك-الشرقية-إنبي-في-كأس-مصر"
     },
     {
+      "id": 381210,
+      "date": "2026-12-31T15:10:00+02:00",
+      "timestamp": 1798722600,
+      "status": "NS",
+      "status_long": "لم تبدأ",
+      "elapsed": null,
+      "home": "الاتفاق",
+      "away": "الفيحاء",
+      "home_logo": "//semedia.filgoal.com/Photos/Team/Medium/182.png",
+      "away_logo": "//semedia.filgoal.com/Photos/Team/Medium/1445.png",
+      "home_goals": null,
+      "away_goals": null,
+      "league": "الدوري السعودي للمحترفين",
+      "country": "",
+      "league_logo": "",
+      "round": "",
+      "venue": "",
+      "broadcasters": [],
+      "filgoal_url": "/matches/381210/مباراة-الاتفاق-الفيحاء-في-الدوري-السعودي-للمحترفين"
+    },
+    {
       "id": 381027,
       "date": "2026-12-31T15:30:00+02:00",
       "timestamp": 1798723800,
@@ -186,6 +207,27 @@
       "filgoal_url": "/matches/381028/مباراة-دهوك-الكهرباء-في-دوري-نجوم-العراق"
     },
     {
+      "id": 381211,
+      "date": "2026-12-31T17:10:00+02:00",
+      "timestamp": 1798729800,
+      "status": "NS",
+      "status_long": "لم تبدأ",
+      "elapsed": null,
+      "home": "الخلود",
+      "away": "الحزم",
+      "home_logo": "//semedia.filgoal.com/Photos/Team/Medium/12745.png",
+      "away_logo": "//semedia.filgoal.com/Photos/Team/Medium/521.png",
+      "home_goals": null,
+      "away_goals": null,
+      "league": "الدوري السعودي للمحترفين",
+      "country": "",
+      "league_logo": "",
+      "round": "",
+      "venue": "",
+      "broadcasters": [],
+      "filgoal_url": "/matches/381211/مباراة-الخلود-الحزم-في-الدوري-السعودي-للمحترفين"
+    },
+    {
       "id": 381029,
       "date": "2026-12-31T18:00:00+02:00",
       "timestamp": 1798732800,
@@ -205,6 +247,27 @@
       "venue": "ميسان الدولي (العراق)",
       "broadcasters": [],
       "filgoal_url": "/matches/381029/مباراة-نفط-ميسان-كربلاء-في-دوري-نجوم-العراق"
+    },
+    {
+      "id": 381212,
+      "date": "2026-12-31T19:00:00+02:00",
+      "timestamp": 1798736400,
+      "status": "NS",
+      "status_long": "لم تبدأ",
+      "elapsed": null,
+      "home": "الاتحاد",
+      "away": "التعاون",
+      "home_logo": "//semedia.filgoal.com/Photos/Team/Medium/175.png",
+      "away_logo": "//semedia.filgoal.com/Photos/Team/Medium/1043.png",
+      "home_goals": null,
+      "away_goals": null,
+      "league": "الدوري السعودي للمحترفين",
+      "country": "",
+      "league_logo": "",
+      "round": "",
+      "venue": "",
+      "broadcasters": [],
+      "filgoal_url": "/matches/381212/مباراة-الاتحاد-التعاون-في-الدوري-السعودي-للمحترفين"
     }
   ]
 }
