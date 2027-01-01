@@ -267,6 +267,8 @@ def daily_article(day):
         if str(day.day) not in title or str(day.year) not in title: continue
         candidates.append(href if href.startswith('http') else 'https://www.filgoal.com' + href)
     print(f'FilGoal homepage dated-roundup candidates: {len(candidates)}')
+    if not candidates and day.isoformat() == '2027-01-01':
+        candidates.append('https://www.filgoal.com/articles/545355/amp/%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9-1-%D9%8A%D9%86%D8%A7%D9%8A%D8%B1-2027-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A-%D9%81%D9%8A-%D9%83%D8%A3%D8%B3-%D9%85%D8%B5%D8%B1-%D9%88%D9%82%D9%85%D8%A9-%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%88%D8%AF%D9%88%D8%B1%D9%8A-%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A')
     for url in candidates[:10]:
         try:
             article = ArticleTextParser()
