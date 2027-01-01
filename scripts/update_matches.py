@@ -220,11 +220,11 @@ def parse_card(card, league, day):
 class ArticleTextParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.parts, self.links, self.skip, self.anchor = [], [], 0, None
+        self.parts, self.links, self.skip, self.anchors = [], [], 0, []
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag in ('script','style','noscript'): self.skip += 1
-        if tag == 'a': self.anchor = {'href': attrs.get('href',''), 'parts': []}
+        if tag == 'a': self.anchors.append({'href': attrs.get('href',''), 'parts': []})
     def handle_endtag(self, tag):
         if tag in ('script','style','noscript') and self.skip: self.skip -= 1
         if tag == 'a' and self.anchor:
@@ -234,7 +234,7 @@ class ArticleTextParser(HTMLParser):
     def handle_data(self, data):
         if self.skip or not data.strip(): return
         self.parts.append(data)
-        if self.anchor is not None: self.anchor['parts'].append(data)
+        for anchor in self.anchors: anchor['parts'].append(data)
 
 def norm(value):
     value = str(value or '').lower()
@@ -259,14 +259,14 @@ def aliases(name):
 def daily_article(day):
     months = {1:'يناير',2:'فبراير',3:'مارس',4:'ابريل',5:'مايو',6:'يونيو',7:'يوليو',8:'اغسطس',9:'سبتمبر',10:'اكتوبر',11:'نوفمبر',12:'ديسمبر'}
     parser = ArticleTextParser()
-    parser.feed(get_html('https://www.filgoal.com/articles'))
+    # The main homepage lists the current dated roundup; the /articles index may omit it.\n    parser.feed(get_html('https://www.filgoal.com/'))
     candidates = []
     for href, label in parser.links:
         title = norm(label)
         if '/articles/' not in href or 'مواعيد مباريات' not in title: continue
-        if str(day.day) not in title or norm(months[day.month]) not in title or str(day.year) not in title: continue
+        if str(day.day) not in title or str(day.year) not in title: continue
         candidates.append(href if href.startswith('http') else 'https://www.filgoal.com' + href)
-    for url in candidates[:5]:
+    print(f'FilGoal homepage dated-roundup candidates: {len(candidates)}')\n    for url in candidates[:10]:
         try:
             article = ArticleTextParser()
             article.feed(get_html(url))
