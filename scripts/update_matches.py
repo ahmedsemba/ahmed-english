@@ -270,8 +270,8 @@ def daily_article(day):
         try:
             article = ArticleTextParser()
             article.feed(get_html(url))
-            body = norm(' '.join(article.parts))
-            if body: return url, body
+            body = ' '.join(article.parts)
+            if norm(body): return url, body
         except Exception as error: print(f'Could not read FilGoal article {url}: {error}')
     return '', ''
 
@@ -296,7 +296,8 @@ def enrich_channels(day, items):
             if item.get('broadcasters'): continue
             home, away = aliases(item.get('home')), aliases(item.get('away'))
             for sentence in sentences:
-                if any(x in sentence for x in home) and any(x in sentence for x in away):
+                normalized_sentence = norm(sentence)
+                if any(x in normalized_sentence for x in home) and any(x in normalized_sentence for x in away):
                     channel = article_channel(sentence)
                     if channel:
                         item['broadcasters'] = [{'name': channel, 'url': ''}]
