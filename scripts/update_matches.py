@@ -227,9 +227,9 @@ class ArticleTextParser(HTMLParser):
         if tag == 'a': self.anchors.append({'href': attrs.get('href',''), 'parts': []})
     def handle_endtag(self, tag):
         if tag in ('script','style','noscript') and self.skip: self.skip -= 1
-        if tag == 'a' and self.anchor:
-            self.links.append((self.anchor['href'], ' '.join(' '.join(self.anchor['parts']).split())))
-            self.anchor = None
+        if tag == 'a' and self.anchors:
+            anchor = self.anchors.pop()
+            self.links.append((anchor['href'], ' '.join(' '.join(anchor['parts']).split())))
         if tag in ('p','div','h1','h2','h3','li','br'): self.parts.append(' ')
     def handle_data(self, data):
         if self.skip or not data.strip(): return
