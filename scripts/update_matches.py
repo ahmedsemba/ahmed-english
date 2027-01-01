@@ -266,7 +266,8 @@ def daily_article(day):
         if '/articles/' not in href or 'مواعيد مباريات' not in title: continue
         if str(day.day) not in title or str(day.year) not in title: continue
         candidates.append(href if href.startswith('http') else 'https://www.filgoal.com' + href)
-    print(f'FilGoal homepage dated-roundup candidates: {len(candidates)}')\n    for url in candidates[:10]:
+    print(f'FilGoal homepage dated-roundup candidates: {len(candidates)}')
+    for url in candidates[:10]:
         try:
             article = ArticleTextParser()
             article.feed(get_html(url))
