@@ -1,7 +1,7 @@
 {
   "date": "2027-01-01",
-  "updated_at": "2027-01-01T14:34:50+02:00",
-  "updated_label": "2027-01-01 14:34 بتوقيت القاهرة",
+  "updated_at": "2027-01-01T14:35:13+02:00",
+  "updated_label": "2027-01-01 14:35 بتوقيت القاهرة",
   "source": "FilGoal",
   "source_url": "https://www.filgoal.com/matches?date=2027-01-01",
   "broadcaster_source": "FilGoal",
@@ -198,8 +198,14 @@
       "league_logo": "",
       "round": "",
       "venue": "إيلاند رود (إنجلترا)",
-      "broadcasters": [],
-      "filgoal_url": "/matches/381219/مباراة-ليدز-يونايتد-إيفرتون-في-الدوري-الإنجليزي-الممتاز"
+      "broadcasters": [
+        {
+          "name": "بي إن سبورتس 1",
+          "url": ""
+        }
+      ],
+      "filgoal_url": "/matches/381219/مباراة-ليدز-يونايتد-إيفرتون-في-الدوري-الإنجليزي-الممتاز",
+      "broadcaster_source": "https://www.filgoal.com/articles/545355/amp/%D9%85%D9%88%D8%A7%D8%B9%D9%8A%D8%AF-%D9%85%D8%A8%D8%A7%D8%B1%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D9%85%D8%B9%D8%A9-1-%D9%8A%D9%86%D8%A7%D9%8A%D8%B1-2027-%D8%A7%D9%84%D8%A3%D9%87%D9%84%D9%8A-%D9%81%D9%8A-%D9%83%D8%A3%D8%B3-%D9%85%D8%B5%D8%B1-%D9%88%D9%82%D9%85%D8%A9-%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%88%D8%AF%D9%88%D8%B1%D9%8A-%D8%A5%D9%86%D8%AC%D9%84%D9%8A%D8%B2%D9%8A"
     }
   ]
 }
