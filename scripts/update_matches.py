@@ -217,6 +217,96 @@ def parse_card(card, league, day):
     }
 
 
+class ArticleTextParser(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts, self.links, self.skip, self.anchor = [], [], 0, None
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag in ('script','style','noscript'): self.skip += 1
+        if tag == 'a': self.anchor = {'href': attrs.get('href',''), 'parts': []}
+    def handle_endtag(self, tag):
+        if tag in ('script','style','noscript') and self.skip: self.skip -= 1
+        if tag == 'a' and self.anchor:
+            self.links.append((self.anchor['href'], ' '.join(' '.join(self.anchor['parts']).split())))
+            self.anchor = None
+        if tag in ('p','div','h1','h2','h3','li','br'): self.parts.append(' ')
+    def handle_data(self, data):
+        if self.skip or not data.strip(): return
+        self.parts.append(data)
+        if self.anchor is not None: self.anchor['parts'].append(data)
+
+def norm(value):
+    value = str(value or '').lower()
+    value = re.sub(r'[\u064b-\u065f\u0670ـ]', '', value)
+    value = value.replace('أ','ا').replace('إ','ا').replace('آ','ا')
+    return ' '.join(re.sub(r'[^\w\u0600-\u06ff]+',' ',value).split())
+
+def aliases(name):
+    key = norm(name)
+    known = {
+        'ليدز يونايتد':['ليدز','leeds united','leeds'],
+        'ايفرتون':['إيفرتون','everton'],
+        'م السـويس بتروجت':['منتخب السويس بتروجت','السويس بتروجت','بتروجت'],
+        'الاهلي':['الأهلي','al ahly','al-ahly'],
+        'النصر':['al nassr','al-nassr'], 'الهلال':['al hilal','al-hilal']
+    }
+    out = [key]
+    for base, values in known.items():
+        if key == norm(base) or key in [norm(x) for x in values]: out.extend(norm(x) for x in values)
+    return [x for x in dict.fromkeys(out) if x]
+
+def daily_article(day):
+    months = {1:'يناير',2:'فبراير',3:'مارس',4:'ابريل',5:'مايو',6:'يونيو',7:'يوليو',8:'اغسطس',9:'سبتمبر',10:'اكتوبر',11:'نوفمبر',12:'ديسمبر'}
+    parser = ArticleTextParser()
+    parser.feed(get_html('https://www.filgoal.com/articles'))
+    candidates = []
+    for href, label in parser.links:
+        title = norm(label)
+        if '/articles/' not in href or 'مواعيد مباريات' not in title: continue
+        if str(day.day) not in title or norm(months[day.month]) not in title or str(day.year) not in title: continue
+        candidates.append(href if href.startswith('http') else 'https://www.filgoal.com' + href)
+    for url in candidates[:5]:
+        try:
+            article = ArticleTextParser()
+            article.feed(get_html(url))
+            body = norm(' '.join(article.parts))
+            if body: return url, body
+        except Exception as error: print(f'Could not read FilGoal article {url}: {error}')
+    return '', ''
+
+def article_channel(sentence):
+    patterns = [r'(?:يذاع|تذاع|ينقل|تنقل)\s+(?:عبر\s+)?(?:قناة\s+)?(.+?)(?=\s+بتعليق|[.!؟،؛]|$)', r'عبر\s+(?:قناة\s+)?(.+?)(?=\s+بتعليق|[.!؟،؛]|$)']
+    for pattern in patterns:
+        match = re.search(pattern, sentence)
+        if match:
+            name = ' '.join(match.group(1).split()).strip(' :-')
+            if 2 <= len(name) <= 48: return name
+    return ''
+
+def enrich_channels(day, items):
+    try:
+        url, body = daily_article(day)
+        if not body:
+            print('No dated FilGoal match article found; keeping current channel data.')
+            return
+        sentences = [x.strip() for x in re.split(r'(?<=[.!؟])\s+|\n+', body) if x.strip()]
+        added = 0
+        for item in items:
+            if item.get('broadcasters'): continue
+            home, away = aliases(item.get('home')), aliases(item.get('away'))
+            for sentence in sentences:
+                if any(x in sentence for x in home) and any(x in sentence for x in away):
+                    channel = article_channel(sentence)
+                    if channel:
+                        item['broadcasters'] = [{'name': channel, 'url': ''}]
+                        item['broadcaster_source'] = url
+                        added += 1
+                    break
+        print(f'Added {added} channel entries from FilGoal daily article: {url}')
+    except Exception as error:
+        print(f'FilGoal article enrichment skipped; keeping match feed: {error}')
+
 def fetch_matches(day):
     url = SOURCE_URL.format(date=day.isoformat())
     html = get_html(url)
@@ -267,6 +357,7 @@ def main():
     now = datetime.now(CAIRO)
     today = now.date()
     source_url, today_items = fetch_matches(today)
+    enrich_channels(today, today_items)
     OUT.write_text(json.dumps(make_payload(today, now, source_url, today_items), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     channel_count = sum(bool(item["broadcasters"]) for item in today_items)
     print(f"Published {len(today_items)} FilGoal matches for {today} (Cairo); {channel_count} have TV channel data.")
