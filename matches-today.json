@@ -1,25 +1,25 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-02T09:06:51+02:00",
-  "updated_label": "2027-01-02 09:06 بتوقيت القاهرة",
+  "updated_at": "2027-01-02T16:26:03+02:00",
+  "updated_label": "2027-01-02 16:26 بتوقيت القاهرة",
   "source": "FilGoal",
   "source_url": "https://www.filgoal.com/matches?date=2027-01-02",
   "broadcaster_source": "FilGoal",
-  "count": 41,
+  "count": 39,
   "items": [
     {
       "id": 374264,
       "date": "2027-01-02T13:30:00+02:00",
       "timestamp": 1798889400,
-      "status": "NS",
-      "status_long": "لم تبدأ",
+      "status": "FT",
+      "status_long": "انتهت",
       "elapsed": null,
       "home": "كالياري",
       "away": "جنوى",
       "home_logo": "//semedia.filgoal.com/Photos/Team/Medium/324.png",
       "away_logo": "//semedia.filgoal.com/Photos/Team/Medium/514.png",
-      "home_goals": null,
-      "away_goals": null,
+      "home_goals": 2,
+      "away_goals": 1,
       "league": "الدوري الإيطالي",
       "country": "",
       "league_logo": "",
@@ -53,36 +53,41 @@
       "id": 381220,
       "date": "2027-01-02T14:30:00+02:00",
       "timestamp": 1798893000,
-      "status": "NS",
-      "status_long": "لم تبدأ",
+      "status": "LIVE",
+      "status_long": "مباشر",
       "elapsed": null,
       "home": "برايتون",
       "away": "مانشستر يونايتد",
       "home_logo": "//semedia.filgoal.com/Photos/Team/Medium/1426.png",
       "away_logo": "//semedia.filgoal.com/Photos/Team/Medium/95.png",
-      "home_goals": null,
-      "away_goals": null,
+      "home_goals": 4,
+      "away_goals": 2,
       "league": "الدوري الإنجليزي الممتاز",
       "country": "",
       "league_logo": "",
       "round": "",
       "venue": "أميكس (إنجلترا)",
-      "broadcasters": [],
+      "broadcasters": [
+        {
+          "name": "beIN SPORTS 1 HD",
+          "url": ""
+        }
+      ],
       "filgoal_url": "/matches/381220/مباراة-برايتون-مانشستر-يونايتد-في-الدوري-الإنجليزي-الممتاز"
     },
     {
       "id": 381241,
       "date": "2027-01-02T14:30:00+02:00",
       "timestamp": 1798893000,
-      "status": "NS",
-      "status_long": "لم تبدأ",
+      "status": "LIVE",
+      "status_long": "مباشر",
       "elapsed": null,
       "home": "دوندي",
       "away": "دوندي يونايتد",
       "home_logo": "//semedia.filgoal.com/Photos/Team/Medium/2452.png",
       "away_logo": "//semedia.filgoal.com/Photos/Team/Medium/13167.png",
-      "home_goals": null,
-      "away_goals": null,
+      "home_goals": 2,
+      "away_goals": 2,
       "league": "الدوري الاسكتلندي",
       "country": "",
       "league_logo": "",
@@ -95,15 +100,15 @@
       "id": 380834,
       "date": "2027-01-02T14:55:00+02:00",
       "timestamp": 1798894500,
-      "status": "NS",
-      "status_long": "لم تبدأ",
+      "status": "LIVE",
+      "status_long": "مباشر",
       "elapsed": null,
       "home": "يونايتد إف سي",
       "away": "العين",
       "home_logo": "//semedia.filgoal.com/Photos/Team/Medium/13473.png",
       "away_logo": "//semedia.filgoal.com/Photos/Team/Medium/871.png",
-      "home_goals": null,
-      "away_goals": null,
+      "home_goals": 2,
+      "away_goals": 1,
       "league": "الدوري الإماراتي",
       "country": "",
       "league_logo": "",
@@ -116,36 +121,41 @@
       "id": 375557,
       "date": "2027-01-02T15:00:00+02:00",
       "timestamp": 1798894800,
-      "status": "NS",
-      "status_long": "لم تبدأ",
+      "status": "LIVE",
+      "status_long": "مباشر",
       "elapsed": null,
       "home": "رايو فايكانو",
       "away": "أتلتيكو مدريد",
       "home_logo": "//semedia.filgoal.com/Photos/Team/Medium/122.png",
       "away_logo": "//semedia.filgoal.com/Photos/Team/Medium/147.png",
-      "home_goals": null,
-      "away_goals": null,
+      "home_goals": 1,
+      "away_goals": 1,
       "league": "الدوري الإسباني",
       "country": "",
       "league_logo": "",
       "round": "",
-      "venue": "",
-      "broadcasters": [],
+      "venue": "فاليكاس (إسبانيا)",
+      "broadcasters": [
+        {
+          "name": "beIN SPORTS 3 HD",
+          "url": ""
+        }
+      ],
       "filgoal_url": "/matches/375557/مباراة-رايو-فايكانو-أتلتيكو-مدريد-في-الدوري-الإسباني"
     },
     {
       "id": 381247,
       "date": "2027-01-02T15:00:00+02:00",
       "timestamp": 1798894800,
-      "status": "NS",
-      "status_long": "لم تبدأ",
+      "status": "LIVE",
+      "status_long": "مباشر",
       "elapsed": null,
       "home": "مستقبل المرسى",
       "away": "الملعب التونسي",
       "home_logo": "//semedia.filgoal.com/Photos/Team/Medium/467.png",
       "away_logo": "//semedia.filgoal.com/Photos/Team/Medium/924.png",
-      "home_goals": null,
-      "away_goals": null,
+      "home_goals": 0,
+      "away_goals": 1,
       "league": "الرابطة التونسية المحترفة",
       "country": "",
       "league_logo": "",
@@ -158,15 +168,15 @@
       "id": 381248,
       "date": "2027-01-02T15:00:00+02:00",
       "timestamp": 1798894800,
-      "status": "NS",
-      "status_long": "لم تبدأ",
+      "status": "LIVE",
+      "status_long": "مباشر",
       "elapsed": null,
       "home": "نجم المتلوي",
       "away": "التقدم الرياضي بساقية الدائر",
       "home_logo": "//semedia.filgoal.com/Photos/Team/Medium/2128.png",
       "away_logo": "//semedia.filgoal.com/Photos/Team/Medium/14390.png",
-      "home_goals": null,
-      "away_goals": null,
+      "home_goals": 1,
+      "away_goals": 0,
       "league": "الرابطة التونسية المحترفة",
       "country": "",
       "league_logo": "",
@@ -179,15 +189,15 @@
       "id": 381249,
       "date": "2027-01-02T15:00:00+02:00",
       "timestamp": 1798894800,
-      "status": "NS",
-      "status_long": "لم تبدأ",
+      "status": "LIVE",
+      "status_long": "مباشر",
       "elapsed": null,
       "home": "الترجي",
       "away": "البنزرتي",
       "home_logo": "//semedia.filgoal.com/Photos/Team/Medium/254.png",
       "away_logo": "//semedia.filgoal.com/Photos/Team/Medium/429.png",
-      "home_goals": null,
-      "away_goals": null,
+      "home_goals": 0,
+      "away_goals": 0,
       "league": "الرابطة التونسية المحترفة",
       "country": "",
       "league_logo": "",
@@ -200,15 +210,15 @@
       "id": 381250,
       "date": "2027-01-02T15:00:00+02:00",
       "timestamp": 1798894800,
-      "status": "NS",
-      "status_long": "لم تبدأ",
+      "status": "LIVE",
+      "status_long": "مباشر",
       "elapsed": null,
       "home": "الأولمبي الباجي",
       "away": "الإفريقي",
       "home_logo": "//semedia.filgoal.com/Photos/Team/Medium/926.png",
       "away_logo": "//semedia.filgoal.com/Photos/Team/Medium/430.png",
-      "home_goals": null,
-      "away_goals": null,
+      "home_goals": 0,
+      "away_goals": 0,
       "league": "الرابطة التونسية المحترفة",
       "country": "",
       "league_logo": "",
@@ -221,15 +231,15 @@
       "id": 381216,
       "date": "2027-01-02T15:30:00+02:00",
       "timestamp": 1798896600,
-      "status": "NS",
-      "status_long": "لم تبدأ",
+      "status": "LIVE",
+      "status_long": "الشوط الاول",
       "elapsed": null,
       "home": "الفيصلي",
       "away": "الرياض",
       "home_logo": "//semedia.filgoal.com/Photos/Team/Medium/663.png",
       "away_logo": "//semedia.filgoal.com/Photos/Team/Medium/181.png",
-      "home_goals": null,
-      "away_goals": null,
+      "home_goals": 1,
+      "away_goals": 0,
       "league": "الدوري السعودي للمحترفين",
       "country": "",
       "league_logo": "",
@@ -242,15 +252,15 @@
       "id": 374266,
       "date": "2027-01-02T16:00:00+02:00",
       "timestamp": 1798898400,
-      "status": "NS",
-      "status_long": "لم تبدأ",
+      "status": "LIVE",
+      "status_long": "الشوط الاول",
       "elapsed": null,
       "home": "فيورنتينا",
       "away": "لاتسيو",
       "home_logo": "//semedia.filgoal.com/Photos/Team/Medium/323.png",
       "away_logo": "//semedia.filgoal.com/Photos/Team/Medium/136.png",
-      "home_goals": null,
-      "away_goals": null,
+      "home_goals": 2,
+      "away_goals": 0,
       "league": "الدوري الإيطالي",
       "country": "",
       "league_logo": "",
@@ -263,15 +273,15 @@
       "id": 374270,
       "date": "2027-01-02T16:00:00+02:00",
       "timestamp": 1798898400,
-      "status": "NS",
-      "status_long": "لم تبدأ",
+      "status": "LIVE",
+      "status_long": "الشوط الاول",
       "elapsed": null,
       "home": "تورينو",
       "away": "فينيسيا",
       "home_logo": "//semedia.filgoal.com/Photos/Team/Medium/144.png",
       "away_logo": "//semedia.filgoal.com/Photos/Team/Medium/12881.png",
-      "home_goals": null,
-      "away_goals": null,
+      "home_goals": 1,
+      "away_goals": 0,
       "league": "الدوري الإيطالي",
       "country": "",
       "league_logo": "",
@@ -306,7 +316,7 @@
       "date": "2027-01-02T16:00:00+02:00",
       "timestamp": 1798898400,
       "status": "NS",
-      "status_long": "لم تبدأ",
+      "status_long": "بعد قليل",
       "elapsed": null,
       "home": "هارت أوف ميدلوثيان",
       "away": "كليمارنوك",
@@ -327,7 +337,7 @@
       "date": "2027-01-02T16:00:00+02:00",
       "timestamp": 1798898400,
       "status": "NS",
-      "status_long": "لم تبدأ",
+      "status_long": "بعد قليل",
       "elapsed": null,
       "home": "ماذرويل",
       "away": "سانت جونستون",
@@ -344,32 +354,11 @@
       "filgoal_url": "/matches/381244/مباراة-ماذرويل-سانت-جونستون-في-الدوري-الاسكتلندي"
     },
     {
-      "id": 381217,
-      "date": "2027-01-02T16:55:00+02:00",
-      "timestamp": 1798901700,
-      "status": "NS",
-      "status_long": "لم تبدأ",
-      "elapsed": null,
-      "home": "الدرعية",
-      "away": "الشباب",
-      "home_logo": "//semedia.filgoal.com/Photos/Team/Medium/1443.png",
-      "away_logo": "//semedia.filgoal.com/Photos/Team/Medium/180.png",
-      "home_goals": null,
-      "away_goals": null,
-      "league": "الدوري السعودي للمحترفين",
-      "country": "",
-      "league_logo": "",
-      "round": "",
-      "venue": "",
-      "broadcasters": [],
-      "filgoal_url": "/matches/381217/مباراة-الدرعية-الشباب-في-الدوري-السعودي-للمحترفين"
-    },
-    {
       "id": 381221,
       "date": "2027-01-02T17:00:00+02:00",
       "timestamp": 1798902000,
       "status": "NS",
-      "status_long": "لم تبدأ",
+      "status_long": "بعد قليل",
       "elapsed": null,
       "home": "أرسنال",
       "away": "إبسويتش تاون",
@@ -382,7 +371,12 @@
       "league_logo": "",
       "round": "",
       "venue": "استاد الإمارات (إنجلترا)",
-      "broadcasters": [],
+      "broadcasters": [
+        {
+          "name": "beIN SPORTS 1 HD",
+          "url": ""
+        }
+      ],
       "filgoal_url": "/matches/381221/مباراة-أرسنال-إبسويتش-تاون-في-الدوري-الإنجليزي-الممتاز"
     },
     {
@@ -403,7 +397,12 @@
       "league_logo": "",
       "round": "",
       "venue": "برينتفورد كوميونيتي(إنجلترا)",
-      "broadcasters": [],
+      "broadcasters": [
+        {
+          "name": "beIN SPORTS 4 HD",
+          "url": ""
+        }
+      ],
       "filgoal_url": "/matches/381222/مباراة-برينتفورد-كريستال-بالاس-في-الدوري-الإنجليزي-الممتاز"
     },
     {
@@ -424,7 +423,12 @@
       "league_logo": "",
       "round": "",
       "venue": "استاد أنفيلد (إنجلترا)",
-      "broadcasters": [],
+      "broadcasters": [
+        {
+          "name": "beIN SPORTS 2 HD",
+          "url": ""
+        }
+      ],
       "filgoal_url": "/matches/381223/مباراة-ليفربول-كوفنتري-سيتي-في-الدوري-الإنجليزي-الممتاز"
     },
     {
@@ -445,7 +449,12 @@
       "league_logo": "",
       "round": "",
       "venue": "سيتي جراوند (إنجلترا)",
-      "broadcasters": [],
+      "broadcasters": [
+        {
+          "name": "beIN SPORTS 6 HD",
+          "url": ""
+        }
+      ],
       "filgoal_url": "/matches/381224/مباراة-نوتنجهام-فورست-فولام-في-الدوري-الإنجليزي-الممتاز"
     },
     {
@@ -466,7 +475,12 @@
       "league_logo": "",
       "round": "",
       "venue": "ستاديوم أوف لايت (إنجلترا)",
-      "broadcasters": [],
+      "broadcasters": [
+        {
+          "name": "beIN SPORTS 5 HD",
+          "url": ""
+        }
+      ],
       "filgoal_url": "/matches/381225/مباراة-سندرلاند-هال-سيتي-في-الدوري-الإنجليزي-الممتاز"
     },
     {
@@ -486,8 +500,13 @@
       "country": "",
       "league_logo": "",
       "round": "",
-      "venue": "",
-      "broadcasters": [],
+      "venue": "سيوداد دي فالنسيا (إسبانيا)",
+      "broadcasters": [
+        {
+          "name": "beIN SPORTS 3 HD",
+          "url": ""
+        }
+      ],
       "filgoal_url": "/matches/375555/مباراة-ليفانتي-فالنسيا-في-الدوري-الإسباني"
     },
     {
@@ -508,22 +527,27 @@
       "league_logo": "",
       "round": "",
       "venue": "",
-      "broadcasters": [],
+      "broadcasters": [
+        {
+          "name": "beIN SPORTS 8 HD",
+          "url": ""
+        }
+      ],
       "filgoal_url": "/matches/380723/مباراة-ستاد-بريست-29-أولمبيك-مارسيليا-في-الدوري-الفرنسي"
     },
     {
       "id": 380835,
       "date": "2027-01-02T18:00:00+02:00",
       "timestamp": 1798905600,
-      "status": "NS",
-      "status_long": "لم تبدأ",
+      "status": "LIVE",
+      "status_long": "مباشر",
       "elapsed": null,
       "home": "الظفرة",
       "away": "عجمان",
       "home_logo": "//semedia.filgoal.com/Photos/Team/Medium/867.png",
       "away_logo": "//semedia.filgoal.com/Photos/Team/Medium/868.png",
-      "home_goals": null,
-      "away_goals": null,
+      "home_goals": 1,
+      "away_goals": 2,
       "league": "الدوري الإماراتي",
       "country": "",
       "league_logo": "",
@@ -575,27 +599,6 @@
       "filgoal_url": "/matches/381233/مباراة-حسنية-أكادير-أمل-تزنيت-في-البطولة-المغربية-الاحترافية-إنوي"
     },
     {
-      "id": 381218,
-      "date": "2027-01-02T18:30:00+02:00",
-      "timestamp": 1798907400,
-      "status": "NS",
-      "status_long": "لم تبدأ",
-      "elapsed": null,
-      "home": "القادسية",
-      "away": "الخليج",
-      "home_logo": "//semedia.filgoal.com/Photos/Team/Medium/179.png",
-      "away_logo": "//semedia.filgoal.com/Photos/Team/Medium/188.png",
-      "home_goals": null,
-      "away_goals": null,
-      "league": "الدوري السعودي للمحترفين",
-      "country": "",
-      "league_logo": "",
-      "round": "",
-      "venue": "",
-      "broadcasters": [],
-      "filgoal_url": "/matches/381218/مباراة-القادسية-الخليج-في-الدوري-السعودي-للمحترفين"
-    },
-    {
       "id": 374262,
       "date": "2027-01-02T19:00:00+02:00",
       "timestamp": 1798909200,
@@ -634,7 +637,12 @@
       "league_logo": "",
       "round": "",
       "venue": "ملعب فيتاليتي (إنجلترا)",
-      "broadcasters": [],
+      "broadcasters": [
+        {
+          "name": "beIN SPORTS 1 HD",
+          "url": ""
+        }
+      ],
       "filgoal_url": "/matches/381226/مباراة-بورنموث-أستون-فيلا-في-الدوري-الإنجليزي-الممتاز"
     },
     {
@@ -655,7 +663,12 @@
       "league_logo": "",
       "round": "",
       "venue": "",
-      "broadcasters": [],
+      "broadcasters": [
+        {
+          "name": "beIN SPORTS 3 HD",
+          "url": ""
+        }
+      ],
       "filgoal_url": "/matches/375561/مباراة-ريال-سوسيداد-أوساسونا-في-الدوري-الإسباني"
     },
     {
@@ -738,8 +751,13 @@
       "country": "",
       "league_logo": "",
       "round": "",
-      "venue": "",
-      "broadcasters": [],
+      "venue": "كورنيا إل برات (إسبانيا)",
+      "broadcasters": [
+        {
+          "name": "beIN SPORTS 1 HD",
+          "url": ""
+        }
+      ],
       "filgoal_url": "/matches/375554/مباراة-إسبانيول-برشلونة-في-الدوري-الإسباني"
     },
     {
@@ -759,8 +777,13 @@
       "country": "",
       "league_logo": "",
       "round": "",
-      "venue": "",
-      "broadcasters": [],
+      "venue": "استاد لويس الثاني (فرنسا)",
+      "broadcasters": [
+        {
+          "name": "beIN SPORTS 4 HD",
+          "url": ""
+        }
+      ],
       "filgoal_url": "/matches/380724/مباراة-موناكو-نيس-في-الدوري-الفرنسي"
     },
     {
@@ -781,7 +804,12 @@
       "league_logo": "",
       "round": "",
       "venue": "",
-      "broadcasters": [],
+      "broadcasters": [
+        {
+          "name": "beIN SPORTS 2 HD",
+          "url": ""
+        }
+      ],
       "filgoal_url": "/matches/380725/مباراة-لوريان-أوكسير-في-الدوري-الفرنسي"
     },
     {
@@ -802,7 +830,12 @@
       "league_logo": "",
       "round": "",
       "venue": "",
-      "broadcasters": [],
+      "broadcasters": [
+        {
+          "name": "beIN SPORTS 5 HD",
+          "url": ""
+        }
+      ],
       "filgoal_url": "/matches/380727/مباراة-تولوز-أنجيه-في-الدوري-الفرنسي"
     },
     {
@@ -823,7 +856,12 @@
       "league_logo": "",
       "round": "",
       "venue": "",
-      "broadcasters": [],
+      "broadcasters": [
+        {
+          "name": "beIN SPORTS 6 HD",
+          "url": ""
+        }
+      ],
       "filgoal_url": "/matches/380728/مباراة-تروا-ستاد-رين-في-الدوري-الفرنسي"
     },
     {
